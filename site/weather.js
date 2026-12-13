@@ -38,6 +38,7 @@ function hills(m){
 function scene(m){
  let q=random(11),[sky,far,mid,near,sun]=keys[m],night=m===1,on=m!==2
  let a=hills(m)
+ if(m===0)a+=r(0,62,1440,376,'url(#mist)')
  a+=times(8,i=>fir(1250+q()*200,432,210+q()*210,near,q))+times(6,i=>fir(q()*120,424,160+q()*270,near,q))
  a+=g(35,260,1.15,station(0))+r(0,434,1440,206,near)
  a+=line(0,448,1440,448,'#bcc2ac',4)+line(0,461,1440,461,ink,9)
@@ -47,6 +48,7 @@ function scene(m){
  a+=r(0,474,1440,4,cream)+times(830,i=>{let y=q();return line((i%5)*310+q()*170-95,465+y*175,(i%5)*310+q()*170-95,465+y*175, i%5===1?'#ffd29335':'#e5ece622',q()*3)})
  if(m!==2)a+=`<g opacity="${night?.55:.34}">`+r(0,0,1440,640,night?'#091530':'url(#mist)')+'</g>'
  a+=lamp(409,510,.94,on)+lamp(1312,550,1.55,on)+e(1004,578,155,16,'#101b2659')
+ if(m===0)a+=times(60,i=>e(1140+q()*380,355+q()*95,90+q()*200,22+q()*38,'#dfefeb10'))+glow(625,339,47)
  a+=g(950,378,.67,kid(0,2))+g(1063,370,.69,kid(1,2))
  a+=p('M-10 31Q603 162 1309 58L1490 5M-20 44Q708 189 1309 58L1490 23','none',near,3)
  a+=times(11,i=>g(748+i*38,104-i*i*.26,1,p('M0 0l27 -2 -3 36 -22 -3Z',[rust,blue,cream,pine][i%4]),i%3*5))
