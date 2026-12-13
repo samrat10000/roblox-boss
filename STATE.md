@@ -9,6 +9,7 @@ Phase 1 is ready for Sam’s review. Studio and Blender work awaits sign-off.
 ## Working now
 
 Codex — Phase 1 visual revision in site/ and planning/.
+Claude — SAM Studio audit and production plan in docs/claude-audit.md.
 
 ## Next
 
