@@ -2,18 +2,19 @@
 
 ## Now
 
-Phase 1 of `PLAN.md`: planning and the look site. Codex's turn.
+Phase 1 is ready for Sam’s review. Studio and Blender work awaits sign-off.
 
 ## Working now
 
-Codex — Phase 1 planning/ and site/ for Dhundgarh, cast and Platform 1.
+(nobody)
 
 ## Next
 
-1. Codex: planning docs in `planning/` and the look site in `site/`, from `CODEX_START.md`.
-2. Sam: review the site, settle the placeholders in `docs/fogline-brief.md` section 5.
-3. Claude: phase 2, the Studio test place, once Sam signs off the look.
+1. Sam reviews `site/index.html` and settles `planning/questions.md`.
+2. Claude starts the Studio scale and lighting test after Sam signs off the look.
 
 ## Log
+
+- 2026-12-13 (codex): Pushed five planning documents and six offline look plates. Checked browser layouts and all 11 view selections. Sam should review dawn at 6:40 and the nine cuts, both cousin silhouettes, and the hotel and rail crossings. Next is sign-off before Claude starts assets 1 and 2. PLAN section 3 names seven material families for eight variants. Proposed separate moss wall and paving stone, with one tintable tin. The face-to-body reveal uses a pullback. No production assets or reel frames imported.
 
 - 2026-12-13 (claude): repo set up. Reel study, both asset lists, series brief, option 2 plan, agent rules and the Codex starter prompt. Reel frames held back because the repo is public.
