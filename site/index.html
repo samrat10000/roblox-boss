@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FOGLINE | Dhundgarh</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><a class="brand" href="#mood">FOGLINE</a><nav aria-label="Look book"></nav></header>
+<main><noscript>Enable JavaScript to view the illustrated plates.</noscript></main>
+<footer><span>DHUNDGARH　 /　 PRE-PRODUCTION</span><span id="folio"></span></footer>
+<script src="ink.js"></script>
+<script src="cast.js"></script>
+<script src="props.js"></script>
+<script src="weather.js"></script>
+<script src="materials.js"></script>
+<script src="map.js"></script>
+<script src="slice.js"></script>
+<script>
+const pages=['Mood','Materials','Map','Cast','Hero props','Slice']
+const views=[mood,materials,atlas,cast,props,slice]
+const links=['mood','materials','map','cast','props','slice']
+const nav=document.querySelector('nav'),main=document.querySelector('main')
+function choice(names,index){
+ return names.map((name,i)=>'<button data-index="'+i+'" aria-pressed="'+(i===index)+'">'+name+'</button>').join('')
+}
+function render(index=0){
+ const page=Math.max(0,links.indexOf(location.hash.slice(1)))
+ document.title='FOGLINE | '+pages[page]
+ nav.innerHTML=pages.map((n,i)=>'<a href="#'+links[i]+'" '+(i===page?'aria-current="page"':'')+'>'+n+'</a>').join('')
+ main.innerHTML=defs()+views[page](index)
+ document.querySelector('#folio').textContent='PLATE 0'+(page+1)+' / 06'
+ const sceneEl=document.querySelector('.scene')
+ if(sceneEl)sceneEl.scrollLeft=(sceneEl.scrollWidth-sceneEl.clientWidth)*.72
+}
+main.addEventListener('click',ev=>{
+ if(ev.target.matches('button')){
+ const i=Number(ev.target.dataset.index)
+ render(i)
+ main.querySelectorAll('button')[i].focus({preventScroll:true})
+ }
+})
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)})
+render()
+</script>
+</body>
+</html>
