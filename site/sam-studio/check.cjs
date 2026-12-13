@@ -1,0 +1,31 @@
+const fs=require('fs'),assert=require('assert/strict'),d='dist/',write=process.argv[2]
+eval(['data','draw','details','model','render3','research','stage'].map(f=>fs.readFileSync(d+f+'.js','utf8')).join('\n').replace('const options=',"const ids=Object.keys(c.presets);const options=")+`
+assert.equal(ids.length,40)
+assert.equal(new Set(ids.map(id=>c.presets[id].hair)).size,40)
+assert.equal(reels.length,14);assert.equal(reels.flatMap(x=>x.times).length,188);assert.equal(reels.flatMap(x=>x.frames).length,0)
+for(const f of reels.flatMap(i=>i.frames))assert(fs.existsSync(d+f))
+const db=JSON.parse(files['production.json'])
+for(const asset of Object.values(db.assets))for(let dep of asset.depends)assert(Object.hasOwn(db.assets,dep))
+for(const preset of ids){
+ const recipe={preset,swap:{}},s=resolve(recipe).selected,mesh=geometry(s)
+ assert(mesh.every(p=>p.id&&p.col&&p.pts.every(pt=>pt.every(Number.isFinite))),preset)
+ for(let [a,b] of [[0,0],[1.57,0],[3.14,0],[0,1.57],[0,-1.57]])assert(raster(mesh,90,130,a,b).some(v=>v===255))
+ if(write){
+ let path=write+'/'+preset+'-'+c.names[ids.indexOf(preset)]+'/'
+ fs.mkdirSync(path,{recursive:true})
+ for(let [n,v] of Object.entries(makeOBJ(mesh)))fs.writeFileSync(path+n,v)
+ fs.writeFileSync(path+'look.json',JSON.stringify(recipe))
+ fs.writeFileSync(path+'resolved.json',JSON.stringify(resolve(recipe),null,2))
+ fs.copyFileSync('dist/portraits/'+preset+'.webp',path+'preview.webp')
+ }
+}
+for(const [id,p] of Object.entries(c.parts)){
+ const swap={[p.slot]:id}
+ for(let dep of p.requires)swap[c.parts[dep].slot]=dep
+ const mesh=geometry(resolve({preset:'A01',swap}).selected)
+ assert(mesh.every(p=>p.id&&p.col&&p.pts.every(pt=>pt.every(Number.isFinite))),id)
+}
+const body=geometry(resolve({preset:'A01'}).selected)
+for(let i=0;i<c.motions.length;i++)for(let t of [0,.31,.58])assert(moving(body,i,t).every(p=>p.pts.every(pt=>pt.every(Number.isFinite))))
+console.log('40 avatars, 200 projections, 251 options, 23 motions, 188 reference timestamps and 349 dependency records checked')
+`)

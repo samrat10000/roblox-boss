@@ -1,0 +1,46 @@
+// Orthographic software rasterizer. Shared by live preview and downloadable plates.
+function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
+ const rgba=new Uint8ClampedArray(w*h*4),depth=new Float32Array(w*h).fill(-1e5)
+ const spread=mesh.some(p=>p.slot==='hands'&&p.pts.some(v=>Math.abs(v[0])>32))
+ const scale=Math.min(h/(zoom?55:116),w/(zoom?55:spread?105:86)),cx=Math.cos(yaw),sx=Math.sin(yaw),cy=Math.cos(pitch),sy=Math.sin(pitch)
+ const project=([x,y,z])=>{
+  y-=zoom?75:49
+  let X=cx*x+sx*z,Z=cx*z-sx*x
+  return [w*.5+scale*X,h*.5-scale*(cy*y-sy*Z),sy*y+cy*Z]
+ }
+ for(let part of mesh){
+  const pts=part.pts.map(project),r=part.rgb>>16,g=part.rgb>>8&255,b=part.rgb&255
+  for(const [ia,ib,ic] of part.faces){
+   const a=pts[ia],B=pts[ib],C=pts[ic]
+   const x=B[0]-a[0],y=B[1]-a[1],z=B[2]-a[2],u=C[0]-a[0],v=C[1]-a[1],q=C[2]-a[2],den=x*v-y*u
+   if(den>=-1e-7)continue
+   let nx=(y*q-z*v)*scale,ny=(x*q-z*u)*scale,nz=-den
+   const len=Math.hypot(nx,ny,nz)
+   nx/=len;ny/=len;nz/=len
+   const light=.66+.43*Math.max(0,-.47*nx+.63*ny+.61*nz)+.1*ny+.07*nx
+   const rim=15*Math.pow(1-nz,3)+18*Math.pow(Math.max(0,-.26*nx+.31*ny+.914*nz),22)
+   const red=r*light+rim,green=g*light+rim,blue=b*light+rim+4
+   let l=Math.max(0,Math.ceil(Math.min(a[0],B[0],C[0]))),t=Math.max(0,Math.ceil(Math.min(a[1],B[1],C[1]))),right=Math.min(w-1,Math.floor(Math.max(a[0],B[0],C[0]))),bottom=Math.min(h-1,Math.floor(Math.max(a[1],B[1],C[1])))
+   for(let Y=t;Y<=bottom;Y++)for(let X=l;X<=right;X++){
+    const i=((X-a[0])*v-(Y-a[1])*u)/den,j=((Y-a[1])*x-(X-a[0])*y)/den
+    if(i<-.000001||j<-.000001||i+j>1.000001)continue
+    const d=a[2]+i*z+j*q,n=Y*w+X
+    if(d<=depth[n])continue
+    depth[n]=d;rgba[n*4]=red;rgba[n*4+1]=green;rgba[n*4+2]=blue;rgba[n*4+3]=255
+   }
+  }
+ }
+ return rgba
+}
+function makeOBJ(mesh){
+ let offset=1,body=['# AvatarKit study | Y up | not rigged','mtllib study.mtl'],mtl=new Map()
+ for(const p of mesh){
+  let mat='m'+p.col.slice(1)
+  mtl.set(mat,'newmtl '+mat+'\nKd '+[p.rgb>>16,p.rgb>>8&255,p.rgb&255].map(x=>(x/255).toFixed(4)).join(' '))
+  body.push('g '+p.id,'usemtl '+mat)
+  for(const v of p.pts)body.push('v '+v.map(x=>(x/100).toFixed(6)).join(' '))
+  for(const f of p.faces)body.push('f '+f.map(x=>x+offset).join(' '))
+  offset+=p.pts.length
+ }
+ return {'study.obj':body.join('\n'),'study.mtl':[...mtl.values()].join('\n\n')}
+}

@@ -1,0 +1,13 @@
+{
+  "preset": "A01",
+  "swap": {
+    "top": "top.ochre_hoodie",
+    "outer": "outer.petrol_work",
+    "bottoms": "bottoms.grey_cargo",
+    "hands": "hands.fingerless_gloves",
+    "feet": "feet.socked",
+    "shoes": "shoes.black_low",
+    "neck": null,
+    "mouth": "mouth.smile"
+  }
+}

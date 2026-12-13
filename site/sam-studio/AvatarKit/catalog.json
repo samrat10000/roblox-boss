@@ -1,0 +1,2778 @@
+{
+ "version": 3,
+ "rig": "block_v1",
+ "slots": {
+  "head": "Head",
+  "torso": "UpperTorso LowerTorso",
+  "arms": "LeftUpperArm LeftLowerArm RightUpperArm RightLowerArm",
+  "legs": "LeftUpperLeg LeftLowerLeg RightUpperLeg RightLowerLeg",
+  "hands": "LeftHand RightHand",
+  "feet": "LeftFoot RightFoot",
+  "skin": "SkinMaterial",
+  "eyes": "FacePlane",
+  "brows": "BrowPlane",
+  "mouth": "MouthPlane",
+  "hair": "HairRoot",
+  "top": "UpperTorso LowerTorso LeftUpperArm RightUpperArm LeftLowerArm RightLowerArm",
+  "outer": "UpperTorso LowerTorso LeftUpperArm RightUpperArm LeftLowerArm RightLowerArm",
+  "bottoms": "LowerTorso LeftUpperLeg RightUpperLeg LeftLowerLeg RightLowerLeg",
+  "shoes": "LeftFoot RightFoot",
+  "glasses": "Bridge",
+  "headwear": "Crown",
+  "ears": "EarPair",
+  "neck": "Collar",
+  "bag": "Crossbody",
+  "belt": "Waist",
+  "clips": "HairSide",
+  "leftHand": "LeftHand",
+  "rightHand": "RightHand",
+  "height": "Root",
+  "build": "UpperTorso",
+  "fabric": "Garment surface",
+  "tint": "Outer or top dye",
+  "expression": "FacePlane"
+ },
+ "optional": [
+  "outer",
+  "glasses",
+  "headwear",
+  "ears",
+  "neck",
+  "bag",
+  "belt",
+  "clips",
+  "leftHand",
+  "rightHand"
+ ],
+ "parts": {
+  "head.standard": {
+   "slot": "head",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "torso.standard": {
+   "slot": "torso",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "arms.standard": {
+   "slot": "arms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "legs.standard": {
+   "slot": "legs",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hands.standard": {
+   "slot": "hands",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "feet.standard": {
+   "slot": "feet",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "skin.standard": {
+   "slot": "skin",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.standard": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "brows.standard": {
+   "slot": "brows",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "mouth.standard": {
+   "slot": "mouth",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.standard": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.standard": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.standard": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.standard": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hands.fingerless_gloves": {
+   "slot": "hands",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hands.mittens": {
+   "slot": "hands",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "feet.socked": {
+   "slot": "feet",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.closed": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.wide": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "mouth.smile": {
+   "slot": "mouth",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "brows.raised": {
+   "slot": "brows",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "skin.warm_tan": {
+   "slot": "skin",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.black_wolf": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.washed_tee": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "outer.burgundy_track": {
+   "slot": "outer",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.black_denim": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.charcoal_low": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": [
+    "foot_surface_L",
+    "foot_surface_R"
+   ]
+  },
+  "glasses.red_rect": {
+   "slot": "glasses",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "belt.keys": {
+   "slot": "belt",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "neck.chains": {
+   "slot": "neck",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "skin.deep_umber": {
+   "slot": "skin",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.twin_puffs": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.cream_crop": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "outer.cobalt_moto": {
+   "slot": "outer",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.blue_wide": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.black_low": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": [
+    "foot_surface_L",
+    "foot_surface_R"
+   ]
+  },
+  "bag.camera": {
+   "slot": "bag",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "skin.porcelain": {
+   "slot": "skin",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.lilac_fringe": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.striped_long": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "outer.charcoal_tee": {
+   "slot": "outer",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.grey_cargo": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "neck.headphones_tag": {
+   "slot": "neck",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "skin.honey": {
+   "slot": "skin",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.auburn_long": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.white_collar": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "outer.olive_rugby": {
+   "slot": "outer",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.dark_flare": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "clips.stars": {
+   "slot": "clips",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [
+    "hair.auburn_long"
+   ],
+   "hides": []
+  },
+  "bag.cherry_satchel": {
+   "slot": "bag",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "skin.deep_brown": {
+   "slot": "skin",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.short_locs": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.ochre_hoodie": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "outer.petrol_work": {
+   "slot": "outer",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.stone_cargo": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "headwear.ochre_cap": {
+   "slot": "headwear",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [
+    "hair.short_locs"
+   ],
+   "hides": []
+  },
+  "skin.light_tan": {
+   "slot": "skin",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.midnight_bob": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.grey_long": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "outer.mauve_vest": {
+   "slot": "outer",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.purple_seam": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "ears.silver_phones": {
+   "slot": "ears",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "belt.chain": {
+   "slot": "belt",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "leftHand.bare": {
+   "slot": "leftHand",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "leftHand.fingerless_gloves": {
+   "slot": "leftHand",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "leftHand.mittens": {
+   "slot": "leftHand",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "leftHand.leather": {
+   "slot": "leftHand",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "leftHand.wrist_wrap": {
+   "slot": "leftHand",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "rightHand.bare": {
+   "slot": "rightHand",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "rightHand.fingerless_gloves": {
+   "slot": "rightHand",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "rightHand.mittens": {
+   "slot": "rightHand",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "rightHand.leather": {
+   "slot": "rightHand",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "rightHand.wrist_wrap": {
+   "slot": "rightHand",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "height.regular": {
+   "slot": "height",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "height.petite": {
+   "slot": "height",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "height.tall": {
+   "slot": "height",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "height.compact": {
+   "slot": "height",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "build.classic": {
+   "slot": "build",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "build.narrow": {
+   "slot": "build",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "build.broad": {
+   "slot": "build",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "fabric.cotton": {
+   "slot": "fabric",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "fabric.denim": {
+   "slot": "fabric",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "fabric.leather": {
+   "slot": "fabric",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "fabric.knit": {
+   "slot": "fabric",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "fabric.satin": {
+   "slot": "fabric",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "tint.original": {
+   "slot": "tint",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "tint.oxide": {
+   "slot": "tint",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "tint.ocean": {
+   "slot": "tint",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "tint.moss": {
+   "slot": "tint",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "tint.ivory": {
+   "slot": "tint",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "tint.ink": {
+   "slot": "tint",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "tint.lilac": {
+   "slot": "tint",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "tint.rust": {
+   "slot": "tint",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.neutral": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.joy": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.laugh": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.surprise": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.worry": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.anger": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.doubt": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.wink": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.sleepy": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.grief": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.focus": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.smirk": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.shout": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.dread": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.calm": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.tired": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.blush": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.stern": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.curious": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "expression.awe": {
+   "slot": "expression",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.copper_shag": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.violet_buns": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.sandy_waves": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.frost_braid": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.pine_crop": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.pink_tails": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.wine_flick": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.raven_fan": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.silver_bob": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.cherry_coil": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.dusk_mullet": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.midnight_plait": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.buzz_fade": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.amber_quiff": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.cyan_undercut": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.chestnut_layers": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.storm_ponytail": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.ginger_curls": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.teal_shag": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.straw_crop": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.mocha_bob": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.plum_wave": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.salt_part": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.ink_coils": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.umber_sweep": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.steel_bun": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.sand_slick": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.bronze_cut": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.white_pixie": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.ash_crown": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.snow_roll": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.obsidian_veil": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.jade_lob": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.chalk_spikes": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "hair.chestnut_puff": {
+   "slot": "hair",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.hazel": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.amber": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.sea": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.moss": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.sky": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.slate": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.slate_wide": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.cocoa": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.almond": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.doe": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.sharp": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.soft": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.glacier": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.coal": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.honey": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.lilac": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.sage": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.ruby": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.steel": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.onyx": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.jade": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "eyes.ocean": {
+   "slot": "eyes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.rust_zip": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.mint_windbreaker": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.indigo_knit": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.rose_crop": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.ochre_polo": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.soot_jersey": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.ivory_lace": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.ink_trench": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.berry_vest": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.teal_bomber": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.tan_overall": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.school_sailor": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.plum_cardigan": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.navy_blazer": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.lemon_pullover": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.chalk_smock": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.grey_suit": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.sage_apron": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.violet_coat": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.dune_knit": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "top.night_shell": {
+   "slot": "top",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.cobalt_jogger": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.ivory_pleat": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.wine_flare": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.washed_cargo": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.olive_work": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.slate_straight": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.charcoal_pinstripe": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.navy_pleat": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.corduroy_tan": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.ink_ripped": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.violet_trim": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.stone_wide": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bottoms.russet_wrap": {
+   "slot": "bottoms",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.white_court": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.red_high": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.cream_runner": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.moss_boot": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.indigo_sport": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.gum_sole": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.tan_loafer": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.lilac_high": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.engineer_boot": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.school_brown": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.sky_low": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "shoes.oxide_runner": {
+   "slot": "shoes",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "glasses.wire_round": {
+   "slot": "glasses",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "glasses.smoke_visor": {
+   "slot": "glasses",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "glasses.ivory_frame": {
+   "slot": "glasses",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "glasses.blue_lens": {
+   "slot": "glasses",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "glasses.gold_rim": {
+   "slot": "glasses",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "glasses.cat_eye": {
+   "slot": "glasses",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "headwear.scarlet_beanie": {
+   "slot": "headwear",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "headwear.navy_cap": {
+   "slot": "headwear",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "headwear.sand_beret": {
+   "slot": "headwear",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "headwear.green_bucket": {
+   "slot": "headwear",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "headwear.cream_watchcap": {
+   "slot": "headwear",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "ears.gold_hoops": {
+   "slot": "ears",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "ears.pearl_studs": {
+   "slot": "ears",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "ears.ruby_drops": {
+   "slot": "ears",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "ears.black_cans": {
+   "slot": "ears",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "ears.lime_phones": {
+   "slot": "ears",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "neck.plum_scarf": {
+   "slot": "neck",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "neck.mint_tie": {
+   "slot": "neck",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "neck.brass_pendant": {
+   "slot": "neck",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "neck.amber_bandana": {
+   "slot": "neck",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "neck.navy_muffler": {
+   "slot": "neck",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bag.messenger": {
+   "slot": "bag",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bag.teal_pouch": {
+   "slot": "bag",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bag.tool_case": {
+   "slot": "bag",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bag.tan_tote": {
+   "slot": "bag",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "bag.violet_mini": {
+   "slot": "bag",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "belt.pocket_watch": {
+   "slot": "belt",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "belt.coin_purse": {
+   "slot": "belt",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "belt.radio": {
+   "slot": "belt",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "belt.buckle": {
+   "slot": "belt",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "belt.bottle": {
+   "slot": "belt",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "clips.pearl_bar": {
+   "slot": "clips",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "clips.sun_pin": {
+   "slot": "clips",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "clips.flower": {
+   "slot": "clips",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  },
+  "clips.triangle": {
+   "slot": "clips",
+   "rig": "block_v1",
+   "status": "planned",
+   "asset": null,
+   "requires": [],
+   "hides": []
+  }
+ },
+ "base": {
+  "head": "head.standard",
+  "torso": "torso.standard",
+  "arms": "arms.standard",
+  "legs": "legs.standard",
+  "hands": "hands.standard",
+  "feet": "feet.standard",
+  "skin": "skin.standard",
+  "eyes": "eyes.standard",
+  "brows": "brows.standard",
+  "mouth": "mouth.standard",
+  "hair": "hair.standard",
+  "top": "top.standard",
+  "outer": null,
+  "bottoms": "bottoms.standard",
+  "shoes": "shoes.standard",
+  "glasses": null,
+  "headwear": null,
+  "ears": null,
+  "neck": null,
+  "bag": null,
+  "belt": null,
+  "clips": null,
+  "leftHand": null,
+  "rightHand": null,
+  "height": "height.regular",
+  "build": "build.classic",
+  "fabric": "fabric.cotton",
+  "tint": "tint.original",
+  "expression": "expression.neutral"
+ },
+ "presets": {
+  "A01": {
+   "skin": "skin.warm_tan",
+   "hair": "hair.black_wolf",
+   "top": "top.washed_tee",
+   "outer": "outer.burgundy_track",
+   "bottoms": "bottoms.black_denim",
+   "shoes": "shoes.charcoal_low",
+   "glasses": "glasses.red_rect",
+   "belt": "belt.keys",
+   "neck": "neck.chains"
+  },
+  "A02": {
+   "skin": "skin.deep_umber",
+   "hair": "hair.twin_puffs",
+   "top": "top.cream_crop",
+   "outer": "outer.cobalt_moto",
+   "bottoms": "bottoms.blue_wide",
+   "shoes": "shoes.black_low",
+   "bag": "bag.camera"
+  },
+  "A03": {
+   "skin": "skin.porcelain",
+   "hair": "hair.lilac_fringe",
+   "top": "top.striped_long",
+   "outer": "outer.charcoal_tee",
+   "bottoms": "bottoms.grey_cargo",
+   "shoes": "shoes.charcoal_low",
+   "neck": "neck.headphones_tag"
+  },
+  "A04": {
+   "skin": "skin.honey",
+   "hair": "hair.auburn_long",
+   "top": "top.white_collar",
+   "outer": "outer.olive_rugby",
+   "bottoms": "bottoms.dark_flare",
+   "shoes": "shoes.black_low",
+   "clips": "clips.stars",
+   "bag": "bag.cherry_satchel"
+  },
+  "A05": {
+   "skin": "skin.deep_brown",
+   "hair": "hair.short_locs",
+   "top": "top.ochre_hoodie",
+   "outer": "outer.petrol_work",
+   "bottoms": "bottoms.stone_cargo",
+   "shoes": "shoes.black_low",
+   "headwear": "headwear.ochre_cap"
+  },
+  "A06": {
+   "skin": "skin.light_tan",
+   "hair": "hair.midnight_bob",
+   "top": "top.grey_long",
+   "outer": "outer.mauve_vest",
+   "bottoms": "bottoms.purple_seam",
+   "shoes": "shoes.black_low",
+   "ears": "ears.silver_phones",
+   "belt": "belt.chain"
+  },
+  "A07": {
+   "hair": "hair.copper_shag",
+   "eyes": "eyes.slate_wide",
+   "bottoms": "bottoms.cobalt_jogger",
+   "shoes": "shoes.lilac_high",
+   "skin": "skin.porcelain",
+   "top": "top.rust_zip",
+   "height": "height.tall",
+   "build": "build.broad",
+   "expression": "expression.wink",
+   "fabric": "fabric.denim",
+   "headwear": "headwear.sand_beret"
+  },
+  "A08": {
+   "hair": "hair.violet_buns",
+   "eyes": "eyes.cocoa",
+   "bottoms": "bottoms.ivory_pleat",
+   "shoes": "shoes.engineer_boot",
+   "skin": "skin.honey",
+   "top": "top.mint_windbreaker",
+   "height": "height.compact",
+   "build": "build.classic",
+   "expression": "expression.sleepy",
+   "fabric": "fabric.leather",
+   "neck": "neck.mint_tie"
+  },
+  "A09": {
+   "hair": "hair.sandy_waves",
+   "eyes": "eyes.almond",
+   "bottoms": "bottoms.wine_flare",
+   "shoes": "shoes.school_brown",
+   "skin": "skin.deep_brown",
+   "top": "top.indigo_knit",
+   "height": "height.regular",
+   "build": "build.narrow",
+   "expression": "expression.grief",
+   "fabric": "fabric.knit",
+   "bag": "bag.violet_mini"
+  },
+  "A10": {
+   "hair": "hair.frost_braid",
+   "eyes": "eyes.doe",
+   "bottoms": "bottoms.washed_cargo",
+   "shoes": "shoes.sky_low",
+   "skin": "skin.light_tan",
+   "top": "top.rose_crop",
+   "height": "height.petite",
+   "build": "build.broad",
+   "expression": "expression.focus",
+   "fabric": "fabric.satin",
+   "belt": "belt.buckle",
+   "outer": "outer.olive_rugby"
+  },
+  "A11": {
+   "hair": "hair.pine_crop",
+   "eyes": "eyes.sharp",
+   "bottoms": "bottoms.olive_work",
+   "shoes": "shoes.oxide_runner",
+   "skin": "skin.warm_tan",
+   "top": "top.ochre_polo",
+   "height": "height.tall",
+   "build": "build.classic",
+   "expression": "expression.smirk",
+   "fabric": "fabric.cotton",
+   "clips": "clips.sun_pin"
+  },
+  "A12": {
+   "hair": "hair.pink_tails",
+   "eyes": "eyes.soft",
+   "bottoms": "bottoms.slate_straight",
+   "shoes": "shoes.charcoal_low",
+   "skin": "skin.deep_umber",
+   "top": "top.soot_jersey",
+   "height": "height.compact",
+   "build": "build.narrow",
+   "expression": "expression.shout",
+   "fabric": "fabric.denim",
+   "ears": "ears.pearl_studs"
+  },
+  "A13": {
+   "hair": "hair.wine_flick",
+   "eyes": "eyes.glacier",
+   "bottoms": "bottoms.charcoal_pinstripe",
+   "shoes": "shoes.black_low",
+   "skin": "skin.porcelain",
+   "top": "top.ivory_lace",
+   "height": "height.regular",
+   "build": "build.broad",
+   "expression": "expression.dread",
+   "fabric": "fabric.leather",
+   "glasses": "glasses.cat_eye",
+   "outer": "outer.burgundy_track"
+  },
+  "A14": {
+   "hair": "hair.raven_fan",
+   "eyes": "eyes.coal",
+   "bottoms": "bottoms.navy_pleat",
+   "shoes": "shoes.white_court",
+   "skin": "skin.honey",
+   "top": "top.ink_trench",
+   "height": "height.petite",
+   "build": "build.classic",
+   "expression": "expression.calm",
+   "fabric": "fabric.knit",
+   "headwear": "headwear.green_bucket"
+  },
+  "A15": {
+   "hair": "hair.silver_bob",
+   "eyes": "eyes.honey",
+   "bottoms": "bottoms.corduroy_tan",
+   "shoes": "shoes.red_high",
+   "skin": "skin.deep_brown",
+   "top": "top.berry_vest",
+   "height": "height.tall",
+   "build": "build.narrow",
+   "expression": "expression.tired",
+   "fabric": "fabric.satin",
+   "neck": "neck.brass_pendant"
+  },
+  "A16": {
+   "hair": "hair.cherry_coil",
+   "eyes": "eyes.lilac",
+   "bottoms": "bottoms.ink_ripped",
+   "shoes": "shoes.cream_runner",
+   "skin": "skin.light_tan",
+   "top": "top.teal_bomber",
+   "height": "height.compact",
+   "build": "build.broad",
+   "expression": "expression.blush",
+   "fabric": "fabric.cotton",
+   "bag": "bag.teal_pouch"
+  },
+  "A17": {
+   "hair": "hair.dusk_mullet",
+   "eyes": "eyes.sage",
+   "bottoms": "bottoms.violet_trim",
+   "shoes": "shoes.moss_boot",
+   "skin": "skin.warm_tan",
+   "top": "top.teal_bomber",
+   "height": "height.regular",
+   "build": "build.classic",
+   "expression": "expression.stern",
+   "fabric": "fabric.denim",
+   "bag": "bag.tool_case",
+   "hands": "hands.fingerless_gloves",
+   "belt": "belt.bottle",
+   "outer": "outer.petrol_work"
+  },
+  "A18": {
+   "hair": "hair.midnight_plait",
+   "eyes": "eyes.ruby",
+   "bottoms": "bottoms.stone_wide",
+   "shoes": "shoes.indigo_sport",
+   "skin": "skin.deep_umber",
+   "top": "top.tan_overall",
+   "height": "height.petite",
+   "build": "build.narrow",
+   "expression": "expression.curious",
+   "fabric": "fabric.leather",
+   "bag": "bag.tool_case",
+   "hands": "hands.fingerless_gloves",
+   "clips": "clips.flower"
+  },
+  "A19": {
+   "hair": "hair.buzz_fade",
+   "eyes": "eyes.steel",
+   "bottoms": "bottoms.russet_wrap",
+   "shoes": "shoes.gum_sole",
+   "skin": "skin.porcelain",
+   "top": "top.school_sailor",
+   "height": "height.tall",
+   "build": "build.broad",
+   "expression": "expression.awe",
+   "fabric": "fabric.knit",
+   "bag": "bag.tool_case",
+   "hands": "hands.fingerless_gloves",
+   "ears": "ears.ruby_drops"
+  },
+  "A20": {
+   "hair": "hair.amber_quiff",
+   "eyes": "eyes.onyx",
+   "bottoms": "bottoms.black_denim",
+   "shoes": "shoes.tan_loafer",
+   "skin": "skin.honey",
+   "top": "top.plum_cardigan",
+   "height": "height.compact",
+   "build": "build.classic",
+   "expression": "expression.neutral",
+   "fabric": "fabric.satin",
+   "bag": "bag.tool_case",
+   "hands": "hands.fingerless_gloves",
+   "glasses": "glasses.ivory_frame",
+   "outer": "outer.cobalt_moto"
+  },
+  "A21": {
+   "hair": "hair.cyan_undercut",
+   "eyes": "eyes.jade",
+   "bottoms": "bottoms.blue_wide",
+   "shoes": "shoes.lilac_high",
+   "skin": "skin.deep_brown",
+   "top": "top.school_sailor",
+   "height": "height.regular",
+   "build": "build.narrow",
+   "expression": "expression.joy",
+   "fabric": "fabric.cotton",
+   "neck": "neck.mint_tie",
+   "headwear": "headwear.cream_watchcap"
+  },
+  "A22": {
+   "hair": "hair.chestnut_layers",
+   "eyes": "eyes.ocean",
+   "bottoms": "bottoms.grey_cargo",
+   "shoes": "shoes.engineer_boot",
+   "skin": "skin.light_tan",
+   "top": "top.plum_cardigan",
+   "height": "height.petite",
+   "build": "build.broad",
+   "expression": "expression.laugh",
+   "fabric": "fabric.denim",
+   "neck": "neck.mint_tie"
+  },
+  "A23": {
+   "hair": "hair.storm_ponytail",
+   "eyes": "eyes.closed",
+   "bottoms": "bottoms.dark_flare",
+   "shoes": "shoes.school_brown",
+   "skin": "skin.warm_tan",
+   "top": "top.navy_blazer",
+   "height": "height.tall",
+   "build": "build.classic",
+   "expression": "expression.surprise",
+   "fabric": "fabric.leather",
+   "neck": "neck.mint_tie",
+   "bag": "bag.tool_case"
+  },
+  "A24": {
+   "hair": "hair.ginger_curls",
+   "eyes": "eyes.wide",
+   "bottoms": "bottoms.stone_cargo",
+   "shoes": "shoes.sky_low",
+   "skin": "skin.deep_umber",
+   "top": "top.lemon_pullover",
+   "height": "height.compact",
+   "build": "build.narrow",
+   "expression": "expression.worry",
+   "fabric": "fabric.knit",
+   "neck": "neck.mint_tie",
+   "belt": "belt.coin_purse"
+  },
+  "A25": {
+   "hair": "hair.teal_shag",
+   "eyes": "eyes.hazel",
+   "bottoms": "bottoms.purple_seam",
+   "shoes": "shoes.oxide_runner",
+   "skin": "skin.porcelain",
+   "top": "top.school_sailor",
+   "height": "height.regular",
+   "build": "build.broad",
+   "expression": "expression.anger",
+   "fabric": "fabric.satin",
+   "neck": "neck.mint_tie",
+   "clips": "clips.triangle",
+   "outer": "outer.burgundy_track"
+  },
+  "A26": {
+   "hair": "hair.straw_crop",
+   "eyes": "eyes.amber",
+   "bottoms": "bottoms.cobalt_jogger",
+   "shoes": "shoes.charcoal_low",
+   "skin": "skin.honey",
+   "top": "top.plum_cardigan",
+   "height": "height.petite",
+   "build": "build.classic",
+   "expression": "expression.doubt",
+   "fabric": "fabric.cotton",
+   "neck": "neck.mint_tie",
+   "ears": "ears.black_cans"
+  },
+  "A27": {
+   "hair": "hair.mocha_bob",
+   "eyes": "eyes.sea",
+   "bottoms": "bottoms.ivory_pleat",
+   "shoes": "shoes.black_low",
+   "skin": "skin.deep_brown",
+   "top": "top.chalk_smock",
+   "height": "height.tall",
+   "build": "build.narrow",
+   "expression": "expression.wink",
+   "fabric": "fabric.denim",
+   "glasses": "glasses.blue_lens"
+  },
+  "A28": {
+   "hair": "hair.plum_wave",
+   "eyes": "eyes.moss",
+   "bottoms": "bottoms.wine_flare",
+   "shoes": "shoes.white_court",
+   "skin": "skin.light_tan",
+   "top": "top.grey_suit",
+   "height": "height.compact",
+   "build": "build.broad",
+   "expression": "expression.sleepy",
+   "fabric": "fabric.leather",
+   "headwear": "headwear.navy_cap"
+  },
+  "A29": {
+   "hair": "hair.salt_part",
+   "eyes": "eyes.sky",
+   "bottoms": "bottoms.washed_cargo",
+   "shoes": "shoes.red_high",
+   "skin": "skin.warm_tan",
+   "top": "top.sage_apron",
+   "height": "height.regular",
+   "build": "build.classic",
+   "expression": "expression.grief",
+   "fabric": "fabric.knit",
+   "neck": "neck.navy_muffler",
+   "outer": "outer.petrol_work"
+  },
+  "A30": {
+   "hair": "hair.ink_coils",
+   "eyes": "eyes.slate",
+   "bottoms": "bottoms.olive_work",
+   "shoes": "shoes.cream_runner",
+   "skin": "skin.deep_umber",
+   "top": "top.violet_coat",
+   "height": "height.petite",
+   "build": "build.narrow",
+   "expression": "expression.focus",
+   "fabric": "fabric.satin",
+   "bag": "bag.tan_tote"
+  },
+  "A31": {
+   "hair": "hair.umber_sweep",
+   "eyes": "eyes.slate_wide",
+   "bottoms": "bottoms.slate_straight",
+   "shoes": "shoes.moss_boot",
+   "skin": "skin.porcelain",
+   "top": "top.dune_knit",
+   "height": "height.tall",
+   "build": "build.broad",
+   "expression": "expression.smirk",
+   "fabric": "fabric.cotton",
+   "belt": "belt.radio"
+  },
+  "A32": {
+   "hair": "hair.steel_bun",
+   "eyes": "eyes.cocoa",
+   "bottoms": "bottoms.charcoal_pinstripe",
+   "shoes": "shoes.indigo_sport",
+   "skin": "skin.honey",
+   "top": "top.violet_coat",
+   "height": "height.compact",
+   "build": "build.classic",
+   "expression": "expression.calm",
+   "fabric": "fabric.denim",
+   "glasses": "glasses.wire_round",
+   "clips": "clips.pearl_bar"
+  },
+  "A33": {
+   "hair": "hair.sand_slick",
+   "eyes": "eyes.almond",
+   "bottoms": "bottoms.navy_pleat",
+   "shoes": "shoes.gum_sole",
+   "skin": "skin.deep_brown",
+   "top": "top.dune_knit",
+   "height": "height.compact",
+   "build": "build.narrow",
+   "expression": "expression.calm",
+   "fabric": "fabric.leather",
+   "glasses": "glasses.wire_round",
+   "ears": "ears.lime_phones"
+  },
+  "A34": {
+   "hair": "hair.bronze_cut",
+   "eyes": "eyes.doe",
+   "bottoms": "bottoms.corduroy_tan",
+   "shoes": "shoes.tan_loafer",
+   "skin": "skin.light_tan",
+   "top": "top.night_shell",
+   "height": "height.compact",
+   "build": "build.broad",
+   "expression": "expression.calm",
+   "fabric": "fabric.knit",
+   "glasses": "glasses.wire_round"
+  },
+  "A35": {
+   "hair": "hair.white_pixie",
+   "eyes": "eyes.sharp",
+   "bottoms": "bottoms.ink_ripped",
+   "shoes": "shoes.lilac_high",
+   "skin": "skin.warm_tan",
+   "top": "top.night_shell",
+   "height": "height.tall",
+   "build": "build.classic",
+   "expression": "expression.tired",
+   "fabric": "fabric.satin",
+   "headwear": "headwear.sand_beret"
+  },
+  "A36": {
+   "hair": "hair.ash_crown",
+   "eyes": "eyes.soft",
+   "bottoms": "bottoms.violet_trim",
+   "shoes": "shoes.engineer_boot",
+   "skin": "skin.deep_umber",
+   "top": "top.washed_tee",
+   "height": "height.compact",
+   "build": "build.narrow",
+   "expression": "expression.blush",
+   "fabric": "fabric.cotton",
+   "neck": "neck.mint_tie",
+   "outer": "outer.mauve_vest"
+  },
+  "A37": {
+   "hair": "hair.snow_roll",
+   "eyes": "eyes.glacier",
+   "bottoms": "bottoms.stone_wide",
+   "shoes": "shoes.school_brown",
+   "skin": "skin.porcelain",
+   "top": "top.cream_crop",
+   "height": "height.regular",
+   "build": "build.broad",
+   "expression": "expression.stern",
+   "fabric": "fabric.denim",
+   "bag": "bag.violet_mini"
+  },
+  "A38": {
+   "hair": "hair.obsidian_veil",
+   "eyes": "eyes.coal",
+   "bottoms": "bottoms.russet_wrap",
+   "shoes": "shoes.sky_low",
+   "skin": "skin.honey",
+   "top": "top.dune_knit",
+   "height": "height.petite",
+   "build": "build.classic",
+   "expression": "expression.curious",
+   "fabric": "fabric.leather",
+   "belt": "belt.buckle"
+  },
+  "A39": {
+   "hair": "hair.jade_lob",
+   "eyes": "eyes.honey",
+   "bottoms": "bottoms.black_denim",
+   "shoes": "shoes.oxide_runner",
+   "skin": "skin.deep_brown",
+   "top": "top.night_shell",
+   "height": "height.tall",
+   "build": "build.narrow",
+   "expression": "expression.awe",
+   "fabric": "fabric.knit",
+   "clips": "clips.sun_pin"
+  },
+  "A40": {
+   "hair": "hair.chalk_spikes",
+   "eyes": "eyes.lilac",
+   "bottoms": "bottoms.blue_wide",
+   "shoes": "shoes.charcoal_low",
+   "skin": "skin.light_tan",
+   "top": "top.washed_tee",
+   "height": "height.compact",
+   "build": "build.broad",
+   "expression": "expression.neutral",
+   "fabric": "fabric.satin",
+   "ears": "ears.pearl_studs"
+  }
+ },
+ "fitExceptions": [
+  [
+   "headwear.ochre_cap",
+   "ears.silver_phones"
+  ]
+ ],
+ "fitVerified": [],
+ "names": [
+  "Redline",
+  "Flash",
+  "Haze",
+  "Clover",
+  "Ochre",
+  "Echo",
+  "Fuse",
+  "Orbit",
+  "Cove",
+  "Lumi",
+  "Reef",
+  "Poppy",
+  "Vesper",
+  "Rune",
+  "Onyx",
+  "Dahlia",
+  "Axel",
+  "Flint",
+  "Jet",
+  "Sienna",
+  "Nori",
+  "Chai",
+  "Mira",
+  "Sol",
+  "Ravi",
+  "Fern",
+  "Ellis",
+  "Isha",
+  "Leon",
+  "Zara",
+  "Kiran",
+  "Iris",
+  "Arun",
+  "June",
+  "Basil",
+  "Vale",
+  "Moth",
+  "Frost",
+  "Hazel",
+  "Dev"
+ ],
+ "groups": [
+  "Original six",
+  "Original six",
+  "Original six",
+  "Original six",
+  "Original six",
+  "Original six",
+  "Streetwear",
+  "Streetwear",
+  "Streetwear",
+  "Streetwear",
+  "Streetwear",
+  "Streetwear",
+  "Alternative",
+  "Alternative",
+  "Alternative",
+  "Alternative",
+  "Garage",
+  "Garage",
+  "Garage",
+  "Garage",
+  "Students",
+  "Students",
+  "Students",
+  "Students",
+  "Students",
+  "Students",
+  "Professionals",
+  "Professionals",
+  "Professionals",
+  "Professionals",
+  "Professionals",
+  "Elders",
+  "Elders",
+  "Elders",
+  "Mysterious",
+  "Mysterious",
+  "Mysterious",
+  "Residents",
+  "Residents",
+  "Residents"
+ ],
+ "motions": [
+  "Idle",
+  "Walk",
+  "Run",
+  "Jump",
+  "Climb",
+  "Hands in pockets",
+  "Fix hair",
+  "Shrug",
+  "Cry",
+  "Laugh",
+  "Startled",
+  "Slow turn",
+  "Look back",
+  "Entrance",
+  "Handshake",
+  "Hug",
+  "Exchange",
+  "Sit",
+  "Sip",
+  "Phone",
+  "Ride",
+  "Drive",
+  "Repair"
+ ],
+ "locations": [
+  "Station",
+  "Neon market",
+  "Garage",
+  "Cafe interior",
+  "Pine bridge",
+  "Classroom",
+  "Old town",
+  "Mountain pass"
+ ],
+ "vehicles": [
+  "Cafe racer",
+  "Cruiser",
+  "Sport bike",
+  "Tuner coupe",
+  "Vintage sedan",
+  "Off roader",
+  "Train",
+  "Bus"
+ ],
+ "sets": [
+  "Shop",
+  "Window",
+  "Shutter",
+  "Cafe table",
+  "Bench",
+  "Lamp",
+  "Power lines",
+  "Road",
+  "Bridge",
+  "Tree",
+  "Mountain",
+  "Rail crossing",
+  "Sign",
+  "Planter",
+  "Fence",
+  "Stair",
+  "Vending machine",
+  "Bollard"
+ ]
+}
