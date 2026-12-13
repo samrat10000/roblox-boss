@@ -6,7 +6,7 @@ Phase 1 of `PLAN.md`: planning and the look site. Codex's turn.
 
 ## Working now
 
-(nobody)
+Codex — Phase 1 planning/ and site/ for Dhundgarh, cast and Platform 1.
 
 ## Next
 
