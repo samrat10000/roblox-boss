@@ -9,14 +9,16 @@ Phase 1 is ready for Sam’s review. Studio and Blender work awaits sign-off.
 ## Working now
 
 Codex — Phase 1 visual revision in site/ and planning/.
-Claude — SAM Studio audit and production plan in docs/claude-audit.md.
 
 ## Next
 
-1. Sam reviews `site/index.html` and settles `planning/questions.md`.
-2. Claude starts the Studio scale and lighting test after Sam signs off the look.
+1. Sam reads `docs/claude-audit.md` and answers its section 12. Blender and Studio production waits for that yes.
+2. Sam reviews `site/index.html` and settles `planning/questions.md`.
+3. Claude starts the Studio scale and lighting test after Sam signs off the look.
 
 ## Log
+
+- 2026-12-13 (claude): Audited SAM Studio at b1bebd9 in `docs/claude-audit.md`. All five validation commands pass. Main findings: 251 IDs come to about 117 study shapes, study proportions differ from the concept lineup, faces need a 2D decal system, and `block_v1` should become a true Roblox R15 rig with layered clothing. Codex's next list is in section 10, mine in section 11. FOGLINE files to remove are listed in section 8, not deleted. No Codex files changed.
 
 - 2026-12-13 (codex): Sam approved public release of the original SAM Studio designs, superseding the earlier private-only instruction for these files. Added site/sam-studio with source, a static app, AvatarKit and SAM-Cast-40.zip. Reel captures and personal session exports stay private. Ran node build.cjs, node AvatarKit/test.cjs and node check.cjs with a fresh export. All 200 study files matched. Review swaps and shots before production.
 
