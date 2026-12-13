@@ -6,6 +6,8 @@ Phase 1 is ready for Sam’s review. Studio and Blender work awaits sign-off.
 
 ## Working now
 
+Codex — Publish Sam’s approved public SAM Studio source, catalog and cast studies under site/sam-studio/.
+
 Codex — Phase 1 visual revision in site/ and planning/.
 
 ## Next
