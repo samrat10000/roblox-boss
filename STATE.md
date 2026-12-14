@@ -8,8 +8,6 @@ Phase 1 is ready for Sam’s review. Studio and Blender work awaits sign-off.
 
 ## Working now
 
-Codex — A01 hair, garment volume and profile refinement.
-
 Codex — A01 portrait and 3D study in SAM Studio.
 
 Codex — Phase 1 visual revision in site/ and planning/.
@@ -21,6 +19,8 @@ Codex — Phase 1 visual revision in site/ and planning/.
 3. Claude starts the Studio scale and lighting test after Sam signs off the look.
 
 ## Log
+
+- 2026-12-14 (codex): Redline second pass adds swept rear hair, new sleeve and side UVs, cuffs, rear pockets, contact shading and a three-quarter review camera. Rechecked both browser builds, export ZIPs, Blender GLB round trip and recipe and projection tests. Review side seams and the glasses at close range. Still an unrigged study.
 
 - 2026-12-14 (codex): A01 Redline portrait study added to SAM Studio with textured OBJ, Blender, GLB and updated cast ZIP. Open #review-A01 for comparison. Checked browser downloads, Blender import and GLB round trip, all presets and motion tests. Review hair, profile and sleeve seams before extending to A02. Side and back inferred. Swaps use simpler meshes. Rig and physical fit pending.
 
