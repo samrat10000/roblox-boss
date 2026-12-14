@@ -42,6 +42,11 @@ for(const pose of [0,1,2]){
 const haze=resolve({preset:'A03'}).selected
 for(const pose of [0,1,2]){
  const model=geometry(haze,pose)
+ // Guard the actual head silhouette, independent of bangs and painted shading.
+ const jaw=model.find(p=>p.slot==='head').pts
+ const halfWidth=y=>Math.max(...jaw.filter(p=>Math.abs(748-p[1]*6.32-y)<.01).map(p=>Math.abs(p[0])*6.32))
+ for(const [y,w] of [[242,51],[261,44],[272,35],[279,21]])assert(Math.abs(halfWidth(y)-w)<.1,'A03 jaw at '+y)
+ assert(model.filter(p=>p.slot==='eyes').every(p=>p.pts.every(v=>v[2]*6.32>59.8)))
  for(const slot of ['hair','eyes','brows','neck','mouth','outer','top','bottoms','shoes','hands'])assert(model.some(p=>p.id===haze[slot]))
  for(const p of model){
   assert(p.haze&&p.faces.every(face=>face.every(i=>i>=0&&i<p.pts.length)))
