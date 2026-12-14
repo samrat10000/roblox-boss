@@ -8,6 +8,8 @@ Phase 1 is ready for Sam’s review. Studio and Blender work awaits sign-off.
 
 ## Working now
 
+Codex — A01 face and glasses at oblique angles.
+
 Codex — A01 portrait and 3D study in SAM Studio.
 
 Codex — Phase 1 visual revision in site/ and planning/.
