@@ -52,6 +52,10 @@ function results(){
  }).join('')||'<p>No matching parts.</p>';observeParts()
 }
 function render(){
+ if(location.hash==='#review-A01'){
+  current={preset:'A01',swap:{}};compare=true;stance=0;zoom=false;mode='model';setCamera(0)
+  history.replaceState(null,'','#creator')
+ }
  page=routes.indexOf(location.hash.slice(1));if(page<0)page=0
  $('nav').innerHTML=routes.map((k,i)=>'<a href="#'+k+'" '+(i===page?'class="active" aria-current="page"':'')+'>'+titles[i]+'</a>').join('')
  $('nav').insertBefore($('nav a[href="#phonk"]'),$('nav').children[1])
@@ -104,7 +108,7 @@ function action(a,n){
  if(a==='remove'){if(confirm('Remove this saved look?')){saved.splice(+n,1);persist()}}
  if(a==='load'||a==='preset'||a==='demo'||a==='blank'){
  const look=a==='load'?saved[n].look:a==='preset'?{preset:n}:a==='demo'?JSON.parse(files['demo.json']):{preset:'A01',swap:c.base}
- update(look);view=0;group='Wardrobe';zoom=false;return jump('creator')
+ update(look);stance=0;view=0;group='Wardrobe';zoom=false;return jump('creator')
  }
  if(a==='blueprints')return jump('blueprints')
  if(a==='resume')return jump('creator')

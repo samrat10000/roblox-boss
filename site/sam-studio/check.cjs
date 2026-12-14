@@ -1,5 +1,5 @@
 const fs=require('fs'),assert=require('assert/strict'),d='dist/',write=process.argv[2]
-eval(['data','draw','details','model','render3','research','stage'].map(f=>fs.readFileSync(d+f+'.js','utf8')).join('\n').replace('const options=',"const ids=Object.keys(c.presets);const options=")+`
+eval(['data','draw','details','redline-map','redline','model','render3','research','stage'].map(f=>fs.readFileSync(d+f+'.js','utf8')).join('\n').replace('const options=',"const ids=Object.keys(c.presets);const options=")+`
 assert.equal(ids.length,40)
 assert.equal(new Set(ids.map(preset=>resolve({preset}).signature)).size,40)
 for(const {swap} of c.phonk){
@@ -12,6 +12,19 @@ assert.equal(reels.length,14);assert.equal(reels.flatMap(x=>x.times).length,188)
 for(const f of reels.flatMap(i=>i.frames))assert(fs.existsSync(d+f))
 const db=JSON.parse(files['production.json'])
 for(const asset of Object.values(db.assets))for(let dep of asset.depends)assert(Object.hasOwn(db.assets,dep))
+const red=resolve({preset:'A01'}).selected
+for(const pose of [0,1,2]){
+ const figure=geometry(red,pose)
+ assert(figure.some(p=>p.uv))
+ for(const p of figure){
+  assert(p.faces.every(f=>f.every(i=>i>=0&&i<p.pts.length)))
+  if(p.uv)assert(p.uv.length===p.pts.length&&p.uv.every(([x,y])=>x>=0&&x<319&&y>=0&&y<767))
+ }
+ const pack=makeOBJ(figure)
+ assert(pack['study.mtl'].includes('map_Kd Redline.png'))
+ assert(pack['Redline.png'].length>1000)
+ assert(pack['study.obj'].includes('vt '))
+}
 const fitRecipe=resolve({preset:'A05'}).selected
 assert.equal(fitRecipe.portraitFit,'A05')
 assert(!JSON.stringify(fitRecipe).includes('portraitFit'))

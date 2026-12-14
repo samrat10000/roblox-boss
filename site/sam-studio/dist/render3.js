@@ -3,9 +3,9 @@ function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
  const rgba=new Uint8ClampedArray(w*h*4),depth=new Float32Array(w*h).fill(-1e5)
  const detail=mesh.some(p=>p.detailed),grain=detail?new Uint8Array(w*h):null
  const spread=mesh.some(p=>p.slot==='hands'&&p.pts.some(v=>Math.abs(v[0])>32))
- const portrait=mesh[0]?.portrait,scale=Math.min(h/(zoom?(portrait?34:55):portrait?107:116),w/(zoom?(portrait?34:55):spread?105:portrait?49:86)),cx=Math.cos(yaw),sx=Math.sin(yaw),cy=Math.cos(pitch),sy=Math.sin(pitch)
+ const portrait=mesh[0]?.portrait,redlineFit=mesh[0]?.uv&&mesh[0].slot==='torso',scale=Math.min(h/(zoom?(portrait?34:55):redlineFit?108.5:portrait?107:116),w/(zoom?(portrait?34:55):spread?105:portrait?49:86)),cx=Math.cos(yaw),sx=Math.sin(yaw),cy=Math.cos(pitch),sy=Math.sin(pitch)
  const project=([x,y,z])=>{
-  y-=zoom?(portrait?84:75):49
+  y-=zoom?(portrait?84:75):redlineFit?48.45:49
   let X=cx*x+sx*z,Z=cx*z-sx*x
   return [w*.5+scale*X,h*.5-scale*(cy*y-sy*Z),sy*y+cy*Z]
  }
@@ -13,6 +13,7 @@ function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
   const strength=part.detailed?({bottoms:23,outer:10,hair:19,headwear:13,top:10}[part.slot]||0):0
   const pts=part.pts.map(project),r=part.rgb>>16,g=part.rgb>>8&255,b=part.rgb&255
   for(const [ia,ib,ic] of part.faces){
+   const uv=part.uv,A=uv?.[ia],Buv=uv?.[ib],Cuv=uv?.[ic]
    const a=pts[ia],B=pts[ib],C=pts[ic]
    const x=B[0]-a[0],y=B[1]-a[1],z=B[2]-a[2],u=C[0]-a[0],v=C[1]-a[1],q=C[2]-a[2],den=x*v-y*u
    if(den>=-1e-7)continue
@@ -28,6 +29,21 @@ function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
     if(i<-.000001||j<-.000001||i+j>1.000001)continue
     const d=a[2]+i*z+j*q,n=Y*w+X
     if(d<=depth[n])continue
+    if(uv){
+     const U=A[0]+i*(Buv[0]-A[0])+j*(Cuv[0]-A[0]),V=A[1]+i*(Buv[1]-A[1])+j*(Cuv[1]-A[1])
+     const u0=Math.floor(U),v0=Math.floor(V),du=U-u0,dv=V-v0
+     const pixel=(u0+320*v0)*3
+     const shade=.78+.22*nz+.12*ny-.08*nx
+     depth[n]=d
+     for(let k=0;k<3;k++){
+      const a=pixel+k,b=a+960
+      const top=redlineRGB.charCodeAt(a)*(1-du)+redlineRGB.charCodeAt(a+3)*du
+      const bottom=redlineRGB.charCodeAt(b)*(1-du)+redlineRGB.charCodeAt(b+3)*du
+      rgba[n*4+k]=(top*(1-dv)+bottom*dv)*shade
+     }
+     rgba[n*4+3]=255
+     continue
+    }
     if(detail)grain[n]=strength;depth[n]=d;rgba[n*4]=red;rgba[n*4+1]=green;rgba[n*4+2]=blue;rgba[n*4+3]=255
    }
   }
@@ -55,14 +71,20 @@ function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
  return rgba
 }
 function makeOBJ(mesh){
+ const textured=mesh.some(p=>p.uv)
  let offset=1,body=['# AvatarKit study | Y up | not rigged','mtllib study.mtl'],mtl=new Map()
  for(const p of mesh){
-  let mat='m'+p.col.slice(1)
+  let mat=p.uv?'Redline':'m'+p.col.slice(1)
   mtl.set(mat,'newmtl '+mat+'\nKd '+[p.rgb>>16,p.rgb>>8&255,p.rgb&255].map(x=>(x/255).toFixed(4)).join(' '))
+  if(p.uv)mtl.set(mat,'newmtl Redline\nKd 1 1 1\nmap_Kd Redline.png')
   body.push('g '+p.id,'usemtl '+mat)
   for(const v of p.pts)body.push('v '+v.map(x=>(x/100).toFixed(6)).join(' '))
-  for(const f of p.faces)body.push('f '+f.map(x=>x+offset).join(' '))
+  if(textured)for(let i=0;i<p.pts.length;i++){
+   const [u,v]=p.uv?.[i]||[0,0]
+   body.push('vt '+((u+.5)/320).toFixed(6)+' '+(1-(v+.5)/768).toFixed(6))
+  }
+  for(const f of p.faces)body.push('f '+f.map(x=>p.uv?(x+offset)+'/'+(x+offset):x+offset).join(' '))
   offset+=p.pts.length
  }
- return {'study.obj':body.join('\n'),'study.mtl':[...mtl.values()].join('\n\n')}
+ return {...(mtl.has('Redline')?{'Redline.png':Uint8Array.from(atob(redlinePNG),x=>x.charCodeAt(0))}:{}),'study.obj':body.join('\n'),'study.mtl':[...mtl.values()].join('\n\n')}
 }

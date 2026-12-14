@@ -23,8 +23,8 @@ function moving(mesh,m,t,partner=false){
  const swing=[.03,u*.68,1.1*u,.3,u, .45,.45,.72,1.5,.48,-.42,0,.02,.48*u,1.15,1.35,1.1,.8,1.35,1.35,1.14,1.4,1.12+u*.35][m]
  const leg=m===1?.53*u:m===2?1.02*u:m===4?.58*u:m===13?.44*u:0
  return mesh.map(p=>{
- const [x,y,z]=p.pts[0],side=x<0?-1:1
- let limb=['arms','hands','leftHand','rightHand'].includes(p.slot)||(['outer','top'].includes(p.slot)&&Math.abs(p.pts.reduce((a,v)=>a+v[0],0)/p.pts.length)>14)
+ const [x,y,z]=p.pts[0],side=p.arm||(x<0?-1:1)
+ let limb=p.arm!==undefined?!!p.arm:['arms','hands','leftHand','rightHand'].includes(p.slot)||(['outer','top'].includes(p.slot)&&Math.abs(p.pts.reduce((a,v)=>a+v[0],0)/p.pts.length)>14)
  const lower=['legs','feet','shoes','bottoms'].includes(p.slot),head=['head','hair','eyes','brows','mouth','clips','glasses','headwear','ears'].includes(p.slot)
  let A=0,B=0,D=0,ox=0,oy=0
  if(limb){ox=side*17;oy=59;A=side*arm;B=-swing*([1,2,4,13].includes(m)?side:1)

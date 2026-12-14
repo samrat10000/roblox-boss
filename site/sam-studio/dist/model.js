@@ -1,5 +1,9 @@
 // All dimensions in study units. Feet on Y=0, Z faces the lens.
 function geometry(s,pose=0){
+ if(s.portraitFit==='A01'){
+  const base=resolve({preset:'A01'}).selected
+  if(Object.keys(s).every(k=>s[k]===base[k]))return redline(s,pose)
+ }
  const out=[],sk=color(s.skin),k=n=>key(s[n]),ink='#1b1924',metal='#c2c4d0',paper='#fff8ef',hair=color(s.hair),pants=color(s.bottoms),tee=color(s.top),coat=color(s.outer),o=k('outer'),h=k('hair')
  let pivot=null
  const turn=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]
@@ -230,7 +234,18 @@ function geometry(s,pose=0){
  if(s.ears&&!/hoop|stud|drops/.test(s.ears))box('ears',metal,0,92,0,33,2.8,4,1.35)
  if(s.headwear){box('headwear',color(s.headwear),0,90,0,34,10,29,4.9);box('headwear',color(s.headwear),0,86,-15,27,2,13,1);box('headwear',ink,0,87,14,8,4,2,.9)}
  if(s.clips)for(let i=0;i<2;i++)for(let j=0;j<3;j++)box('clips',metal,10+i*3,84-i*4,15,5,1,.7,.28,j*1.047)
- return enrich(out,s,box,rod,both,pose)
+ const basic=enrich(out,s,box,rod,both,pose)
+ if(s.portraitFit!=='A01')return basic
+ // Retain the original portrait head through outfit changes.
+ const head=['head','hair','glasses','eyes','brows','mouth','ears','headwear','clips']
+ const original=resolve({preset:'A01'}).selected
+ if([...head,'expression','skin','height','build'].some(k=>s[k]!==original[k]))return basic
+ const body=basic.filter(p=>!head.includes(p.slot))
+ for(const p of body){
+  p.portrait=true
+  for(const v of p.pts){v[1]*=1.135;v[0]*=.92}
+ }
+ return redlineHead(s,pose,head).concat(body)
 }
 
 // A05 portrait fit. Apparel is selected by catalog ID, independent of preset.

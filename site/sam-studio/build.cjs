@@ -6,6 +6,6 @@ for(let file of fs.readdirSync(d,{recursive:true}))if(/\.(png|webp|jpg)$/.test(f
  let mime=file.split('.').pop().replace('jpg','jpeg')
  images[file.replaceAll('\\','/')]='data:image/'+mime+';base64,'+fs.readFileSync(d+file).toString('base64')
 }
-let html=read(d+'index.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read(d+'style.css').replaceAll('url(lineup.png)','var(--sheet)')+'</style><script>const embedded='+JSON.stringify(images)+';document.documentElement.style.setProperty("--sheet","url("+embedded[\"lineup.png\"]+")")</script>').replace(/<script src="(.*?)"><\/script>/g,(_,f)=>'<script>'+read(d+f).replaceAll('</script','<\\/script')+'</script>')
+let html=read(d+'index.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read(d+'style.css').replaceAll('url(lineup.png)','var(--sheet)')+'</style><script>const embedded='+JSON.stringify(images)+';const sheetURL=URL.createObjectURL(new Blob([Uint8Array.from(atob(embedded["lineup.png"].split(",")[1]),c=>c.charCodeAt(0))],{type:"image/png"}));document.documentElement.style.setProperty("--sheet","url("+sheetURL+")")</script>').replace(/<script src="(.*?)"><\/script>/g,(_,f)=>'<script>'+read(d+f).replaceAll('</script','<\\/script')+'</script>')
 fs.writeFileSync('SAM-Studio.html',html)
 console.log('Embedded assets',Object.keys(images).length)
