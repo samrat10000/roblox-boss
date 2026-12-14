@@ -17,8 +17,14 @@ for(const pose of [0,1,2]){
  const figure=geometry(red,pose)
  assert(figure.some(p=>p.uv))
  for(const p of figure){
+  if(p.slot==='head')assert(p.uv.every(([,v])=>v>768&&v<910))
+  if(p.slot==='eyes')assert(p.uv.every(([,v])=>v>950&&v<980))
+  if(p.slot==='hair'&&p.uv)assert(p.uv.every(([,v])=>v<768))
+  if(['glasses','mouth','brows'].includes(p.slot))assert(!p.uv)
+ }
+ for(const p of figure){
   assert(p.faces.every(f=>f.every(i=>i>=0&&i<p.pts.length)))
-  if(p.uv)assert(p.uv.length===p.pts.length&&p.uv.every(([x,y])=>x>=0&&x<319&&y>=0&&y<767))
+  if(p.uv)assert(p.uv.length===p.pts.length&&p.uv.every(([x,y])=>x>=0&&x<319&&y>=0&&y<1023))
  }
  const pack=makeOBJ(figure)
  assert(pack['study.mtl'].includes('map_Kd Redline.png'))

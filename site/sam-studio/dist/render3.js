@@ -95,7 +95,7 @@ function makeOBJ(mesh){
   for(const v of p.pts)body.push('v '+v.map(x=>(x/100).toFixed(6)).join(' '))
   if(textured)for(let i=0;i<p.pts.length;i++){
    const [u,v]=p.uv?.[i]||[0,0]
-   body.push('vt '+((u+.5)/320).toFixed(6)+' '+(1-(v+.5)/768).toFixed(6))
+   body.push('vt '+((u+.5)/320).toFixed(6)+' '+(1-(v+.5)/1024).toFixed(6))
   }
   for(const f of p.faces)body.push('f '+f.map(x=>p.uv?(x+offset)+'/'+(x+offset):x+offset).join(' '))
   offset+=p.pts.length

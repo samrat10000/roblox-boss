@@ -52,8 +52,9 @@ function results(){
  }).join('')||'<p>No matching parts.</p>';observeParts()
 }
 function render(){
- if(location.hash==='#review-A01'){
+ if(['#review-A01','#face-A01'].includes(location.hash)){
   current={preset:'A01',swap:{}};compare=true;stance=0;zoom=false;mode='model';setCamera(0)
+  if(location.hash==='#face-A01'){compare=false;zoom=true;yaw=-1.05;tilt=.04;view=-1}
   history.replaceState(null,'','#creator')
  }
  page=routes.indexOf(location.hash.slice(1));if(page<0)page=0
