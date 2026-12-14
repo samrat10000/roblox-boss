@@ -24,22 +24,25 @@ function redline(s,pose){
   // Split UVs at the side seam so the back never interpolates across the face.
   let map=uv&&xyz.map(([x,y,z],i)=>{
    // Reduce the projection near the tangent. The outer seam uses the garment fabric.
-   if(uv?.back && (i%n===0||i%n===n/2))return uv.back(x,y,z,i%n/n)
-   if(uv===sleeveMap&&Math.sin(tau*i/n)<.41)return [132+10*Math.cos(tau*i/n),352+(y-313)*.27]
+   if(uv?.back && uv!==jean && (i%n===0||i%n===n/2))return uv.back(x,y,z,i%n/n)
+
    return uv(x,y,z,1,i%n/n)
   })
   if(uv?.back){
    const copies=new Map()
    for(let face of faces){
-    if(!face.some(i=>i%n>n/2)||face.every(i=>i<n||i>=m)&&face.some(i=>i%n<n/2))continue
+    const sidePanel=uv===jean&&face.every(i=>Math.abs(Math.cos(tau*i/n))>.78)&&face.every(i=>i>=n&&i<m)
+    if(!sidePanel&&(!face.some(i=>i%n>n/2)||face.every(i=>i<n||i>=m)&&face.some(i=>i%n<n/2)))continue
     for(let k=0;k<3;k++){
      const i=face[k]
-     if(!copies.has(i)){
-      copies.set(i,pts.length)
+     const key=sidePanel?i+xyz.length:i
+     if(!copies.has(key)){
+      copies.set(key,pts.length)
       pts.push(pts[i].slice())
-      map.push(uv.back(...xyz[i],i%n/n))
+      const [,y,z]=xyz[i]
+      map.push(sidePanel?[18+z*.35,y]:uv.back(...xyz[i],i%n/n))
      }
-     face[k]=copies.get(i)
+     face[k]=copies.get(key)
     }
    }
   }
@@ -75,30 +78,34 @@ function redline(s,pose){
   }),uv)
  }
  const line=(slot,col,p,r)=>sweep(slot,col,p.map(v=>[...v,r]),null,1,6,2)
- const coat=wrap(122,350,24,55),jean=wrap(196,534,40,154)
- jean.back=(x,y,z,t)=>[216+29*Math.cos(t*tau),527+(y-470)*.76]
+ const coat=wrap(122,350,24,55),jean=(x,y)=>[x,y]
+ jean.back=(x,y,z,t)=>[220+(y<560?23:34)*Math.cos(t*tau),y<560?526+(y-470)*.48:569+(y-560)*.93]
  coat.back=(x,y,z,t)=>[128+17*Math.cos(t*tau),350+(y-290)*.29]
- const sleeveMap=wrap(124,350,18,51)
- sleeveMap.back=(x,y,z,t)=>[130+13*Math.cos(t*tau),350+(y-313)*.32]
+ const sleeveMap=(x,y,z,f,t)=>[207+103*Math.cos(t*tau)*arm,3+114*(y-313)/172]
  const hairMap=(x,y,z)=>z>26?[x,y]:[133+13*Math.cos(x*.12+z*.025),182+9*Math.sin(y*.049)]
  loft('torso',tan,[[260,172,33,34],[328,172,33,34]],wrap(164,269,16,8))
  loft('top',dark,[[297,172,29,30],[312,172,60,39],[462,172,64,42],[483,172,64,39]],wrap(165,363,14,80))
- loft('outer',red,[[290,172,39,18,-24],[312,172,65,26,-24],[442,172,72,26,-24],[488,172,70,21,-24]],(x,y)=>[131+12*Math.cos(x/24),346+(y-290)*.28])
+ loft('outer',red,[[290,172,39,18,-24],[312,172,65,26,-24],[339,172,69,28,-24],[394,172,67,25,-24],[420,172,69,28,-24],[442,172,72,26,-24],[462,172,76,32,-24],[470,172,74,29,-24],[486,172,71,23,-24]],(x,y)=>[130+14*Math.cos(x/24),346+(y-290)*.28])
+ loft('outer',red,[[468,172,73,26,-24],[472,172,72,27,-24],[485,172,73,26,-24],[488,172,70,24,-24]],(x,y)=>[123+14*Math.sin(x*.105),472+(y-468)*.65])
+ line('outer','#4b222e',[[105,353,-46],[125,354,-50],[172,358,-52],[219,354,-50],[239,353,-46]],1.15)
  for(const side of [-1,1]){
   const X=u=>172+side*u
   const rows=list=>list.map(([y,u,...rest])=>[y,X(u),...rest])
   loft('shoes',dark,rows([[691,54,39,54,8],[717,54,46,65,11],[730,54,47,67,11],[744,54,46,66,11],[748,54,43,63,11]]),wrap(200,733,54,10),.44)
-  loft('bottoms',dark,rows([[470,36,36,41],[499,37,37,45],[524,40,38,46],[565,44,40,47],[635,50,46,51],[680,54,52,55],[691,54,51,56],[705,54,50,53],[714,54,51,55],[731,54,50,53]]),jean,.52,40)
+  loft('shoes','#1a171e',rows([[730,54,46,66,11],[733,54,47,67,11],[744,54,47,67,11],[748,54,44,64,11]]),wrap(195,735,46,7),.44)
+  loft('bottoms',dark,rows([[470,36,36,41],[499,37,37.5,45],[518,39,39,46],[531,40,38,46],[565,44,40,47],[607,48,44,50],[635,50,46,51],[656,52,48,52],[672,53,51,56],[680,54,52,55],[691,54,51,56],[705,54,50,53],[714,54,51,55],[731,54,50,53]]),jean,.52,40)
+  loft('bottoms',dark,rows([[501,37,23,2,-45],[505,37,24,3,-45],[532,37,23,3,-46],[540,37,13,2,-46],[544,37,2,2,-46]]),(x,y)=>[213+(x-X(37))*.86,y+45],.45,12)
+  line('bottoms','#745f50',[[X(14),504,-48],[X(37),505,-49],[X(60),504,-48]],.65)
   for(const y of [706,716])line('bottoms','#8a735e',[[X(103),y,0],[X(98),y,-40],[X(80),y,-53],[X(32),y,-54],[X(8),y,-38]],.8)
-  line('bottoms','#494047',[[X(74),493,0],[X(86),571,0],[X(107),681,0],[X(105),728,0]],1.2)
-  line('bottoms','#806451',[[X(13),503,-43],[X(59),504,-44],[X(60),537,-42],[X(40),544,-46],[X(15),535,-44],[X(13),503,-43]],.9)
+  line('bottoms','#494047',[[X(74),493,0],[X(84),565,0],[X(96),635,0],[X(106),681,0],[X(104),705,0],[X(105),728,0]],1.2)
+  line('bottoms','#806451',[[X(13),503,-47],[X(59),504,-48],[X(60),534,-48],[X(37),544,-49],[X(15),534,-48],[X(13),503,-47]],.65)
   loft('outer',red,rows([[289,32,6,26,7],[309,47,24,42,6],[323,48,34,47,5],[387,42,27,46,5],[437,45,30,47,6],[462,46,32,51,6],[470,47,30,47,6],[487,48,28,45,5]]),coat,.46)
   const zip=rows([[305,24,2,2,48],[337,15,2,2,53],[400,15,2,2,53],[458,19,2,2,58],[488,23,2,2,52]])
   loft('outer',steel,zip,front,.5,8)
   line('outer',steel,[[X(23)-2,484,54],[X(23)-3,495,55],[X(23)+2,496,55],[X(23)+2,484,54]],1)
   arm=side
-  loft('hands',tan,rows([[473,101,18,19],[501,101,18,21],[510,101,16,19],[513,101,13,16]]),wrap(260,492,21,12),.45)
-  loft('outer',red,rows([[313,69,6,12],[322,73,14,23],[336,76,17,28],[377,84,21,30],[417,93,24,32],[444,98,29,34],[457,100,31,35],[467,100,28,30],[472,100,22,26],[485,100,23,26]]),sleeveMap,.78,40)
+  loft('hands',tan,rows([[473,101,18,19],[501,101,18.5,21],[508,101,18,20],[512,101,16,18],[514,101,13,16]]),wrap(260,492,21,12),.45)
+  loft('outer',red,rows([[313,69,6,12],[322,73,14,23],[336,76,17,28],[377,84,21,30],[411,92,24,32],[417,93,24,33],[425,95,24,30],[437,98,28,35],[444,99,28,33],[455,100,31,36],[462,100,30,34],[467,100,28,30],[471,100,22,25],[475,100,23,26],[485,100,23,26],[487,100,22,25]]),sleeveMap,.78,40)
   for(let j=0;j<14;j++){
    const t=Math.PI*j/14
    line('outer','#48222c',[[X(100)+22*Math.cos(t),471,-26*Math.sin(t)],[X(100)+24*Math.cos(t),485,-26*Math.sin(t)]],.85)
@@ -129,23 +136,67 @@ function redline(s,pose){
  }
  line('glasses','#6f2528',[[166,244,66],[172,242,67],[178,244,66]],1.6)
  sweep('mouth',dark,[[166,270,60,1],[172,268,61,1],[179,270,60,1]],front)
- loft('hair',dark,[[143,170,16,25],[153,171,50,49],[179,172,69,67],[201,172,76,64],[231,172,76,36,-30],[271,172,64,31,-34],[306,172,52,22,-38]],hairMap,.83)
+ loft('hair',dark,[[141,171,8,17],[147,171,34,42],[159,171,45,55],[179,172,69,67],[201,172,76,64],[231,172,76,36,-30],[271,172,64,31,-34],[287,172,49,16,-31]],hairMap,.83)
  // Layered wolf cut. Each clump has its own curved volume and silhouette.
  const curl=(path,d=.75)=>sweep('hair',dark,path,path[0][2]<30?
   (x,y,z,f,t)=>[130+12*Math.cos(t*tau),181+9*Math.sin(y*.031+Math.cos(t*tau))]:
   (x,y,z)=>z<30?hairMap(x,y,z):[x,y],d,9,4)
+ // Each rear lock follows a spatial spline, with a transported cross section.
+ function wave(path,phase=0){
+  const unit=v=>v.map(x=>x/Math.hypot(...v))
+  const cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d]
+  const pts=[]
+  for(let j=0;j<path.length-1;j++)for(let k=0;k<4;k++){
+   const t=k/4
+   pts.push(path[j].map((b,i)=>{
+    const a=(path[j-1]||path[j])[i],c=path[j+1][i],d=(path[j+2]||path[j+1])[i]
+    return b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*b-3*c+d-a)))
+   }))
+  }
+  pts.push(path.at(-1))
+  let axis=[0,1,0]
+  const n=10
+  const rings=pts.map((p,j)=>{
+   const a=pts[j-1]||p,b=pts[j+1]||p,T=unit(a.slice(0,3).map((v,i)=>b[i]-v))
+   if(!j&&Math.abs(T[1])>.88)axis=[1,0,0]
+   const B=unit(cross(axis,T))
+   axis=unit(cross(T,B))
+   return Array.from({length:n},(_,l)=>{
+    const angle=tau*l/n,r=Math.max(.24,p[3])
+    return axis.map((v,i)=>p[i]+r*(v*Math.cos(angle)+B[i]*Math.sin(angle)*.87))
+   })
+  })
+  surface('hair',dark,rings,null)
+  out.at(-1).uv=rings.flatMap((ring,j)=>ring.map((_,l)=>[47+41*Math.cos(tau*l/n),5+105*j/(pts.length-1)+4*Math.sin(phase)]))
+ }
  for(let i of [-1,1]){
   const mirror=p=>p.map(([u,y,z,r])=>[172+i*u,y,z,r])
-  for(let j=0;j<7;j++){
-   const u=j*10
-   curl(mirror([[u*.26,156,-35,9],[u*.86,184,-67+j*3,16],[u,228,-71+j*3,15],[u*.95,273,-67+j*2,13],[u*.95,305-j*3+4*Math.sin(j*2),-58,8],[u+13,314-j*3,-62,.4]]))
+  wave(mirror([[-5,152,34,8],[17,145,14,11],[40,151,-9,13],[50,166,-35,10],[68,170,-48,.4]]))
+  for(let j=0;j<3;j++){
+   const u=j*18
+   wave(mirror([[u*.25,160,-42,8],[u*.7,190+j*8,-71,14],[u+7,231+j*8,-79,13],[u+3,271+j*6,-74,10],[u+18,298-j*3+i*5,-69,5],[u+27,292-j*3+i*6,-73,.3]]),j)
   }
-  for(let j=0;j<5;j++){
-   const z=24-j*14
-   curl(mirror([[47,173,z-6,9],[68,199,z,13],[67,233,z,11],[60,263,z-4,9],[60,277+j*5,z-7,5],[68,274+j*5,z-9,.4]]))
+  for(let j=0;j<3;j++){
+   const z=37-j*12
+   wave(mirror([[54,202,z,9],[64,240,z+2,12],[56,273,z+1,10],[54,289+j*5,z-3,7],[67,298+j*5,z-7,3],[75,292+j*5,z-9,.2]]),j)
   }
   for(let j=0;j<4;j++){
-   curl(mirror([[51,182,24-j*13,13],[65,224,20-j*14,15],[56,267,26-j*11,10],[57,283+j*6,25-j*11,6],[66+j*2,280+j*7,26-j*11,.4]]))
+   const y=193+22*j+i*4,r=[70,76,72,61][j]
+   wave(mirror([[r-9,y-16,35,5],[r+1,y-2,25,6],[r+7,y+7,4,4],[r+14,y+5,-9,2],[r+18,y-5,-17,.24]]),j)
+  }
+  // Nape, curved away from the neck with different lengths.
+  for(let j=0;j<6;j++){
+   const u=6+j*10,y=312-3*j+7*Math.sin(j*4+i)
+   wave(mirror([[u*.65,189,-48,12],[u,242,-64+j*4,16],[u-7,y-31,-67+j*3,14],[u+1,y-5,-62+j*3,7],[u+15,y-7,-66+j*2,.4]]),j)
+  }
+  // Swept layers turn from the crown across the cheek and around the rear.
+  for(let j=0;j<6;j++){
+   const y=171+j*19+3*i+4*Math.sin(j*2+i),r=[48,65,69,67,61,55][j]
+   wave(mirror([[9,150+j*16,-19,9],[r*.65,y-13,-50,12],[r-5,y+4,-58,11],[r+4,y+11,-45,6],[r+17,y+3,-40,.35]]),j*1.7)
+   wave(mirror([[-7,151+j*15,-24,9],[8,y-13,-59,12],[32+6*Math.sin(j*3),y+9,-73,14],[49,y+23,-65,8],[r+9,y+18,-62,.35]]),j)
+   wave(mirror([[36,y-12,39,9],[r-4,y-3,25,13],[r+3,y+13,-3,12],[r+6,y+21,-29,7],[r+16,y+9,-48,.32]]),j*2)
+  }
+  for(let j=0;j<4;j++){
    curl(mirror([[61-j*3,214,46+j*3,7],[60-j*4,251,47+j*4,9],[46-j*3,292,48+j*4,10],[53-j*4,313+j*3,53+j*3,6],[61-j*5,311+j*6,52+j*3,.4]]))
   }
   for(let j=0;j<6;j++){

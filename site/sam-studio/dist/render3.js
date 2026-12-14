@@ -33,7 +33,7 @@ function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
      const U=A[0]+i*(Buv[0]-A[0])+j*(Cuv[0]-A[0]),V=A[1]+i*(Buv[1]-A[1])+j*(Cuv[1]-A[1])
      const u0=Math.floor(U),v0=Math.floor(V),du=U-u0,dv=V-v0
      const pixel=(u0+320*v0)*3
-     const shade=.78+.22*nz+.12*ny-.08*nx
+     const shade=.67+.33*nz+.15*ny-.1*nx
      depth[n]=d
      for(let k=0;k<3;k++){
       const a=pixel+k,b=a+960
@@ -46,6 +46,20 @@ function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
     }
     if(detail)grain[n]=strength;depth[n]=d;rgba[n*4]=red;rgba[n*4+1]=green;rgba[n*4+2]=blue;rgba[n*4+3]=255
    }
+  }
+ }
+ // Short-range contact shadows at layered garments and overlapping locks.
+ if(redlineFit){
+  const step=Math.max(1,Math.round(scale*.39))
+  for(let y=step*3;y<h-step;y++)for(let x=step*2;x<w-step*2;x++){
+   const p=y*w+x
+   if(depth[p]<-1e4)continue
+   let occ=0
+   for(const o of [-step,step,-w*step,w*step,(-2*w-2)*step,(-2*w+2)*step,-3*w*step]){
+    const delta=(depth[p+o]-depth[p])/scale
+    if(delta>.42&&delta<8)occ+=Math.min(1,(delta-.42)*.8)*(1-delta/10)
+   }
+   for(let k=0;k<3;k++)rgba[p*4+k]*=1-.067*occ
   }
  }
  if(detail){
