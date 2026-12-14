@@ -83,6 +83,12 @@ for(let y=780;y<870;y++)for(let x=4;x<83;x++){
  const t=Math.max(0,Math.min(1,(y-812)/25)),a=.4+.52*t-.13*((x-43)/39)**2
  atlas.data.set([227*a,166*a,129*a,255],4*(width*y+x))
 }
+// Reconstruct the left pocket from the unobstructed denim on the right.
+for(let y=486;y<=563;y++)for(let x=111;x<=156;x++){
+ const a=Math.max(0,Math.min(1,(x-111)/10,(156-x)/6,(y-486)/4,(563-y)/8))
+ const p=4*(width*y+x),q=4*(width*y+344-x)
+ for(let k=0;k<3;k++)atlas.data[p+k]=Math.round(atlas.data[p+k]*(1-a)+atlas.data[q+k]*a)
+}
 // A01 garment UV island. The source photo stays outside the project.
 const source=process.argv[2]
 if(!source)throw Error('Supply the original 736 x 1307 jacket reference PNG')

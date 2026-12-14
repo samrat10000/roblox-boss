@@ -187,11 +187,13 @@ function redline(s,pose){
   line('bottoms','#494047',[[X(74),493,0],[X(84),565,0],[X(96),635,0],[X(106),681,0],[X(104),705,0],[X(105),728,0]],1.2)
   line('bottoms','#806451',[[X(13),503,-47],[X(59),504,-48],[X(60),534,-48],[X(37),544,-49],[X(15),534,-48],[X(13),503,-47]],.65)
  }
+ if(s.belt==='belt.keys'){
  line('belt','#766559',[[139,484,44],[139,493,55]],2)
  const ring=(x,y,r,z)=>line('belt',steel,Array.from({length:17},(_,i)=>[x+r*Math.cos(tau*i/16),y+r*Math.sin(tau*i/16),z]),1.2)
  ring(139,499,8,54);ring(135,516,6,55)
  for(const [x,end,y,c] of [[136,130,552,steel],[141,145,548,'#c29e78']]){
   sweep('belt',c,[[x,514,57,3],[x,523,57,6],[x,530,57,3],[end,y,57,2]],front)
+ }
  }
  // Rounded block with a flat decal area. Keep features flush with the front plane.
  const skinUV=(x,y)=>[x,y+610]

@@ -22,7 +22,7 @@ Sam wants a reusable cast independent of story. The studio generates temporary u
 
 3.1 From this folder run node test.cjs, then node resolve.cjs A01 and node resolve.cjs demo.json. Node 18+ is sufficient. No packages required. The resolver prints a plan. It does not operate Blender.
 
-3.2 The selection order is base, then preset, then swap. Omitted keys inherit. Null clears optional slots. Copy demo.json to a new look file and edit only changed slots. A01 keeps its black hair, red glasses and keys while borrowing A05's jacket and hoodie and A03's trousers. The demo also switches hands, feet, shoes and expression. Existing presets remain unchanged.
+3.2 The selection order is base, then preset, then swap. Omitted keys inherit. Null clears optional slots. Copy demo.json to a new look file and edit only changed slots. A01 keeps its black hair, red glasses while borrowing A05's jacket and hoodie and A03's trousers. The demo also switches hands, feet, shoes and expression. Existing presets remain unchanged.
 
 3.3 For a new design, search existing IDs before modeling. Add only missing parts, record dependencies and write a short preset. Never rename IDs silently. A change to attachment geometry or rest pose requires a new rig version and retesting.
 
