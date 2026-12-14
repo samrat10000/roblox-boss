@@ -6,7 +6,7 @@ if(!/^A\d\d$/.test(preset)||!folder||(variant&&!(preset==='A01'&&variant==='clas
  throw Error('Usage: node review.cjs A03 output-folder [classic for A01 only]')
 const dest=path.resolve(folder)
 if(fs.existsSync(dest)&&fs.readdirSync(dest).length)throw Error('Choose an empty review directory')
-const sources=['data','draw','details','haze-map','haze','redline-map','redline','model','render3']
+const sources=['data','draw','details','haze-map','haze','clover-map','clover','echo-map','echo','redline-map','redline','model','render3'].filter(f=>fs.existsSync(path.join(__dirname,'dist',f+'.js')))
 const code=sources.map(f=>fs.readFileSync(path.join(__dirname,'dist',f+'.js'),'utf8')).join('\n')
 const {resolve,geometry,raster,makeOBJ}=new Function(code+'\nreturn {resolve,geometry,raster,makeOBJ}')()
 const recipe={preset,swap:variant?{outer:'outer.burgundy_track'}:{}}

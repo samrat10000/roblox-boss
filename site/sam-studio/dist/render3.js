@@ -10,7 +10,7 @@ function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
   return [w*.5+scale*X,h*.5-scale*(cy*y-sy*Z),sy*y+cy*Z]
  }
  for(let part of mesh){
-  const tex=part.haze?hazeRGB:redlineRGB
+  const tex=part.atlas?portraitAtlases[part.atlas].rgb:part.haze?hazeRGB:redlineRGB
   const strength=part.detailed?({bottoms:23,outer:10,hair:19,headwear:13,top:10}[part.slot]||0):0
   const pts=part.pts.map(project),r=part.rgb>>16,g=part.rgb>>8&255,b=part.rgb&255
   for(const [ia,ib,ic] of part.faces){
@@ -86,8 +86,8 @@ function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
  return rgba
 }
 function makeOBJ(mesh){
- const textured=mesh.some(p=>p.uv),haze=mesh.some(p=>p.haze)
- const name=haze?'Haze':'Redline',height=haze?1024:1344
+ const textured=mesh.some(p=>p.uv),haze=mesh.some(p=>p.haze),atlas=mesh.find(p=>p.atlas)?.atlas
+ const name=atlas||(haze?'Haze':'Redline'),height=atlas?portraitAtlases[atlas].height:haze?1024:1344
  let offset=1,body=['# AvatarKit study | Y up | not rigged','mtllib study.mtl'],mtl=new Map()
  for(const p of mesh){
   let mat=p.uv?name:'m'+p.col.slice(1)
@@ -102,5 +102,5 @@ function makeOBJ(mesh){
   for(const f of p.faces)body.push('f '+f.map(x=>p.uv?(x+offset)+'/'+(x+offset):x+offset).join(' '))
   offset+=p.pts.length
  }
- return {...(mtl.has(name)?{[name+'.png']:Uint8Array.from(atob(haze?hazePNG:redlinePNG),x=>x.charCodeAt(0))}:{}),'study.obj':body.join('\n'),'study.mtl':[...mtl.values()].join('\n\n')}
+ return {...(mtl.has(name)?{[name+'.png']:Uint8Array.from(atob(atlas?portraitAtlases[atlas].png:haze?hazePNG:redlinePNG),x=>x.charCodeAt(0))}:{}),'study.obj':body.join('\n'),'study.mtl':[...mtl.values()].join('\n\n')}
 }

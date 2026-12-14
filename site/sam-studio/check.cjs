@@ -1,5 +1,5 @@
 const fs=require('fs'),assert=require('assert/strict'),d='dist/',write=process.argv[2]
-eval(['data','draw','details','haze-map','haze','redline-map','redline','model','render3','research','stage'].map(f=>fs.readFileSync(d+f+'.js','utf8')).join('\n').replace('const options=',"const ids=Object.keys(c.presets);const options=")+`
+eval(['data','draw','details','haze-map','haze','clover-map','clover','echo-map','echo','redline-map','redline','model','render3','research','stage'].filter(f=>fs.existsSync(d+f+'.js')).map(f=>fs.readFileSync(d+f+'.js','utf8')).join('\n').replace('const options=',"const ids=Object.keys(c.presets);const options=")+`
 assert.equal(ids.length,40)
 assert.equal(new Set(ids.map(preset=>resolve({preset}).signature)).size,40)
 for(const {swap} of c.phonk){
@@ -56,6 +56,23 @@ for(const pose of [0,1,2]){
  assert(pack['Haze.png']&&!pack['Redline.png']&&pack['study.mtl'].includes('map_Kd Haze.png'))
 }
 assert(geometry(resolve({preset:'A03',swap:{outer:null}}).selected).some(p=>p.haze&&p.slot==='hair'))
+// Portrait studies registered through portraitAtlases (A04 Clover, A06 Echo when present).
+for(const [preset,name] of [['A04','Clover'],['A06','Echo']]){
+ if(typeof portraitAtlases==='undefined'||!portraitAtlases[name])continue
+ const s=resolve({preset}).selected
+ for(const pose of [0,1,2]){
+  const model=geometry(s,pose)
+  for(const slot of ['hair','eyes','outer','top','bottoms','shoes','hands'])assert(model.some(p=>p.id===s[slot]),preset+' '+slot)
+  const h=portraitAtlases[name].height
+  for(const p of model){
+   assert(p.atlas===name&&p.faces.every(face=>face.every(i=>i>=0&&i<p.pts.length)),preset+' part '+p.id)
+   if(p.uv)assert(p.uv.length===p.pts.length&&p.uv.every(([x,y])=>x>=0&&x<=319&&y>=0&&y<=h-1),preset+' uv '+p.id)
+  }
+  const pack=makeOBJ(model)
+  assert(pack[name+'.png']&&!pack['Redline.png']&&!pack['Haze.png']&&pack['study.mtl'].includes('map_Kd '+name+'.png'),preset+' pack')
+  assert(!/NaN|Infinity/.test(pack['study.obj']),preset+' obj')
+ }
+}
 const fitRecipe=resolve({preset:'A05'}).selected
 assert.equal(fitRecipe.portraitFit,'A05')
 assert(!JSON.stringify(fitRecipe).includes('portraitFit'))

@@ -1,7 +1,9 @@
 // All dimensions in study units. Feet on Y=0, Z faces the lens.
+// Portrait studies with their own atlas: A03 Haze, A04 Clover and A06 Echo when loaded.
+const fitStudy=p=>p==='A03'||p==='A04'&&typeof cloverStudy!=='undefined'||p==='A06'&&typeof echoStudy!=='undefined'
 function geometry(s,pose=0){
- if(s.portraitFit==='A03'){
-  const base=resolve({preset:'A03'}).selected
+ if(fitStudy(s.portraitFit)){
+  const base=resolve({preset:s.portraitFit}).selected
   if(Object.keys(s).every(k=>s[k]===base[k]))return redline(s,pose)
  }
  if(s.portraitFit==='A01'){
@@ -239,7 +241,7 @@ function geometry(s,pose=0){
  if(s.headwear){box('headwear',color(s.headwear),0,90,0,34,10,29,4.9);box('headwear',color(s.headwear),0,86,-15,27,2,13,1);box('headwear',ink,0,87,14,8,4,2,.9)}
  if(s.clips)for(let i=0;i<2;i++)for(let j=0;j<3;j++)box('clips',metal,10+i*3,84-i*4,15,5,1,.7,.28,j*1.047)
  const basic=enrich(out,s,box,rod,both,pose)
- if(!['A01','A03'].includes(s.portraitFit))return basic
+ if(!(s.portraitFit==='A01'||fitStudy(s.portraitFit)))return basic
  // Retain the original portrait head through outfit changes.
  const head=['head','hair','glasses','eyes','brows','mouth','ears','headwear','clips']
  const original=resolve({preset:s.portraitFit}).selected

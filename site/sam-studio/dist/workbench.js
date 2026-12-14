@@ -45,7 +45,7 @@ function preview(){
  const live=[...document.querySelectorAll('.pane canvas')].map(cv=>[cv,geometry(resolve(cv.id==='model1'?current:{preset:current.preset}).selected,stance)])
  function draw(small=false){
   for(let [cv,mesh] of live){
-   let scale=small?.76:mesh[0]?.haze?2.5:Math.min(2,Math.max(1.5,window.devicePixelRatio||1.5))
+   let scale=small?.76:mesh[0]?.haze||mesh[0]?.atlas?2.5:Math.min(2,Math.max(1.5,window.devicePixelRatio||1.5))
    const w=Math.max(100,Math.round(cv.clientWidth*scale)),h=Math.max(130,Math.round(cv.clientHeight*scale))
    paint(cv,mesh,w,h,yaw,tilt,zoom)
   }

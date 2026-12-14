@@ -88,6 +88,12 @@ function redline(s,pose){
   for(const part of out)part.haze=true
   return out
  }
+ const study={A04:['Clover',typeof cloverStudy!=='undefined'&&cloverStudy],A06:['Echo',typeof echoStudy!=='undefined'&&echoStudy]}[s.portraitFit]
+ if(study?.[1]&&typeof portraitAtlases!=='undefined'&&portraitAtlases[study[0]]){
+  study[1]({loft,sweep,line,wave,surface,front,wrap,pose,out,setArm:side=>{arm=side}})
+  for(const part of out)part.atlas=study[0]
+  return out
+ }
  const hairMap=(x,y,z)=>z>26&&y<282?[x,y]:[133+13*Math.cos(x*.12+z*.025),182+9*Math.sin(y*.049)]
  loft('torso',tan,[[260,172,33,34],[328,172,33,34]],(x,y)=>[43+(x-172),792+(y-260)])
  const hooded=s.outer==='outer.black_hooded_jacket'
