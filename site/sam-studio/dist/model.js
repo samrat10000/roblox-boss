@@ -1,5 +1,9 @@
 // All dimensions in study units. Feet on Y=0, Z faces the lens.
 function geometry(s,pose=0){
+ if(s.portraitFit==='A03'){
+  const base=resolve({preset:'A03'}).selected
+  if(Object.keys(s).every(k=>s[k]===base[k]))return redline(s,pose)
+ }
  if(s.portraitFit==='A01'){
   const base=resolve({preset:'A01'}).selected
   if(Object.keys(s).every(k=>s[k]===base[k]||(k==="belt"&&s[k]==="belt.keys")||(k==="outer"&&s[k]==="outer.burgundy_track")))return redline(s,pose)
@@ -235,10 +239,10 @@ function geometry(s,pose=0){
  if(s.headwear){box('headwear',color(s.headwear),0,90,0,34,10,29,4.9);box('headwear',color(s.headwear),0,86,-15,27,2,13,1);box('headwear',ink,0,87,14,8,4,2,.9)}
  if(s.clips)for(let i=0;i<2;i++)for(let j=0;j<3;j++)box('clips',metal,10+i*3,84-i*4,15,5,1,.7,.28,j*1.047)
  const basic=enrich(out,s,box,rod,both,pose)
- if(s.portraitFit!=='A01')return basic
+ if(!['A01','A03'].includes(s.portraitFit))return basic
  // Retain the original portrait head through outfit changes.
  const head=['head','hair','glasses','eyes','brows','mouth','ears','headwear','clips']
- const original=resolve({preset:'A01'}).selected
+ const original=resolve({preset:s.portraitFit}).selected
  if([...head,'expression','skin','height','build'].some(k=>s[k]!==original[k]))return basic
  const body=basic.filter(p=>!head.includes(p.slot))
  for(const p of body){

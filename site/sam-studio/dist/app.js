@@ -52,8 +52,8 @@ function results(){
  }).join('')||'<p>No matching parts.</p>';observeParts()
 }
 function render(){
- if(['#review-A01','#face-A01'].includes(location.hash)){
-  current={preset:'A01',swap:{}};compare=true;stance=0;zoom=false;mode='model';setCamera(0)
+ if(['#review-A01','#face-A01','#review-A03'].includes(location.hash)){
+  current={preset:location.hash.slice(-3),swap:{}};compare=true;stance=0;zoom=false;mode='model';setCamera(0)
   if(location.hash==='#face-A01'){compare=false;zoom=true;yaw=-1.05;tilt=.04;view=-1}
   history.replaceState(null,'','#creator')
  }

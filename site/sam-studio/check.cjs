@@ -1,5 +1,5 @@
 const fs=require('fs'),assert=require('assert/strict'),d='dist/',write=process.argv[2]
-eval(['data','draw','details','redline-map','redline','model','render3','research','stage'].map(f=>fs.readFileSync(d+f+'.js','utf8')).join('\n').replace('const options=',"const ids=Object.keys(c.presets);const options=")+`
+eval(['data','draw','details','haze-map','haze','redline-map','redline','model','render3','research','stage'].map(f=>fs.readFileSync(d+f+'.js','utf8')).join('\n').replace('const options=',"const ids=Object.keys(c.presets);const options=")+`
 assert.equal(ids.length,40)
 assert.equal(new Set(ids.map(preset=>resolve({preset}).signature)).size,40)
 for(const {swap} of c.phonk){
@@ -39,6 +39,18 @@ for(const pose of [0,1,2]){
  assert(pack['Redline.png'].length>1000)
  assert(pack['study.obj'].includes('vt '))
 }
+const haze=resolve({preset:'A03'}).selected
+for(const pose of [0,1,2]){
+ const model=geometry(haze,pose)
+ for(const slot of ['hair','eyes','brows','neck','mouth','outer','top','bottoms','shoes','hands'])assert(model.some(p=>p.id===haze[slot]))
+ for(const p of model){
+  assert(p.haze&&p.faces.every(face=>face.every(i=>i>=0&&i<p.pts.length)))
+  if(p.uv)assert(p.uv.length===p.pts.length&&p.uv.every(([x,y])=>x>=0&&x<319&&y>=0&&y<1023))
+ }
+ const pack=makeOBJ(model)
+ assert(pack['Haze.png']&&!pack['Redline.png']&&pack['study.mtl'].includes('map_Kd Haze.png'))
+}
+assert(geometry(resolve({preset:'A03',swap:{outer:null}}).selected).some(p=>p.haze&&p.slot==='hair'))
 const fitRecipe=resolve({preset:'A05'}).selected
 assert.equal(fitRecipe.portraitFit,'A05')
 assert(!JSON.stringify(fitRecipe).includes('portraitFit'))

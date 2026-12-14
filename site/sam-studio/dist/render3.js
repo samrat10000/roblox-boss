@@ -10,6 +10,7 @@ function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
   return [w*.5+scale*X,h*.5-scale*(cy*y-sy*Z),sy*y+cy*Z]
  }
  for(let part of mesh){
+  const tex=part.haze?hazeRGB:redlineRGB
   const strength=part.detailed?({bottoms:23,outer:10,hair:19,headwear:13,top:10}[part.slot]||0):0
   const pts=part.pts.map(project),r=part.rgb>>16,g=part.rgb>>8&255,b=part.rgb&255
   for(const [ia,ib,ic] of part.faces){
@@ -37,8 +38,8 @@ function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
      depth[n]=d
      for(let k=0;k<3;k++){
       const a=pixel+k,b=a+960
-      const top=redlineRGB.charCodeAt(a)*(1-du)+redlineRGB.charCodeAt(a+3)*du
-      const bottom=redlineRGB.charCodeAt(b)*(1-du)+redlineRGB.charCodeAt(b+3)*du
+      const top=tex.charCodeAt(a)*(1-du)+tex.charCodeAt(a+3)*du
+      const bottom=tex.charCodeAt(b)*(1-du)+tex.charCodeAt(b+3)*du
       rgba[n*4+k]=(top*(1-dv)+bottom*dv)*shade
      }
      rgba[n*4+3]=255
@@ -85,20 +86,21 @@ function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
  return rgba
 }
 function makeOBJ(mesh){
- const textured=mesh.some(p=>p.uv)
+ const textured=mesh.some(p=>p.uv),haze=mesh.some(p=>p.haze)
+ const name=haze?'Haze':'Redline',height=haze?1024:1344
  let offset=1,body=['# AvatarKit study | Y up | not rigged','mtllib study.mtl'],mtl=new Map()
  for(const p of mesh){
-  let mat=p.uv?'Redline':'m'+p.col.slice(1)
+  let mat=p.uv?name:'m'+p.col.slice(1)
   mtl.set(mat,'newmtl '+mat+'\nKd '+[p.rgb>>16,p.rgb>>8&255,p.rgb&255].map(x=>(x/255).toFixed(4)).join(' '))
-  if(p.uv)mtl.set(mat,'newmtl Redline\nKd 1 1 1\nmap_Kd Redline.png')
+  if(p.uv)mtl.set(mat,'newmtl '+name+'\nKd 1 1 1\nmap_Kd '+name+'.png')
   body.push('g '+p.id,'usemtl '+mat)
   for(const v of p.pts)body.push('v '+v.map(x=>(x/100).toFixed(6)).join(' '))
   if(textured)for(let i=0;i<p.pts.length;i++){
    const [u,v]=p.uv?.[i]||[0,0]
-   body.push('vt '+((u+.5)/320).toFixed(6)+' '+(1-(v+.5)/1344).toFixed(6))
+   body.push('vt '+((u+.5)/320).toFixed(6)+' '+(1-(v+.5)/height).toFixed(6))
   }
   for(const f of p.faces)body.push('f '+f.map(x=>p.uv?(x+offset)+'/'+(x+offset):x+offset).join(' '))
   offset+=p.pts.length
  }
- return {...(mtl.has('Redline')?{'Redline.png':Uint8Array.from(atob(redlinePNG),x=>x.charCodeAt(0))}:{}),'study.obj':body.join('\n'),'study.mtl':[...mtl.values()].join('\n\n')}
+ return {...(mtl.has(name)?{[name+'.png']:Uint8Array.from(atob(haze?hazePNG:redlinePNG),x=>x.charCodeAt(0))}:{}),'study.obj':body.join('\n'),'study.mtl':[...mtl.values()].join('\n\n')}
 }

@@ -1,8 +1,9 @@
-// A01. Landmarks in lineup pixels, depth toward camera. UVs stay fixed during motion.
+// A01 and A03. Landmarks in lineup pixels, depth toward camera. UVs stay fixed during motion.
 const redlineHeads=new Map()
 function redlineHead(s,pose,slots){
- if(!redlineHeads.has(pose))redlineHeads.set(pose,redline(s,pose).filter(p=>slots.includes(p.slot)))
- return redlineHeads.get(pose)
+ const id=s.portraitFit+pose
+ if(!redlineHeads.has(id))redlineHeads.set(id,redline(s,pose).filter(p=>slots.includes(p.slot)))
+ return redlineHeads.get(id)
 }
 function redline(s,pose){
  const out=[],tau=2*Math.PI,unit=6.32
@@ -31,7 +32,7 @@ function redline(s,pose){
   if(uv?.back){
    const copies=new Map()
    for(let face of faces){
-    const sidePanel=uv===jean&&face.every(i=>Math.abs(Math.cos(tau*i/n))>.78)&&face.every(i=>i>=n&&i<m)
+    const sidePanel=(uv===jean||uv.side)&&face.every(i=>Math.abs(Math.cos(tau*i/n))>.78)&&face.every(i=>i>=n&&i<m)
     if(!sidePanel&&(!face.some(i=>i%n>n/2)||face.every(i=>i<n||i>=m)&&face.some(i=>i%n<n/2)))continue
     for(let k=0;k<3;k++){
      const i=face[k]
@@ -40,7 +41,7 @@ function redline(s,pose){
       copies.set(key,pts.length)
       pts.push(pts[i].slice())
       const [,y,z]=xyz[i]
-      map.push(sidePanel?[18+z*.35,y]:uv.back(...xyz[i],i%n/n))
+      map.push(sidePanel?(uv.side?uv.side(...xyz[i]):[18+z*.35,y]):uv.back(...xyz[i],i%n/n))
      }
      face[k]=copies.get(key)
     }
@@ -82,6 +83,11 @@ function redline(s,pose){
  jean.back=(x,y,z,t)=>[220+(y<560?23:34)*Math.cos(t*tau),y<560?526+(y-470)*.48:569+(y-560)*.93]
  coat.back=(x,y,z,t)=>[128+17*Math.cos(t*tau),350+(y-290)*.29]
  const sleeveMap=(x,y,z,f,t)=>[207+103*Math.cos(t*tau)*arm,3+114*(y-313)/172]
+ if(s.portraitFit==='A03'){
+  hazeStudy({loft,sweep,line,wave,surface,front,wrap,pose,out,setArm:side=>{arm=side}})
+  for(const part of out)part.haze=true
+  return out
+ }
  const hairMap=(x,y,z)=>z>26&&y<282?[x,y]:[133+13*Math.cos(x*.12+z*.025),182+9*Math.sin(y*.049)]
  loft('torso',tan,[[260,172,33,34],[328,172,33,34]],(x,y)=>[43+(x-172),792+(y-260)])
  const hooded=s.outer==='outer.black_hooded_jacket'

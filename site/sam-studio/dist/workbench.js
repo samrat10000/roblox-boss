@@ -25,6 +25,7 @@ function studioPanel(){
  }).join('')+'</div><div class="actions">'+button('random','Shuffle outfit','',locked.size===4?'disabled':'')+button('blueprints','Five views ↗')+'</div>'+
  '<p class="sub notice">'+({Wardrobe:'Hold pieces to keep them while shuffling or borrowing. A new base replaces the full look.',Face:'The face is shown close up. Hair changes remove incompatible clips or headwear.',Accessories:'Star clips require long auburn hair. The ochre cap requires short locs and no silver headphones.',Body:'Left and right overrides take priority over paired hands. Shoes hide the feet.',Finish:'Fabric adds a simple seam or trim study. Dye applies to the outermost layer.'})[group]+'</p>'+
  (edits.length?'<h3>Changes from '+current.preset+'</h3>'+edits.map(e=>'<div class="item"><strong>'+label(e.slot)+'</strong><span>'+label(e.from)+' → '+label(e.to)+'</span>'+button('restore:'+e.slot,'Revert','link')+'</div>').join(''):'')+
+ (current.preset==='A03'?'<p class="sub">'+(edits.length?'Edited combinations use simplified fitting meshes. Reset for the full Haze study.':'Haze uses the original portrait. The side and rear are reconstructed.')+'</p>':'')+
  (current.preset==='A01'?'<p class="sub">'+(edits.length===1&&s.outer==='outer.burgundy_track'?'Original burgundy track jacket. Reset to wear the black hooded jacket.':edits.length?'Edited combinations use simplified fitting meshes. Reset to see the full portrait study.':'Black hooded jacket. Choose Burgundy track under Outer for the original look. Side and back details are inferred.')+'</p>':'')+
  '<p class="sub bottom">The sketch is a simplified base guide. The 3D study checks proportions and layer placement. It has no production rig or verified fit.</p></section></div>'
 }
@@ -44,7 +45,7 @@ function preview(){
  const live=[...document.querySelectorAll('.pane canvas')].map(cv=>[cv,geometry(resolve(cv.id==='model1'?current:{preset:current.preset}).selected,stance)])
  function draw(small=false){
   for(let [cv,mesh] of live){
-   let scale=small?.76:Math.min(2,Math.max(1.5,window.devicePixelRatio||1.5))
+   let scale=small?.76:mesh[0]?.haze?2.5:Math.min(2,Math.max(1.5,window.devicePixelRatio||1.5))
    const w=Math.max(100,Math.round(cv.clientWidth*scale)),h=Math.max(130,Math.round(cv.clientHeight*scale))
    paint(cv,mesh,w,h,yaw,tilt,zoom)
   }
