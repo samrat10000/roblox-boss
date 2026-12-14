@@ -54,14 +54,36 @@ blender --background --factory-startup --python-exit-code 1 --python review_blen
 1. Fit the silhouette by numbers: compare the portrait and the front render row by row (`compare.py` and the edge table) and pull in whatever sticks out, usually hair waves at the temples and sleeve shoulders.
 1. Record the source and permission of every sampled image. Do not substitute an image the owner did not supply.
 
-## 5. Review and deliver
+## 5. Fix rounds (measure, fix the worst, measure again)
+
+1. Each round starts with numbers, not looks. From `site/sam-studio`, after `node review.cjs Axx <folder>`:
+   1.1. `python3 ../../.claude/skills/sam-portrait-fit/scripts/fit.py score ORIGIN <folder>/views.png` gives silhouette match and colour error for head, torso, legs and all. Write both into the fit record each round. A round that lowers a score is reverted.
+   1.2. `fit.py miss ... out.png` shows where the model sticks out (blue) or falls short (red).
+   1.3. `fit.py edges ORIGIN views.png Y0 Y1 STEP` lists the outer edge per image row. Move the loft or wave rows by the measured difference (shift the centre about 0.7 of it, the half width 0.3). On A06 this one step lifted the torso match from 0.935 to 0.964.
+1. When `edges` shows one part sticking out, find which part with per-part bounds (the mesh points times 6.32 plus 172), then move that part. Mirrored waves fit both sides at once; when only one side is off, the part is usually an unmirrored fringe lock or a loft centred on the wrong x.
+1. Then fix by eye what the numbers miss, worst first: look at the three-quarter views, both profiles and the back at 3x zoom. Check every lesson below before calling a round done.
+1. Lessons from the A04 and A06 rounds:
+   1.1. Any face seen side-on that samples the front portrait draws horizontal streaks (one column repeated) or ladders. Give every lock, cap and sleeve a `.side` map that turns z into a 2D patch of a clean island, never a single column or row. Do this for fringe locks and long front locks too (`Object.assign(front,{keepEdge:true,back:front,side})`).
+   1.2. A hair cap's sides show only between strands, so they sample the darker lower rows of the strand island. A light row there reads as a flat patch in profile.
+   1.3. Long front locks get their own atlas island taken from the portrait's hair rows, with non-hair pixels replaced by the nearest hair pixel in the row. Sample narrowly around each lock's centreline (about 0.3 of the offset) and 4 px inside it, or the edges show the matte as a ladder.
+   1.4. Don't re-UV a back curtain with a row-filled island: it shows horizontal stripes. The strand island stays for backs.
+   1.5. Cloth under hair: copy the same column one pattern period up or down (stripes on A04 repeat every 69 rows) before filling along the row. A row fill across a tilted sleeve leaves dashes.
+   1.6. Test colour classifiers on real pixels before trusting them. Olive knit has green about equal to red, so `g>r+8` missed it and wiped the sleeve.
+   1.7. Clean islands for backs and sides must never clamp rows: a clamped row repeats down every column as a streak. Mirror rows back into the plain run instead.
+   1.8. Jean backs mirror the front panels, and the sides sample just inside each leg's edge. Add a seat loft across both legs at the hips, or the shirt shows between the legs from behind.
+   1.9. Headphones: measure the band's centreline from the portrait's silver arc, sit it 2 px under the arc, and set the crown in front of it back so the strap shows across the top. Make the cups plain silver shells (25 rows, plate and pad) rather than textured ones, which streak. Fit each cup's outer edge with `edges`.
+   1.10. The hair mass is often off the face centre (A04 hair centred at 170.5, A06 head top at 172). Measure it per row and centre the cap there.
+   1.11. A lock that starts mid-air shows a cut top from the side, but a thin root reaching up shows as a rod. Start locks under a layer that covers them instead.
+1. After the last round: `node check.cjs`, `node AvatarKit/test.cjs`, the Blender conversion, A01 and A03 byte checks, new plates (`Axx-views`, `-profiles`, `-face`, `-compare`, `.glb`, `.blend`), and the SAM Studio page rebuilt (`node build.cjs`, then `git checkout dist/data.js`).
+
+## 6. Review and deliver
 
 1. Run the commands in section 2 for the new preset too, then the Blender conversion. Inspect level front, three-quarter, both profiles, back, face at four angles, bare jaw (`jaw.png`), top, sole, arms out and wave (`fit.png`). Turn until the far lens nearly disappears; look for doubled eyes, floating bridges, second mouths, stretched projections and holes at the shoulder.
 1. Re-run the A01 current, A01 classic and A03 reviews and confirm their plates are unchanged.
 1. Never present a front-only textured plane, a cached portrait or a still render as the 3D result. Hidden surfaces are estimates. Leave rig, fit and approval fields to the owner.
 1. Return: skill path, exact commands, comparison and profile plates, asset IDs reused or added, source and license notes, changed files, remaining defects and the next decision for Sam. Update the matching cast ZIP folder when publishing. Follow `AGENTS.md`: claim in `STATE.md`, small commits, log entry, and push only when Sam says so.
 
-## 6. Mistakes this skill exists to prevent
+## 7. Mistakes this skill exists to prevent
 
 1. Building from an outdated look (burgundy jacket and keys after the owner chose the black hooded jacket with no keys).
 1. A large exposed forehead with a centre part and vertical bangs instead of broad locks sweeping across the brow.
@@ -70,3 +92,4 @@ blender --background --factory-startup --python-exit-code 1 --python review_blen
 1. A thin profile and a plain rear: seat, flare, back pockets, hem, sole and denim grain need their own depth and texture.
 1. Invented procedural fabric instead of colour sampled from the portrait.
 1. Checking only the front: the profile and back are where a fit fails.
+1. Calling a fit done from the front view. Sam judged A04 and A06 "not up to the mark" after one pass; four measured rounds raised the overall match from 0.930 to 0.951 (A04) and 0.926 to 0.955 (A06).
