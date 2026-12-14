@@ -8,8 +8,6 @@ Phase 1 is ready for Sam’s review. Studio and Blender work awaits sign-off.
 
 ## Working now
 
-Claude — sam-portrait-fit skill, A04 Clover and A06 Echo portrait fits in SAM Studio.
-
 Codex — A01 portrait and 3D study in SAM Studio.
 
 Codex — Phase 1 visual revision in site/ and planning/.
@@ -22,6 +20,7 @@ Codex — Phase 1 visual revision in site/ and planning/.
 
 ## Log
 
+- 2026-12-14 (claude): Added the sam-portrait-fit skill (.claude/skills/sam-portrait-fit). Reproduced A01, A01 classic and A03 with review.cjs and review_blender.py; outputs match the published plates. Added a portraitAtlases registry and fitted A04 Clover and A06 Echo from their portraits (A04-*.png, A06-*.png, A04-Clover.glb, A06-Echo.glb). A01, A01 classic and A03 outputs are byte-identical after the change. check.cjs and AvatarKit/test.cjs pass. Sam should review A04 and A06 from every angle. The cast ZIP is not refreshed yet.
 - 2026-12-14 (codex): Sam requested publishing the studio and Claude handoff. This supersedes the pending A01 jacket release note. Tapered Haze's jaw, adjusted neck and hair, reviewed both profiles and refreshed the archive. See [Claude handoff](site/sam-studio/CLAUDE-HANDOFF.md). Tested review.cjs and review_blender.py for both A01 outfits and A03. Claude should create and trial the skill. Sam should review A03-jaw.png and A03-profiles.png. No production rig approval.
 
 - 2026-12-14 (codex): Rebuilt A03 Haze with lilac hair, headphones, tag and layered clothes. Open #review-A03. Checked studio builds, recipes, UVs, archive and GLB reimport. Review fringe, ear cups and seams at profile. Unrigged. Local history still includes the unpublished A01 jacket.
