@@ -6,6 +6,8 @@ From this folder run `python -m http.server 8000 -d dist` and open http://localh
 
 ## For Claude and Codex
 
+[Start here for the portrait fitting skill](CLAUDE-HANDOFF.md). Includes A01 and A03 reference measurements, turn checks and repeatable Blender export commands.
+
 Read [the handoff](AvatarKit/AGENTS.md). Use [catalog.json](AvatarKit/catalog.json) for stable part IDs and [production.json](AvatarKit/production.json) for dependencies. After editing the kit, run `node build.cjs`, `node AvatarKit/test.cjs` and `node check.cjs`. Run `node check.cjs cast` to regenerate individual study folders.
 
 The OBJ studies are unrigged design previews. Check fit, joint placement and scale in Blender and Roblox Studio before production. A01 through A06 have concept portraits. The remaining 34 are schematic variations.
@@ -28,6 +30,6 @@ The source is in dist/redline.js. The offline texture data is checked in. Only w
 
 ## A03 Haze
 
-Open the studio with `#review-A03` or choose Haze and Compare art. [Comparison](A03-compare.png), [face study](A03-face.png), [four views](A03-views.png), [Blender](A03-Haze.blend), [GLB](A03-Haze.glb).
+Open the studio with `#review-A03` or choose Haze and Compare art. [Comparison](A03-compare.png), [face study](A03-face.png), [bare jaw](A03-jaw.png), [profiles](A03-profiles.png), [four views](A03-views.png), [Blender](A03-Haze.blend), [GLB](A03-Haze.glb).
 
 The unedited study uses the project's original lineup for the front. The back, hidden eye, ear pads and garment depth are inferred. Wardrobe edits retain the detailed head with simplified clothing. Head edits return to the original fitting meshes. Reset restores the full study. This is an unrigged model. Keep Haze.png beside the OBJ and MTL. The UV atlas can be regenerated with node haze-atlas.cjs and pngjs 7.
