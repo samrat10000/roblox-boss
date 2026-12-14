@@ -133,3 +133,6 @@ Also open the standalone page and dist/index.html. Choose the preset and Compare
 
 6.4 Return the skill path, exact test commands, comparison and profile plates, asset IDs reused or added, source and license notes, changed files, remaining defects and the next decision for Sam. Update the matching cast ZIP folder and its texture when publishing a revision. Verify untouched character folders remain identical. Follow the repository claim, log and commit rules.
 
+## 7. First message to Claude
+
+> Read this handoff and create the sam-portrait-fit skill in this repo. Run the three scratch reproductions in section 5 before editing any character. Show me the comparison and profile evidence, describe any mismatches, and give me the skill path and test results. Preserve A01’s black jacket and empty belt, A03’s tapered jaw and both characters’ catalog IDs. Leave production approval to me.
