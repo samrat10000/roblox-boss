@@ -8,6 +8,8 @@ Phase 1 is ready for Sam’s review. Studio and Blender work awaits sign-off.
 
 ## Working now
 
+Codex — Add the phonk wardrobe to site/sam-studio/.
+
 Codex — Phase 1 visual revision in site/ and planning/.
 
 ## Next
