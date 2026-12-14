@@ -31,3 +31,5 @@ body{--blue:#bd3822;--line:#d6d4cf;background:#f6f5f1;color:#202322}header{backg
 .dRack{display:grid;grid-template-columns:repeat(8,1fr);gap:9px}.dRack button{display:grid;background:#eeedf0;padding:0 0 9px;white-space:normal;font-size:13px}.dRack canvas{width:100%;height:auto}.dRack button[aria-pressed=true]{outline:2px solid #1b1b22;background:#fff}
 @media(max-width:980px){.dRack{grid-template-columns:repeat(4,1fr)}.dropGrid{gap:16px;grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.dropGrid{grid-template-columns:minmax(0,1fr)}.dStage{min-height:355px}.dRack{grid-template-columns:repeat(2,1fr)}.dropLink{gap:8px}.dropLink strong{margin:0}.dPane{padding:0}.dRack canvas{max-height:180px;object-fit:contain}}
+
+.viewer .artPair{display:flex;overflow:hidden;container-type:size}.viewer .artPair .source{height:min(100cqh,246cqw);width:auto;max-width:100%;flex:none;aspect-ratio:1/2.46}

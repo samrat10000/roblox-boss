@@ -12,6 +12,16 @@ assert.equal(reels.length,14);assert.equal(reels.flatMap(x=>x.times).length,188)
 for(const f of reels.flatMap(i=>i.frames))assert(fs.existsSync(d+f))
 const db=JSON.parse(files['production.json'])
 for(const asset of Object.values(db.assets))for(let dep of asset.depends)assert(Object.hasOwn(db.assets,dep))
+const fitRecipe=resolve({preset:'A05'}).selected
+assert.equal(fitRecipe.portraitFit,'A05')
+assert(!JSON.stringify(fitRecipe).includes('portraitFit'))
+for(const pose of [0,1,2]){
+ const fitted=geometry(fitRecipe,pose)
+ assert(fitted.some(p=>p.portrait))
+ const obj=makeOBJ(fitted)['study.obj']
+ for(const slot of ['hair','headwear','top','outer','bottoms','shoes'])assert(obj.includes('g '+fitRecipe[slot]))
+ assert(!/NaN|Infinity/.test(obj))
+}
 for(const preset of ids){
  const recipe={preset,swap:{}},s=resolve(recipe).selected,mesh=geometry(s)
  assert(mesh.every(p=>p.id&&p.col&&p.pts.every(pt=>pt.every(Number.isFinite))),preset)

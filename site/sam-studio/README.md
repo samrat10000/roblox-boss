@@ -13,3 +13,7 @@ The OBJ studies are unrigged design previews. Check fit, joint placement and sca
 ## Sources
 
 SAM Studio uses project-generated artwork, meshes and previews. The research tab contains notes and links to the original creators on Instagram. Footage and frame captures are excluded. No license to third-party works is granted.
+
+## A05 Ochre
+
+[Three views of the revised mesh](A05-views.png). Select the unchanged A05 preset and use **Compare art** in Creator. The cap, locs and garments use separate catalog IDs. The front portrait guides proportions. Side and back details are estimates. The browser adds shading and grain that the OBJ materials do not reproduce. The cast archive includes this revision in A05-Ochre.

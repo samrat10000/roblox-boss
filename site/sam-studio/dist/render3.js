@@ -1,14 +1,16 @@
 // Orthographic software rasterizer. Shared by live preview and downloadable plates.
 function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
  const rgba=new Uint8ClampedArray(w*h*4),depth=new Float32Array(w*h).fill(-1e5)
+ const detail=mesh.some(p=>p.detailed),grain=detail?new Uint8Array(w*h):null
  const spread=mesh.some(p=>p.slot==='hands'&&p.pts.some(v=>Math.abs(v[0])>32))
- const scale=Math.min(h/(zoom?55:116),w/(zoom?55:spread?105:86)),cx=Math.cos(yaw),sx=Math.sin(yaw),cy=Math.cos(pitch),sy=Math.sin(pitch)
+ const portrait=mesh[0]?.portrait,scale=Math.min(h/(zoom?(portrait?34:55):portrait?107:116),w/(zoom?(portrait?34:55):spread?105:portrait?49:86)),cx=Math.cos(yaw),sx=Math.sin(yaw),cy=Math.cos(pitch),sy=Math.sin(pitch)
  const project=([x,y,z])=>{
-  y-=zoom?75:49
+  y-=zoom?(portrait?84:75):49
   let X=cx*x+sx*z,Z=cx*z-sx*x
   return [w*.5+scale*X,h*.5-scale*(cy*y-sy*Z),sy*y+cy*Z]
  }
  for(let part of mesh){
+  const strength=part.detailed?({bottoms:23,outer:10,hair:19,headwear:13,top:10}[part.slot]||0):0
   const pts=part.pts.map(project),r=part.rgb>>16,g=part.rgb>>8&255,b=part.rgb&255
   for(const [ia,ib,ic] of part.faces){
    const a=pts[ia],B=pts[ib],C=pts[ic]
@@ -17,8 +19,8 @@ function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
    let nx=(y*q-z*v)*scale,ny=(x*q-z*u)*scale,nz=-den
    const len=Math.hypot(nx,ny,nz)
    nx/=len;ny/=len;nz/=len
-   const light=.66+.43*Math.max(0,-.47*nx+.63*ny+.61*nz)+.1*ny+.07*nx
-   const rim=15*Math.pow(1-nz,3)+18*Math.pow(Math.max(0,-.26*nx+.31*ny+.914*nz),22)
+   const light=(part.detailed?.61:.66)+.43*Math.max(0,-.47*nx+.63*ny+.61*nz)+.1*ny+.07*nx
+   const rim=(part.detailed?8:15)*Math.pow(1-nz,3)+(part.detailed?12:18)*Math.pow(Math.max(0,-.26*nx+.31*ny+.914*nz),22)
    const red=r*light+rim,green=g*light+rim,blue=b*light+rim+4
    let l=Math.max(0,Math.ceil(Math.min(a[0],B[0],C[0]))),t=Math.max(0,Math.ceil(Math.min(a[1],B[1],C[1]))),right=Math.min(w-1,Math.floor(Math.max(a[0],B[0],C[0]))),bottom=Math.min(h-1,Math.floor(Math.max(a[1],B[1],C[1])))
    for(let Y=t;Y<=bottom;Y++)for(let X=l;X<=right;X++){
@@ -26,8 +28,28 @@ function raster(mesh,w,h,yaw=0,pitch=0,zoom=false){
     if(i<-.000001||j<-.000001||i+j>1.000001)continue
     const d=a[2]+i*z+j*q,n=Y*w+X
     if(d<=depth[n])continue
-    depth[n]=d;rgba[n*4]=red;rgba[n*4+1]=green;rgba[n*4+2]=blue;rgba[n*4+3]=255
+    if(detail)grain[n]=strength;depth[n]=d;rgba[n*4]=red;rgba[n*4+1]=green;rgba[n*4+2]=blue;rgba[n*4+3]=255
    }
+  }
+ }
+ if(detail){
+  const m=Math.max(1,Math.round(scale*.65))
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const p=y*w+x,d=depth[p]
+   if(d<-1e4)continue
+   let shadow=0
+   for(let offset of [-m,m,-m*w,m*w,-m*w*3,-m*w*5]){
+    const dz=(depth[p+offset]-d)/scale
+    if(dz>.32&&dz<14)shadow+=Math.min(1,dz*.8)
+   }
+   let seed=Math.imul((x+7919*y)^1723,0x45d9f3b)
+   seed=Math.imul(seed^(seed>>>16),0x45d9f3b)
+   let fiber=grain[p]*(seed/4294967296+.15*Math.sin(x*2+y*1.2))
+   if(grain[p]===23){
+    const {sin,cos}=Math,u=x/scale,v=y/scale
+    fiber+=5*sin(u*.8+v*.93+2*sin(v*.55))+3*sin(3*u+cos(v*.84))+4*cos(v*2.1+sin(u*.8))
+   }
+   for(let k=0;k<3;k++)rgba[p*4+k]=rgba[p*4+k]*(1-.070*shadow)+fiber
   }
  }
  return rgba

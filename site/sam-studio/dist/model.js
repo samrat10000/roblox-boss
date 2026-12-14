@@ -230,5 +230,185 @@ function geometry(s,pose=0){
  if(s.ears&&!/hoop|stud|drops/.test(s.ears))box('ears',metal,0,92,0,33,2.8,4,1.35)
  if(s.headwear){box('headwear',color(s.headwear),0,90,0,34,10,29,4.9);box('headwear',color(s.headwear),0,86,-15,27,2,13,1);box('headwear',ink,0,87,14,8,4,2,.9)}
  if(s.clips)for(let i=0;i<2;i++)for(let j=0;j<3;j++)box('clips',metal,10+i*3,84-i*4,15,5,1,.7,.28,j*1.047)
- return enrich(out,s,box,rod,both)
+ return enrich(out,s,box,rod,both,pose)
+}
+
+// A05 portrait fit. Apparel is selected by catalog ID, independent of preset.
+function tailor(out,s,pose,box,rod,both){
+ const loc=s.hair==='hair.short_locs',cap=s.headwear==='headwear.ochre_cap',work=s.outer==='outer.petrol_work',cargo=s.bottoms==='bottoms.stone_cargo',hood=s.top==='top.ochre_hoodie',low=s.shoes==='shoes.black_low'
+ const fit=s.portraitFit==='A05'
+ if(!(fit||loc||cap||work||cargo||hood||low))return
+ const remove=new Set()
+ if(loc)remove.add('hair')
+ if(cap)remove.add('headwear')
+ if(work)remove.add('outer')
+ if(cargo)remove.add('bottoms')
+ if(low)remove.add('shoes')
+ for(let i=out.length-1;i>=0;i--)if(remove.has(out[i].slot)||(work&&out[i].slot==='top'&&Math.abs(out[i].pts.reduce((a,v)=>a+v[0],0)/out[i].pts.length)>13))out.splice(i,1)
+ const {cos,sin,PI,pow,abs,sign}=Math, tau=2*PI
+ const powS=(x,a)=>sign(x)*pow(abs(x),a)
+ // Each ring is [height, half width, half depth, lateral offset, forward offset].
+ function loft(slot,col,rows,exp=.55,n=24,warp=null){
+  const pts=[],faces=[]
+  rows.forEach(([y,w,d,x=0,z=0],j)=>{
+   for(let i=0;i<n;i++){
+    const t=tau*i/n,u=powS(sin(t),exp),v=powS(cos(t),exp)
+    const p=[x+w*u,y,z+d*v]
+    if(warp)warp(p,j,t,u,v)
+    pts.push(p)
+    if(j){let a=(j-1)*n+i,b=(j-1)*n+(i+1)%n;faces.push([a,b,b+n],[a,b+n,a+n])}
+   }
+  })
+  let last=pts.length-n
+  for(let i=1;i<n-1;i++)faces.push([0,i+1,i],[last,last+i,last+i+1])
+  out.push({slot,id:s[slot],col,rgb:parseInt(col.slice(1),16),pts,faces})
+ }
+ const navy=s.tint==='tint.original'?'#29364d':color(s.tint),dark='#141d2e',thread='#4e5a71',brass='#ae6b32',stone='#968278',seam='#544741',gold='#c3843d'
+ function snap(k,x,y,z,r){
+  box(k,'#393134',x,y-.08,z,r*2.3,r*2.3,.42,r)
+  box(k,'#b8b1a8',x,y,z+.2,r*2,r*2,.38,r)
+  box(k,'#ffedd8',x-r*.28,y+r*.3,z+.41,r*.85,r*.75,.14,.09)
+ }
+ if(hood&&work)for(const part of out)if(part.slot==='top'&&part.pts.some(v=>v[2]<-9))part.pts.forEach(v=>v[2]*=.7)
+ if(hood){
+  loft('top',brass,[[58,10,6,0,-3],[61,12,8,0,-3],[65,10,7,0,-4],[67,7,6,0,-4]])
+  both(i=>{
+   rod('top',brass,i*.6,61.5,i*10,65,8,4.8,4.2)
+   rod('top',gold,i*.7,62.5,i*9.9,66,9.1,2.25,1.5)
+   rod('top','#744324',i,60.7,i*9,63.8,10.2,.25)
+   rod('top',gold,i*1.4,60,i*1.7,54.8,7.1,.32)
+  })
+ }
+ if(work){
+  box('outer',navy,0,49,-5,25,25.6,6,1.45)
+  both(i=>{
+   const k='outer'
+   loft(k,navy,[[36.6,5.7,6.8,i*7.15,1],[38.5,6.2,7.4,i*7.3,1],[40,6.05,7.6,i*7.25,1],[48,5.6,7.4,i*7,1],[56,5.65,7.3,i*7,1],[60.7,5.9,6.7,i*7.3,.7],[62.4,4.8,5.3,i*7,.4]],.29,32)
+   box(k,navy,i*7.25,37.35,1,12.2,2.6,15.2,.52)
+   box(k,dark,i*7.25,38.65,8.55,11.9,.23,.25,.08)
+   box(k,thread,i*2,48.5,8.44,.24,23,.28,.07)
+   box(k,dark,i*2.32,48.5,8.46,.19,23,.25,.06)
+   box(k,dark,i*7.25,51.9,8.5,7.6,6.8,.8,.4)
+   box(k,'#30405b',i*7.25,52,8.84,7.23,6.5,.7,.35)
+   rod(k,dark,i*7,52,i*7,49,9.24,.18)
+   box(k,'#364762',i*7.25,54.5,9.2,7.75,2.4,.78,.3,i*.06)
+   rod(k,thread,i*3.5,55.5,i*10.85,55.9,9.64,.14)
+   rod(k,dark,i*3.5,53.1,i*10.8,53.55,9.62,.32)
+   snap(k,i*7.2,54,9.7,.55)
+   for(let j=0;j<5;j++)snap(k,i*2.98,37.4+j*5.6,8.75,i<0?.59:.4)
+   rod(k,dark,i*9,44,i*11.5,40.8,8.4,.32)
+   rod(k,navy,i*4.7,60.9,i*8.8,59.6,8.9,2.8,1.3)
+   rod(k,dark,i*3,60.2,i*9.6,58.5,9.58,.35)
+   const start=out.length,x=17.2*i
+   loft(k,navy,[[36.8,4,5,x],[39,4.5,5.7,x],[40,5.8,6.8,x],[41.3,5.6,6.9,x],[43,5,6.5,x],[44,5.55,6.7,x],[46,4.9,6.3,x],[49,5.3,6.6,x],[52,4.9,6.3,x],[57,4.9,6.2,x],[60,4.4,5.7,x],[61.8,3.3,4.8,x-i],[62.35,2.6,3,x-i*2]],.68,24,(p,j,t,u,v)=>{
+    p[0]-=i*pow(j/12,1.65)*3.9
+    if(j>2&&j<9){p[1]+=u*i*sin(j*1.8)*0.68;p[2]+=.41*cos(j*2+t*3)}
+   })
+   box(k,navy,x,37.65,0,9,3.1,12.3,.75)
+   box(k,dark,x,39.13,0,9.2,.36,12.55,.16)
+   let a=i*(pose===1?.96:pose===2?(i===1?2.18:.12):.082)
+   for(let p of out.slice(start))for(let v of p.pts){
+    let dx=v[0]-x,dy=v[1]-59
+    v[0]=x+dx*cos(a)-dy*sin(a);v[1]=59+dx*sin(a)+dy*cos(a)
+   }
+  })
+ }
+ both(i=>{
+  let x=i*7.55
+  if(cargo){
+   const k='bottoms'
+   if(i===1)box(k,seam,0,34.5,6,1.22,5,1.6,.4)
+   loft(k,stone,[[3,7.6,7.7],[4,8,8],[5.4,8.2,8.2],[6.6,8,8],[8.2,8.3,8.4],[10,7.9,8],[12,7.5,7.9],[14,7.9,8],[17,7.45,7.5],[21,7.25,7.6],[26,7.2,7.3],[32,6.7,7],[37,6.3,6.7]].map(([y,w,d])=>[y,w,d,i*(w+(y>30?-.04:.45))]),.48,36,(p,j,t,u,v)=>{
+    let f=j<8?.62:.25
+    p[2]+=f*(sin(t*8+j*.6)+.55*cos(t*13-j))
+    p[1]+=j<8?u*i*sin(j*2.2)*1.35+v*.75:0
+    if(j<2)p[1]+=Math.max(0,v)*1.2
+   })
+   for(let n=0;n<2;n++)box(k,n?seam:'#baaa99',i*8,5.3+n*.42,8.4,13,.22,.25,.08,i*.015)
+   const q=i*10.4
+   box(k,seam,q,22.3,7.4,9.8,13.1,2.9,.84,i*.07)
+   loft(k,stone,[[16.05,4.3,1.1,q,7.9],[16.5,4.8,1.65,q,7.9],[18,4.6,1.7,q,7.9],[23,4.45,1.35,q-i*.55,7.9],[26.8,4.55,1.3,q-i*.65,7.9]],.36,28,(p,j,t,u,v)=>{p[2]+=.24*cos(u*8+j*.4);p[1]+=u*i*.45})
+   for(let dx of [-3.95,3.95])rod(k,'#c5b1a0',q+dx,17,q+dx-i*.64,25,9.74,.15)
+   rod(k,seam,q-4,16.62,q+4,16.62,9.57,.22)
+   for(const dx of [-4,0,4])rod(k,dx?seam:'#776459',q+dx,16.8,q+dx-i*.85,26.4,9.42,.2)
+   box(k,seam,q,26.2,9.55,10.3,4.35,.83,.35,i*.07)
+   box(k,'#a08b7e',q,26.55,9.9,10.1,3.96,.69,.3,i*.07)
+   for(let j of [-1,1]){snap(k,q+j*3.9,25.4+i*j*.26,10.3,.36);rod(k,seam,q-4.65,26.5+1.5*j-i*.3,q+4.65,26.5+1.5*j+i*.3,10.3,.15)}
+   box(k,'#837166',x,30,-7,9,8,1.1,.5)
+  }
+  if(low){
+   loft('shoes','#201f26',[[0,6.6,9,x,2],[.4,7,9.5,x,2],[2,7,9.5,x,2],[2.6,6.86,9.3,x,2],[4.4,6.75,9,x,2],[6,5.7,7,x,1]],.54)
+   box('shoes','#100f16',x,1,2,14.1,2,18.9,.48)
+   box('shoes','#494045',x,2,11.42,11,.17,.2,.08)
+  }
+ })
+ const face=['head','eyes','hair','brows','mouth','clips','glasses','ears','headwear']
+ if(fit)for(let p of out){
+  const isFace=face.includes(p.slot)
+  if(p.slot==='eyes'&&p.col==='#aaaebe'&&s.eyes==='eyes.standard'){p.rgb=0x151216;p.col='#151216'}
+  if(p.slot==='mouth'){p.rgb=0x361e21;p.col='#361e21'}
+  for(let v of p.pts){
+   if(p.slot==='torso'&&v[1]>64)v[1]+=1.4
+   if(p.slot==='torso'&&v[1]<40)v[1]+=2.6
+   if(p.slot==='arms'&&work&&pose===0)v[0]*=1-.13*Math.max(0,(v[1]-37)/24)
+   if(work&&p.slot==='outer'&&abs(v[0])<13.9&&v[2]>1&&v[1]<59&&abs(v[0])<6)v[0]+=sign(v[0])*.57
+   if(p.slot==='hands'){v[1]=34.35+(v[1]-34)*.97;v[0]*=.98}
+   if(isFace){
+    v[0]*=.50;v[1]=75.6+(v[1]-64)*.585;v[2]*=.62
+    if(p.slot==='eyes'){
+     v[0]*=1.19;v[1]=80.6+(v[1]-81.45)*.82
+     if(p.col==='#151216'||p.col==='#1b1924')v[0]=sign(v[0])*3.6+(v[0]-sign(v[0])*3.6)*1.19
+    }
+   }else{
+    v[1]*=1.12
+    if(['torso','top','outer','arms','hands','leftHand','rightHand','neck','belt','bag'].includes(p.slot))v[0]*=.90
+    if(p.slot==='torso'&&v[1]>67)v[0]*=.86
+   }
+  }
+ }
+ if(fit&&s.eyes==='eyes.standard'&&s.expression==='expression.neutral'){
+  both(i=>{box('eyes','#fff3e1',3.65*i-.42,80.6,8.23,.41,.44,.16,.07)
+   rod('eyes','#22191b',i*2,81.43,i*5.62,81.62,8.15,.33)})
+ }
+ if(loc){
+  // Radial rows of individually curved, blunt-ended twists.
+  const base=out.length
+  for(let row=0;row<2;row++){
+   let count=row?26:32
+   for(let j=0;j<count;j++){
+    let a=tau*(j+(row?.6:.1))/count,front=Math.max(0,cos(a)),side=abs(sin(a))
+    let end=77.65+front**5*6.4+sin(j*4.3+row)*.85+row*2.35
+    if(!row&&j===0)end=80.9
+    if(!row&&(j===1||j===count-1))end=82.35
+    let rows=[]
+    for(let m=0;m<=11;m++){
+     let t=m/11,r=8.4+row*1.4+sin(t*PI)*.85+side*(1.7+row*2.4)*pow(1-t,2)
+     let w=(m===0?.55:.85+.08*sin(j*2.4+m*3))*(1-.38*t)
+     rows.push([end+(94-end)*t,w,w,sin(a)*r*(1-.27*t)*.91+.33*sin(j*3+t*5)+(front>.75?.34*cos(j*3):0),cos(a)*r*(1-.32*t)+.24*cos(j+t*6)])
+    }
+    loft('hair',['#161419','#211d22','#131216','#272129'][j%4],rows,1,8)
+   }
+  }
+  loft('hair','#18171b',[[83,8,7.6],[88,9.45,8.9],[92,8,8],[95,3,3]],.84)
+  if(cap){
+   const k='headwear',tan='#da995a',stitch='#754622'
+   loft(k,tan,[[88.2,10.45,10],[88.6,10.6,10.1],[90,10.4,10],[92,10,9.65],[94,9.2,9],[95.7,7.6,7.6],[97,5,5.5],[97.6,2,2.4],[97.7,.35,.35]],.91,48,(p,j,t,u,v)=>{
+    p[1]+=v*1.55*(1-j/8)
+    if(v>.8&&j<3)p[2]-=Math.max(0,1-abs(u)*3)*4*(1-j/3)
+   })
+   box(k,stitch,0,97.85,0,1.7,.65,1.7,.3)
+   box(k,tan,0,87,-11,18,.85,10,.41,0,-.08)
+   box(k,'#211c1c',0,91.75,9.72,7,3.7,1.15,.57)
+   box(k,stitch,0,90.15,11.25,7.7,1.7,.6,.26)
+   box(k,tan,0,90.55,11.62,7.5,1.25,.32,.13)
+   for(let i of [-1,1]){
+    box(k,'#e3bc83',i*1.38,90.55,11.86,.36,1.86,.27,.07)
+    box(k,'#e3bc83',0,90.55+i*.85,11.86,2.9,.33,.28,.07)
+    snap(k,i*4.8,90.35,9.5,.32)
+    rod(k,stitch,i*5.7,90,i*5.4,94.4,8.64,.12)
+   }
+  }
+  if(!fit)for(let p of out.slice(base))for(let v of p.pts){v[0]*=1.76;v[1]=64+(v[1]-74.4)*1.36;v[2]*=1.65}
+ }
+ for(let p of out)if(fit||['bottoms.stone_cargo','outer.petrol_work','hair.short_locs','headwear.ochre_cap'].includes(p.id)){p.detailed=true;p.portrait=fit}
 }

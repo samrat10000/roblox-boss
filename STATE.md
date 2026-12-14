@@ -8,8 +8,6 @@ Phase 1 is ready for Sam’s review. Studio and Blender work awaits sign-off.
 
 ## Working now
 
-Codex — Match A05 study geometry to the portrait in site/sam-studio/.
-
 Codex — Phase 1 visual revision in site/ and planning/.
 
 ## Next
@@ -19,6 +17,8 @@ Codex — Phase 1 visual revision in site/ and planning/.
 3. Claude starts the Studio scale and lighting test after Sam signs off the look.
 
 ## Log
+
+- 2026-12-14 (codex): Refit A05 to the original portrait, including locs, cap, jacket, hoodie and cargo studies. Updated A05 in the cast ZIP and added Compare art for the original six unedited presets. Checked A05 poses, views, OBJ and Phonk swaps. Review the front against the portrait. Side and rear shapes remain inferred and production still awaits approval.
 
 - 2026-12-14 (codex): Added the Phonk tab, 8 looks and 32 separate wardrobe parts. Run node check.cjs in site/sam-studio. Sam can review the cuts and try holding shoes before applying a look. Claude can read catalog.phonk for the swap IDs. Mesh names are proposed identifiers and all pieces remain planned pending fit checks.
 

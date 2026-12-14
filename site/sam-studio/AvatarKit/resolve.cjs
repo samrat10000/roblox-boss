@@ -3,6 +3,7 @@ function resolve({preset,swap={}}){
  if(!Object.hasOwn(c.presets,preset))throw Error('Unknown preset '+preset)
  if(!swap||Array.isArray(swap)||typeof swap!=='object')throw Error('Expected a swap object')
  const selected={...c.base,...c.presets[preset],...swap}
+ Object.defineProperty(selected,'portraitFit',{value:preset,enumerable:false})
  const ids=Object.values(selected).filter(x=>x!==null)
  for(const [s,id] of Object.entries(selected)){
   if(!Object.hasOwn(c.slots,s))throw Error('Unknown slot '+s)

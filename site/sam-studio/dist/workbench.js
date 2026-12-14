@@ -12,10 +12,10 @@ function forbid(id,s){
  return pair?'Remove '+label(pair.find(x=>x!==id)):''
 }
 function studioPanel(){
- const edits=changes(),s=resolve(current).selected
+ const edits=changes(),s=resolve(current).selected,artCompare=mode==="model"&&ids.indexOf(current.preset)<6&&!edits.length
  return '<div class="bar"><div><small>Creator / '+current.preset+'</small><h2>'+nameOf(current.preset)+' &nbsp;<span class="badge">'+edits.length+' edits</span></h2></div><div class="actions">'+'<a href="#phonk" class="btn">Phonk drop</a>'+button('undo','Undo','',historyList.length?'':'disabled')+button('redo','Redo','',redoStack.length?'':'disabled')+button('reset','Reset')+button('save','Save look','primary')+'</div></div><div class="edit"><section class="stage"><div class="bar">'+
- '<div class="tabs">'+button('mode:model','3D study',on(mode==='model'))+button('mode:sketch','Base sketch',on(mode==='sketch'))+(ids.indexOf(current.preset)<6?button('mode:reference','Original art',on(mode==='reference')):'')+'</div>'+button('compare',compare?'Single':'Compare',on(compare),mode==='reference'?'disabled':'')+'</div>'+
- '<div class="viewer '+(compare?'double':'')+'">'+(mode==='reference'?'<div class="portrait source" style="--pos:'+pos[ids.indexOf(current.preset)]+'%"></div>':(compare?[0,1]:[1]).map(which=>'<div class="pane"><span class="corner">'+(which?'Current':'Original')+'</span>'+(mode==='model'?'<canvas id="model'+which+'" aria-label="Drag to rotate '+(which?'edited':'base')+' study" tabindex="0"></canvas>':drawing(which?s:resolve({preset:current.preset}).selected,view,zoom&&view<3))+'</div>').join(''))+'</div>'+
+ '<div class="tabs">'+button('mode:model','3D study',on(mode==='model'))+button('mode:sketch','Base sketch',on(mode==='sketch'))+(ids.indexOf(current.preset)<6?button('mode:reference','Original art',on(mode==='reference')):'')+'</div>'+button('compare',compare?'Single':artCompare?'Compare art':'Compare',on(compare),mode==='reference'?'disabled':'')+'</div>'+
+ '<div class="viewer '+(compare?'double':'')+'">'+(mode==='reference'?'<div class="portrait source" style="--pos:'+pos[ids.indexOf(current.preset)]+'%"></div>':(compare?[0,1]:[1]).map(which=>!which&&artCompare?'<div class="pane artPair"><span class="corner">Original art</span><div class="portrait source" style="--pos:'+pos[ids.indexOf(current.preset)]+'%"></div></div>':'<div class="pane"><span class="corner">'+(which?'Current':'Original')+'</span>'+(mode==='model'?'<canvas id="model'+which+'" aria-label="Drag to rotate '+(which?'edited':'base')+' study" tabindex="0"></canvas>':drawing(which?s:resolve({preset:current.preset}).selected,view,zoom&&view<3))+'</div>').join(''))+'</div>'+
  (mode==='reference'?'<p class="sub">Original portrait. Changes appear in the 3D study and sketch.</p>':'<div class="tabs">'+angles.map((n,i)=>button('view:'+i,n,on(i===view))).join('')+button('zoom',zoom?'Full body':'Face detail','',view>2?'disabled':'')+'</div>'+
  (mode==='model'?'<div class="bar controls"><select id="pose" aria-label="Test pose">'+['Relaxed','Arms out','Wave'].map((n,i)=>'<option value="'+i+'" '+(stance===i?'selected':'')+'>'+n+'</option>').join('')+'<span class="sub">Drag or use arrow keys</span>'+button('snapshot','Save PNG')+'</div>':''))+'</section>'+
  '<section><div class="bar"><h2>Base look</h2>'+button('borrow','Borrow outfit ↗','link')+'</div>'+pres()+
@@ -43,7 +43,7 @@ function preview(){
  const live=[...document.querySelectorAll('.pane canvas')].map(cv=>[cv,geometry(resolve(cv.id==='model1'?current:{preset:current.preset}).selected,stance)])
  function draw(small=false){
   for(let [cv,mesh] of live){
-   let scale=small?.76:Math.min(2,window.devicePixelRatio||1.5)
+   let scale=small?.76:Math.min(2,Math.max(1.5,window.devicePixelRatio||1.5))
    const w=Math.max(100,Math.round(cv.clientWidth*scale)),h=Math.max(130,Math.round(cv.clientHeight*scale))
    paint(cv,mesh,w,h,yaw,tilt,zoom)
   }
@@ -77,7 +77,7 @@ function picture(all){
 function custom(a,n){
  if(a==='mode'){mode=n;if(n==='reference')compare=false;if(view<0)setCamera(0)}
  else if(a==='view')setCamera(+n)
- else if(a==='compare')compare=!compare
+ else if(a==='compare'){compare=!compare;if(compare&&mode==='model'&&!changes().length&&ids.indexOf(current.preset)<6){zoom=false;stance=0;setCamera(0)}}
  else if(a==='lock'){if(locked.has(n))locked.delete(n);else locked.add(n)}
  else if(a==='redo'){if(redoStack.length){historyList.push(current);current=redoStack.pop();persist()}}
  else if(a==='restore'){

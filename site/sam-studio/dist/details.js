@@ -10,7 +10,7 @@ for(let [k,list,offset] of [['hair',hues,7],['top',tones,7],['bottoms','345697 e
 for(const [id,p] of Object.entries(c.parts))if(p.color)palette[key(id)]=p.color
 Object.assign(palette,{oxide:'#a13e31',ocean:'#2a6896',moss:'#737e4a',ivory:'#f0e4cc',ink:'#22212a',lilac:'#aa90c4',rust:'#c76c37',leather:'#643728',wrist_wrap:'#e8ded3'})
 for(let k of ['glasses','headwear','ears','neck','bag','belt','clips'])series(k).forEach((id,i)=>palette[key(id)]??='#'+tones[(i*3+k.length)%tones.length])
-function enrich(out,s,box,rod,both){
+function enrich(out,s,box,rod,both,pose){
  const kt=key(s.top),hi=order(s.hair),H=color(s.hair),top=s.outer?'outer':'top',tint=key(s.tint)==='original'?color(s[top]):color(s.tint),material=key(s.fabric),index=order(s.top),exp=key(s.expression)
  const tintPart=(p,col)=>{p.col=col;p.rgb=parseInt(col.slice(1),16)}
  for(const p of out){
@@ -65,6 +65,7 @@ function enrich(out,s,box,rod,both){
  }
  if(open)box('mouth','#53232c',0,69,12,3+e%4,1+e%3,1,.5)
  if(e===16||e===9)both(i=>box('mouth',e===9?'#8fcddc':'#e08276',i*8,71,11.8,3,1,.5,.2))
+ tailor(out,s,pose,box,rod,both)
  const height=[1,.93,1.055,.89][order(s.height)],width=[1,.88,1.1][order(s.build)]
  for(let p of out)for(let v of p.pts){v[1]*=height;if(!['head','eyes','hair','brows','mouth','clips','glasses','ears','headwear'].includes(p.slot))v[0]*=width}
  return out
