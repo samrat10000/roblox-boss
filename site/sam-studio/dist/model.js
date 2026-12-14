@@ -2,7 +2,7 @@
 function geometry(s,pose=0){
  if(s.portraitFit==='A01'){
   const base=resolve({preset:'A01'}).selected
-  if(Object.keys(s).every(k=>s[k]===base[k]))return redline(s,pose)
+  if(Object.keys(s).every(k=>s[k]===base[k]||(k==="outer"&&s[k]==="outer.burgundy_track")))return redline(s,pose)
  }
  const out=[],sk=color(s.skin),k=n=>key(s[n]),ink='#1b1924',metal='#c2c4d0',paper='#fff8ef',hair=color(s.hair),pants=color(s.bottoms),tee=color(s.top),coat=color(s.outer),o=k('outer'),h=k('hair')
  let pivot=null

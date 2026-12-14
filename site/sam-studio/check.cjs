@@ -13,6 +13,11 @@ for(const f of reels.flatMap(i=>i.frames))assert(fs.existsSync(d+f))
 const db=JSON.parse(files['production.json'])
 for(const asset of Object.values(db.assets))for(let dep of asset.depends)assert(Object.hasOwn(db.assets,dep))
 const red=resolve({preset:'A01'}).selected
+assert.equal(red.outer,'outer.black_hooded_jacket')
+assert(geometry(red).some(p=>p.id===red.outer&&p.uv?.every(([,y])=>y>=1024)))
+const classic=geometry(resolve({preset:'A01',swap:{outer:'outer.burgundy_track'}}).selected)
+assert(classic.some(p=>p.id==='outer.burgundy_track'&&p.uv))
+assert(!classic.some(p=>p.id===red.outer))
 for(const pose of [0,1,2]){
  const figure=geometry(red,pose)
  assert(figure.some(p=>p.uv))
@@ -24,7 +29,7 @@ for(const pose of [0,1,2]){
  }
  for(const p of figure){
   assert(p.faces.every(f=>f.every(i=>i>=0&&i<p.pts.length)))
-  if(p.uv)assert(p.uv.length===p.pts.length&&p.uv.every(([x,y])=>x>=0&&x<319&&y>=0&&y<1023))
+  if(p.uv)assert(p.uv.length===p.pts.length&&p.uv.every(([x,y])=>x>=0&&x<319&&y>=0&&y<1343))
  }
  const pack=makeOBJ(figure)
  assert(pack['study.mtl'].includes('map_Kd Redline.png'))
@@ -62,5 +67,5 @@ for(const [id,p] of Object.entries(c.parts)){
 }
 const body=geometry(resolve({preset:'A01'}).selected)
 for(let i=0;i<c.motions.length;i++)for(let t of [0,.31,.58])assert(moving(body,i,t).every(p=>p.pts.every(pt=>pt.every(Number.isFinite))))
-console.log('40 avatars, 200 projections, 283 options, 23 motions, 188 reference timestamps and 381 dependency records checked')
+console.log('40 avatars, 200 projections, 284 options, 23 motions, 188 reference timestamps and 382 dependency records checked')
 `)

@@ -2542,6 +2542,15 @@
       "mesh": "shoes.plum_boot",
       "layer": "shoes",
       "material": "rubber"
+    },
+    "outer.black_hooded_jacket": {
+      "slot": "outer",
+      "rig": "block_v1",
+      "status": "planned",
+      "asset": null,
+      "requires": [],
+      "hides": [],
+      "color": "#242327"
     }
   },
   "base": {
@@ -2580,7 +2589,7 @@
       "skin": "skin.warm_tan",
       "hair": "hair.black_wolf",
       "top": "top.washed_tee",
-      "outer": "outer.burgundy_track",
+      "outer": "outer.black_hooded_jacket",
       "bottoms": "bottoms.black_denim",
       "shoes": "shoes.charcoal_low",
       "glasses": "glasses.red_rect",
