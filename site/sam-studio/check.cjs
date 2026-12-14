@@ -1,7 +1,13 @@
 const fs=require('fs'),assert=require('assert/strict'),d='dist/',write=process.argv[2]
 eval(['data','draw','details','model','render3','research','stage'].map(f=>fs.readFileSync(d+f+'.js','utf8')).join('\n').replace('const options=',"const ids=Object.keys(c.presets);const options=")+`
 assert.equal(ids.length,40)
-assert.equal(new Set(ids.map(id=>c.presets[id].hair)).size,40)
+assert.equal(new Set(ids.map(preset=>resolve({preset}).signature)).size,40)
+for(const {swap} of c.phonk){
+ for(const preset of ids)assert.equal(resolve({preset,swap}).selected.hair,resolve({preset}).selected.hair)
+ const mesh=geometry(resolve({preset:'A01',swap}).selected)
+ for(const id of Object.values(swap))assert(mesh.some(p=>p.id===id))
+ assert(mesh.every(p=>/^#[0-9a-f]{6}$/i.test(p.col)&&p.pts.flat().every(Number.isFinite)))
+}
 assert.equal(reels.length,14);assert.equal(reels.flatMap(x=>x.times).length,188);assert.equal(reels.flatMap(x=>x.frames).length,0)
 for(const f of reels.flatMap(i=>i.frames))assert(fs.existsSync(d+f))
 const db=JSON.parse(files['production.json'])
@@ -27,5 +33,5 @@ for(const [id,p] of Object.entries(c.parts)){
 }
 const body=geometry(resolve({preset:'A01'}).selected)
 for(let i=0;i<c.motions.length;i++)for(let t of [0,.31,.58])assert(moving(body,i,t).every(p=>p.pts.every(pt=>pt.every(Number.isFinite))))
-console.log('40 avatars, 200 projections, 251 options, 23 motions, 188 reference timestamps and 349 dependency records checked')
+console.log('40 avatars, 200 projections, 283 options, 23 motions, 188 reference timestamps and 381 dependency records checked')
 `)

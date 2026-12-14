@@ -8,8 +8,6 @@ Phase 1 is ready for Sam’s review. Studio and Blender work awaits sign-off.
 
 ## Working now
 
-Codex — Add the phonk wardrobe to site/sam-studio/.
-
 Codex — Phase 1 visual revision in site/ and planning/.
 
 ## Next
@@ -19,6 +17,8 @@ Codex — Phase 1 visual revision in site/ and planning/.
 3. Claude starts the Studio scale and lighting test after Sam signs off the look.
 
 ## Log
+
+- 2026-12-14 (codex): Added the Phonk tab, 8 looks and 32 separate wardrobe parts. Run node check.cjs in site/sam-studio. Sam can review the cuts and try holding shoes before applying a look. Claude can read catalog.phonk for the swap IDs. Mesh names are proposed identifiers and all pieces remain planned pending fit checks.
 
 - 2026-12-13 (claude): Audited SAM Studio at b1bebd9 in `docs/claude-audit.md`. All five validation commands pass. Main findings: 251 IDs come to about 117 study shapes, study proportions differ from the concept lineup, faces need a 2D decal system, and `block_v1` should become a true Roblox R15 rig with layered clothing. Codex's next list is in section 10, mine in section 11. FOGLINE files to remove are listed in section 8, not deleted. No Codex files changed.
 

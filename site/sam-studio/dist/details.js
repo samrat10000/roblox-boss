@@ -1,11 +1,13 @@
 const series=k=>Object.keys(c.parts).filter(x=>c.parts[x].slot===k)
-const order=id=>id?series(c.parts[id].slot).indexOf(id):0
+for(const [id,p] of Object.entries(c.parts))if(p.color)palette[key(id)]=p.color
+const order=id=>id&&c.parts[id].drop===undefined?series(c.parts[id].slot).indexOf(id):0
 const hues='b65b34 775094 c19c70 e7e4dd 273c37 e597b4 723447 16171d 9294a5 9d343b 342b47 191e36 312833 b66c34 23737b 663626 494968 bc6033 195960 dbb463 523433 713e5f 858085 2b2225 604342 706876 9d8057 925430 ece6d9 88858b c5bbb1 1a1c2c 316357 d5d4d2 553626'.split(' ')
 const tones='ba4328 6caeac 303d69 c77b96 b48335 383439 eee4d9 221e29 903758 2c6e72 b48458 335588 673953 253754 d5b447 eee6df 565963 6e8264 714675 c6afa0 272e41'.split(' ')
 Object.values(c.parts).forEach(()=>{})
 for(let [k,list,offset] of [['hair',hues,7],['top',tones,7],['bottoms','345697 e7e1db 723449 557793 6d7345 575c6e 302f42 222c45 a38059 252536 513977 a6a398 753922'.split(' '),7],['eyes','8b6f3b e39138 27768e 647331 5695ce 616386 687490 5f3929 93634a 623021 435062 947577 9acfe7 241e23 ab6927 775596 7d9056 9a2c46 6a7980 242335 258375 196499'.split(' '),3],['shoes','f0ece1 ad3726 e9c59d 465e3f 273760 b87a49 965f38 997eae 3b3131 66452f 6ba8d4 994631'.split(' '),3]]){
  series(k).slice(offset).forEach((id,i)=>palette[key(id)]='#'+list[i])
 }
+for(const [id,p] of Object.entries(c.parts))if(p.color)palette[key(id)]=p.color
 Object.assign(palette,{oxide:'#a13e31',ocean:'#2a6896',moss:'#737e4a',ivory:'#f0e4cc',ink:'#22212a',lilac:'#aa90c4',rust:'#c76c37',leather:'#643728',wrist_wrap:'#e8ded3'})
 for(let k of ['glasses','headwear','ears','neck','bag','belt','clips'])series(k).forEach((id,i)=>palette[key(id)]??='#'+tones[(i*3+k.length)%tones.length])
 function enrich(out,s,box,rod,both){

@@ -43,12 +43,75 @@ function geometry(s,pose=0){
   }
   if(k('bottoms')==='purple_seam')for(let j=0;j<3;j++)rod('bottoms','#a06797',x+i*(j%2?4:-4),9+8*j,x+i*(j%2?-4:4),17+8*j,7.22,.55)
  })
+ // Phonk collection. Each garment owns its trim so swaps and OBJ groups stay independent.
+ const jacket=c.parts[s.outer],shirt=c.parts[s.top],leg=c.parts[s.bottoms],shoe=c.parts[s.shoes]
+ const J=jacket?.drop,T=shirt.drop,L=leg.drop,S=shoe.drop
+ const panel=(...args)=>box('outer',...args)
+ if(J!==undefined){
+  const a=jacket.accent,b=jacket.trim
+  const hem=[37,35,40,51,26,36,38,35][J],height=62-hem
+  panel(coat,0,62-height/2,-5,26,height,6,1.6)
+  if(J===7||J===1)panel(coat,0,61,-5,28,10,15,3)
+  if(J===4||J===2)panel(coat,0,61,-2,27,7,14,1)
+  both(i=>{
+   let w=[10,11,9,7,8,10,11,9][J],x=i*(14-w/2)
+   panel(coat,x,62-height/2,2,w,height,12,1.1)
+   panel(b,i*(14-w+.25),62-height/2,8.1,.55,height-.5,.55,.15)
+   if(J===1)for(let j=0;j<4;j++)panel(coat,x,39+j*6.6,2,11.6,6.45,15,2)
+   if(J===2||J===4){
+    panel(coat,x,47,9,7,8,3,.65);panel(a,x,49,10.7,6,1,.35,.1)
+    panel(ink,x,56,8.4,3,11,1,.2);panel(a,x,55,9,3.5,2,.6,.1)
+   }
+   if(J===0||J===6){
+    for(let n=0;n<2;n++)rod('outer',n?b:ink,i*3,49+n*3,i*13,56+n*3,8.45,n?1.7:3)
+    rod('outer',b,i*1,46,i*12,55,-8.12,2)
+   }
+   if(J===3||J===7)rod('outer',b,i*5,59,i*7,51,8.8,.85)
+   if(J===5){panel(b,x,37,2,10,2,12.5,.5);for(let n=0;n<5;n++)panel(b,i*4,41+4*n,8.4,1,1,.7,.3)}
+   if(J===7)rod('outer',a,i*6,45,i*13,40,8.3,1.4)
+  })
+  if(J===5||J===0)for(let n=-1;n<=1;n++)panel(b,4*n,54,-8.2,2,8,.6,.15,-.42)
+ }
+ function sleeve(x,i){
+  if(T!==undefined)for(let j=0;j<3;j++)box('top',shirt.accent,x,39+j*(2+T%3),0,9,1,11.5,.4)
+  if(J===undefined||J===2)return
+  const cloth=J===5?jacket.trim:coat
+  if(J===1||J===3)for(let j=0;j<4;j++)panel(cloth,x,40+6*j,0,12-j*.45,7,14,1.9)
+  else panel(cloth,x,49,0,J===7?11:10,25,13,1.5)
+  panel(jacket.trim,x,37,0,10,2,13,.65)
+  if(J===0||J===6)for(let j=0;j<2;j++)panel(j?jacket.trim:ink,x,53+j*3,0,10.3,2.2,13.4,.6)
+  if(J===4||J===7)panel(jacket.accent,x+i*3,50,6.7,1,19,.4,.15)
+ }
+ if(T!==undefined){
+  const a=shirt.accent
+  if(T%2===0)for(let n=-2;n<=2;n++)box('top',a,n*2,50,6.7,1,4+((n+3)*(T+1)%7),.5,.1)
+  else for(let j=0;j<4;j++)rod('top',a,j%2?-3:3,44+j*3,j%2?3:-3,47+j*3,6.85,.7)
+ }
+ both(i=>{
+  let x=i*7.1
+  if(L!==undefined){
+   const a=leg.accent
+   if([1,2,5].includes(L)){box('bottoms',pants,i*14,22,1,6,11,13,1);box('bottoms',a,i*15,25,7.6,4,1.3,.7,.15)}
+   if([3,6,2].includes(L))for(let n=0;n<3;n++)box('bottoms',pants,i*(8-n*.3),9+n*5,0,16-n*.6,6.4,17-n,.8)
+   if(L===4||L===7)for(let n=0;n<3;n++)box('bottoms',n===1?leg.trim:ink,x,13+n*4,0,14.3,1.4,14.6,.4,i*.08)
+   if(L===0||L===6)for(let n=0;n<2;n++)box('bottoms',n?leg.trim:a,i*(12-n*1.6),21,7.15,1,29,.4,.1)
+   if(L===3||L===5)rod('bottoms',leg.trim,x-4,27,x+4,19,7.4,1.1)
+  }
+  if(S!==undefined){
+   const a=shoe.accent,h=[4,5,2,6,7,3,2,5][S]
+   box('shoes',color(s.shoes),x,h*.5,3,14,h,20,1)
+   box('shoes',S===4?ink:shoe.trim,x,1,3,14.1,2,20.4,.45)
+   if(S===1||S===4||S===7)box('shoes',color(s.shoes),x,7,0,14.1,8,15,.8)
+   for(let n=0;n<3;n++)box('shoes',a,x-3+n*3,2+h*.3,13.1,1,2,.35,.1,-.4)
+  }
+ })
+
  const crop=k('top')==='cream_crop'
  box('top',tee,0,crop?52:49,0,24,crop?18:25,13,1.8)
  if(k('top')==='ochre_hoodie')box('top',tee,0,60,-3,24,9,15,3)
  if(k('top')==='white_collar')both(i=>box('top',paper,i*4,60,8,7,4,1,.5,i*.45))
  const open=['burgundy_track','petrol_work'].includes(o)
- if(o){
+ if(o&&jacket?.drop===undefined){
   if(open){
    box('outer',coat,0,49,-4,26,26,7,1.5)
    both(i=>{
@@ -70,7 +133,8 @@ function geometry(s,pose=0){
   box('arms',sk,x,48,0,7,24,9,1)
   box('top',tee,x,49,0,8.6,24,11,1)
   if(k('top')==='striped_long')for(let j=0;j<6;j++)box('top',ink,x,38+j*4,0,8.8,1.8,11.3,.7)
-  if(o&&o!=='mauve_vest'){
+  sleeve(x,i)
+  if(jacket?.drop===undefined&&o&&o!=='mauve_vest'){
    const short=o==='charcoal_tee'
    box('outer',coat,x,short?55:49,0,9.4,short?13:25,12.4,1.4)
    if(o==='olive_rugby')for(let j=0;j<3;j++)box('outer',ink,x,40+j*7,0,9.6,3.5,12.6,.6)

@@ -39,7 +39,7 @@ function castLibrary(){
  let s=resolve({preset:id}).selected
  return button('preset:'+id,'<div class="portrait '+(i>=6?'rendered':'')+'" style="--pos:'+pos[i]+'%">'+(i>=6?'<img src="'+asset('portraits/'+id+'.webp')+'" alt="'+names[i]+'">':'')+'<span>'+id+'</span></div><div class="bar">'+names[i]+'<em>↗</em></div><div class="dots">'+['hair','outer','top','bottoms'].map(k=>'<i style="background:'+color(s[k])+'"></i>').join('')+'</div>','card')
  }).join('')
- return '<div class="bar">'+heading('AVATARKIT / 40 LOOKS','Character library','Pick a look to edit. The first six portraits are reference art. The rest are live design studies.')+'<div class="actions">'+button('import','Import recipe')+button('blank','＋ New look','primary')+'</div></div><div class="rail">'+['All',...new Set(c.groups),'Saved'].map(x=>button('castgroup:'+x,x,on(castGroup===x))).join('')+'</div>'+
+ return '<div class="bar">'+heading('AVATARKIT / 40 LOOKS','Character library','Pick a look to edit. The first six portraits are reference art. The rest are live design studies.')+'<div class="actions">'+button('import','Import recipe')+button('blank','＋ New look','primary')+'</div></div><a class="dropLink" href="#phonk"><b>PHONK / 01</b><span>8 looks &nbsp; 32 pieces</span><strong>Try the drop ↗</strong></a><div class="rail">' +['All',...new Set(c.groups),'Saved'].map(x=>button('castgroup:'+x,x,on(castGroup===x))).join('')+'</div>'+
  (castGroup==='Saved'?library().split('</section>').at(-1):'<section class="library">'+cards+'</section>')
 }
 function deskAction(a,n){

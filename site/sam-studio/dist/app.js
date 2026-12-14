@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog'),ids=Object.keys(c.presets),names=c.names,pos=[2.2,21.7,40.3,59.4,78.4,98],routes=['library','creator','blueprints','parts','motion','world','vehicles','compose','reels','production'],titles=['Library','Creator','Views','Parts','Motion','World','Vehicles','Compose','Research','Production']
+const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog'),ids=Object.keys(c.presets),names=c.names,pos=[2.2,21.7,40.3,59.4,78.4,98],routes=['library','creator','blueprints','parts','motion','world','vehicles','compose','reels','production','phonk'],titles=['Library','Creator','Views','Parts','Motion','World','Vehicles','Compose','Research','Production','Phonk']
 const groups={Wardrobe:['top','outer','bottoms','shoes'],Face:['hair','skin','expression','eyes','brows','mouth'],Accessories:['glasses','headwear','ears','neck','bag','belt','clips'],Finish:['fabric','tint'],Body:['height','build','hands','leftHand','rightHand','feet','head','torso','arms','legs']}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),label=id=>id?String(id).split('.').pop().replaceAll('_',' ').replace(/^./,s=>s.toUpperCase()):'None'
 let current={preset:'A01',swap:{}},saved=[],historyList=[],view=0,group='Wardrobe',filter='',search='',timer,page,zoom=false
@@ -37,7 +37,7 @@ function sheet(){
  return '<svg xmlns="http://www.w3.org/2000/svg" width="1550" height="670" viewBox="0 0 1550 670"><rect width="100%" height="100%" fill="#eef2fc"/><g fill="#26324f" font-family="monospace"><text x="30" y="37" font-size="20">AVATARKIT / '+title()+' / block_v1</text>'+repeat(9,i=>'<path d="M25 '+(73+i*60)+'h1500" stroke="#c5cfe6" stroke-dasharray="4 6"/>')+angles.map((n,i)=>'<g transform="translate('+(20+i*303)+' 60)">'+drawing(s,i).replace('<svg ','<svg width="300" height="520" ')+'<text x="150" y="548" text-anchor="middle" font-size="18">'+n+'</text></g>').join('')+'<text x="30" y="650" font-size="15">Concept views / Side, rear and overhead details inferred / Not to scale</text></g></svg>'
 }
 function sheets(){return sheetPanel()}
-function parts(){return '<div class="bar">'+heading('251 PARTS / 29 SLOTS','Component library','Apply a part to '+title()+'. All entries are design targets for the shared rig.')+button('resume','Open creator ↗','primary')+'</div><div class="row"><input id="query" placeholder="Search by name or ID" aria-label="Search parts" value="'+esc(search)+'"><select aria-label="Filter by slot" id="filter"><option value="">All slots</option>'+Object.keys(c.slots).map(k=>'<option '+(filter===k?'selected':'')+' value="'+k+'">'+label(k)+'</option>').join('')+'</select><span id="count"></span></div><div class="list" id="results"></div>'}
+function parts(){return '<div class="bar">'+heading('283 PARTS / 29 SLOTS','Component library','Apply a part to '+title()+'. All entries are design targets for the shared rig.')+button('resume','Open creator ↗','primary')+'</div><div class="row"><input id="query" placeholder="Search by name or ID" aria-label="Search parts" value="'+esc(search)+'"><select aria-label="Filter by slot" id="filter"><option value="">All slots</option>'+Object.keys(c.slots).map(k=>'<option '+(filter===k?'selected':'')+' value="'+k+'">'+label(k)+'</option>').join('')+'</select><span id="count"></span></div><div class="list" id="results"></div>'}
 function results(){
  const s=resolve(current).selected
  let matches=Object.entries(c.parts).filter(([id,p])=>(!filter||filter===p.slot)&&(id+' '+label(id)).toLowerCase().includes(search.toLowerCase()))
@@ -54,7 +54,8 @@ function results(){
 function render(){
  page=routes.indexOf(location.hash.slice(1));if(page<0)page=0
  $('nav').innerHTML=routes.map((k,i)=>'<a href="#'+k+'" '+(i===page?'class="active" aria-current="page"':'')+'>'+titles[i]+'</a>').join('')
- stopFilm();main.innerHTML=[castLibrary,editor,sheets,parts,composer,composer,composer,composer,research,ledger][page]();setup()
+ $('nav').insertBefore($('nav a[href="#phonk"]'),$('nav').children[1])
+ stopDrop();stopFilm();main.innerHTML=[castLibrary,editor,sheets,parts,composer,composer,composer,composer,research,ledger,dropRoom][page]();setup();if(page===10)mountDrop()
  if(page===3)results();preview()
 }
 function show(title,body){
