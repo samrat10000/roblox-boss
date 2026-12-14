@@ -103,9 +103,10 @@ for(let y=0;y<240;y++)for(let x=0;x<96;x++){
 // 10. Clean grey jersey for the back and sides of the sleeves and shirt (x 252 to 319, rows 790 to 989
 // map image rows 296 to 495), taken from the plain middle of the character's right sleeve.
 for(let y=296;y<496;y++)for(let x=252;x<320;x++){
- const sy=Math.max(330,Math.min(462,y))
- const cx=172-(58+(sy-312)*.22)
- pixel(x,y+494,sample(cx+(x-285)*.18,sy))
+ // Rows outside the sleeve's plain run mirror back into it (340 to 450), so no row repeats down a column as a streak.
+ const t=(y-296)%220,sy=340+(t<110?t:220-t)
+ const cx=172-(56+(sy-312)*.24)
+ pixel(x,y+494,sample(cx+(x-285)*.22,sy))
 }
 for(let i=0;i<width*height;i++)tex.data.copy(rgb,i*3,i*4,i*4+3)
 fs.writeFileSync('dist/echo-map.js','// Generated from lineup.png by echo-atlas.cjs\nvar portraitAtlases=portraitAtlases||{}\nportraitAtlases.Echo={height:'+height+',rgb:atob("'+rgb.toString('base64')+'"),png:"'+PNG.sync.write(tex).toString('base64')+'"}\n')
