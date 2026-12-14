@@ -20,6 +20,8 @@ Codex — Phase 1 visual revision in site/ and planning/.
 
 ## Log
 
+- 2026-12-14 (codex): A01 Redline portrait study added to SAM Studio with textured OBJ, Blender, GLB and updated cast ZIP. Open #review-A01 for comparison. Checked browser downloads, Blender import and GLB round trip, all presets and motion tests. Review hair, profile and sleeve seams before extending to A02. Side and back inferred. Swaps use simpler meshes. Rig and physical fit pending.
+
 - 2026-12-14 (codex): Refit A05 to the original portrait, including locs, cap, jacket, hoodie and cargo studies. Updated A05 in the cast ZIP and added Compare art for the original six unedited presets. Checked A05 poses, views, OBJ and Phonk swaps. Review the front against the portrait. Side and rear shapes remain inferred and production still awaits approval.
 
 - 2026-12-14 (codex): Added the Phonk tab, 8 looks and 32 separate wardrobe parts. Run node check.cjs in site/sam-studio. Sam can review the cuts and try holding shoes before applying a look. Claude can read catalog.phonk for the swap IDs. Mesh names are proposed identifiers and all pieces remain planned pending fit checks.
