@@ -3,7 +3,7 @@
 // Lineup origin: A04 starts at sheet X = 856. Local X runs 0 to 319, image rows keep their place.
 const fs=require('fs'),{PNG}=require('pngjs')
 const art=PNG.sync.read(fs.readFileSync('dist/lineup.png'))
-const width=320,height=1024,origin=856,tex=new PNG({width,height}),rgb=Buffer.alloc(width*height*3)
+const width=320,height=1280,origin=856,tex=new PNG({width,height}),rgb=Buffer.alloc(width*height*3)
 const clamp=x=>Math.min(255,Math.max(0,Math.round(x)))
 const pixel=(x,y,c)=>tex.data.set([...c.map(clamp),255],4*(width*y+x))
 const read=(x,y)=>[0,1,2].map(k=>tex.data[4*(width*y+x)+k])
@@ -35,13 +35,21 @@ const fillRow=(y,bad,lo,hi)=>{
   pixel(x,y,L&&R?L.map((v,k)=>v*(1-t)+R[k]*t):(L||R||[30,28,32]))
  }
 }
+const fixed=new Uint8Array(width*height)
 const hairOnCloth=(x,y)=>(x<122||x>222)&&(isHair(sample(x,y))||isBack(sample(x,y))||(([r,g,b])=>r>150&&g>150)(sample(x,y)))
+// Hair over the sleeves first copies the same column one stripe period (69 rows) above or below,
+// because the sleeve stripes tilt and a fill along the row leaves dashes across them.
+const P=69
+for(let y=316;y<=492;y++)for(let x=56;x<=290;x++){
+ if(!hairOnCloth(x,y)||strap(x,y))continue
+ for(const v of [y-P,y+P,y-2*P,y+2*P])if(v>=300&&v<=492&&!hairOnCloth(x,v)&&!strap(x,v)&&!isBack(sample(x,v))){pixel(x,y,sample(x,v));fixed[y*width+x]=1;break}
+}
 for(let y=300;y<=492;y++){
- fillRow(y,(x,y)=>strap(x,y)||(y>=316&&hairOnCloth(x,y)),56,290)
+ fillRow(y,(x,y)=>strap(x,y)||(y>=316&&hairOnCloth(x,y)&&!fixed[y*width+x]),56,290)
 }
 // Hair hangs outside the sleeves. Carry each sleeve's edge colour outward so the side never shows strands.
 // Sweater knit is either neutral black or olive; hair is red-brown and its edges are pale.
-const cloth=(x,y)=>{const [r,g,b]=sample(x,y);return Math.max(r,g,b)-Math.min(r,g,b)<14&&r<75||g>r+8&&g>b+18&&g<170}
+const cloth=(x,y)=>{const [r,g,b]=sample(x,y);return Math.max(r,g,b)-Math.min(r,g,b)<14&&r<75||g>=r-4&&g>b+25&&g<170}
 for(let y=300;y<=496;y++){
  let e=50;while(e<140&&!(cloth(e,y)&&cloth(e+1,y)&&cloth(e+2,y)))e++
  if(e<140)for(let x=30;x<e;x++)pixel(x,y,read(e+2,y))
@@ -114,5 +122,16 @@ for(let y=0;y<240;y++)for(let x=0;x<96;x++){
 }
 // Clean sweater body for the back (x 252 to 319, rows 790 to 989 map image rows 296 to 495).
 for(let y=296;y<496;y++)for(let x=252;x<320;x++)pixel(x,y+494,read(124+Math.round((x-252)*.55),y))
+// 9. Long hair over the shoulders, kept as the portrait drew it (rows 1030 to 1229 map image rows 240 to 439).
+// The character's right side (image x 56 to 150) lands at x 0 to 94, the left (195 to 289) at 150 to 244.
+// Strap, sweater and matte in a row take the nearest hair colour along that row, so locks never pick them up.
+const hairy=(x,y)=>{const c=sample(x,y);return !isBack(c)&&c[0]>=c[1]+7&&c[0]>=c[2]&&c[0]<140&&!strap(x,y)}
+for(let y=240;y<440;y++)for(const [x0,x1,dx] of [[56,150,-56],[195,289,-45]]){
+ const xs=[];for(let x=x0;x<=x1;x++)if(hairy(x,y))xs.push(x)
+ for(let x=x0;x<=x1;x++){
+  const near=xs.length?xs.reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a):null
+  pixel(x+dx,y+790,near===null?[60,28,30]:sample(near,y))
+ }
+}
 for(let i=0;i<width*height;i++)tex.data.copy(rgb,i*3,i*4,i*4+3)
 fs.writeFileSync('dist/clover-map.js','// Generated from lineup.png by clover-atlas.cjs\nvar portraitAtlases=portraitAtlases||{}\nportraitAtlases.Clover={height:'+height+',rgb:atob("'+rgb.toString('base64')+'"),png:"'+PNG.sync.write(tex).toString('base64')+'"}\n')

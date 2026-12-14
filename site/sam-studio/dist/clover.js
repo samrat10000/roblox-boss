@@ -32,15 +32,16 @@ function cloverStudy({loft,sweep,line,wave,surface,front,wrap,pose,out,setArm}){
   loft('shoes',sole,rows([[716,53,40,48,6],[728,53,46,60,8],[740,53,48,64,9],[745,53,48,64,9],[748,53,45,61,9]]),wrap(78,734,86,12),.38)
   // Hands below the cuffs.
   setArm(i)
-  loft('hands',skin,rows([[489,93,16,17],[500,93,17,19],[510,93,16,18],[514,93,14,16],[516,93,10,13]]),wrap(66,492,28,20),.45)
+  loft('hands',skin,rows([[489,90,16,17],[500,91.5,18.5,19],[510,91.5,17.5,18],[514,91,15,16],[516,90,11,13]]),wrap(66,492,28,20),.45)
   // Long sleeves with gathered black rib cuffs. Stripes wrap around each arm at their own rows.
+  // Outer edges and hands fitted to the portrait row by row (edges.py).
   // The portrait hides the upper sleeves under hair, so every face samples the clean knit island.
   const knitRow=y=>Math.min(989,Math.max(790,y+494))
   const sleeve=back((x,y)=>[256+Math.min(55,Math.max(0,Math.abs(x-172)-58)),knitRow(y)],(x,y,z,t)=>[285+30*Math.cos(t*tau),knitRow(y)])
   sleeve.side=(x,y,z)=>[262+Math.min(50,Math.abs(z)*.8),knitRow(y)]
-  loft('outer',knit,rows([[310,58,8,14],[318,66,14,22],[332,72,16,24],[352,76,17,26],[380,82,19,28],[410,87,22,29],[440,89,23,30],[458,90,23,30],[463,91,22,29]]),sleeve,.6,32)
+  loft('outer',knit,rows([[310,58,8,14],[318,66,14,22],[332,70.4,15.3,24],[352,72,15.3,26],[380,78.3,17.4,28],[410,82.7,22.4,29],[440,86,24,30],[458,87,24,30],[463,87,23,29]]),sleeve,.6,32)
   const rib=back((x,y)=>[x,y],(x,y,z,t)=>[180+((x*7)%14+14)%14+Math.round(60*(1+Math.cos(t*tau))),Math.max(0,Math.min(119,(y-462)*3))])
-  loft('outer',knit,rows([[461,91,22,28],[466,92,24,30],[476,92,24,30],[488,92,23,29],[495,92,20,26]]),rib,.65,32)
+  loft('outer',knit,rows([[461,87,23,28],[466,88,25,30],[476,88,25,30],[488,88,24,29],[495,88,21,26]]),rib,.65,32)
   setArm(0)
  }
  // Cherry satchel on the character's right hip, with buckle and flap.
@@ -64,42 +65,61 @@ function cloverStudy({loft,sweep,line,wave,surface,front,wrap,pose,out,setArm}){
  }
  sweep('mouth','#7b4a40',[[167,282.4,60,.35],[172,281.6,60.4,.6],[178,282.4,60,.35]],null,.5)
  // Hair cap behind the face, then long straight auburn layers.
- loft('hair',auburn,[[157,171,8,20],[162,171,30,36],[170,172,44,50],[182,172,56,58],[196,172,64,63],[210,172,69,64],[232,172,73,52,-12],[262,172,73,44,-24],[288,172,66,38,-28],[300,172,52,30,-30]],null,.87,32)
+ // The portrait's hair mass is centred at x 170.5, a little to the character's right of the face.
+ // The cap's front takes the portrait's own crown, its back and sides the strand island, so no flat patch shows between layers.
+ const capMap=back((x,y)=>[172+(x-172)*.9,y],(x,y,z,t)=>[47+40*Math.cos(t*tau),Math.min(119,Math.max(0,(y-157)*.7))])
+ // The cap's sides show only between strands, so they take the darker lower rows of the strand island.
+ capMap.side=(x,y,z)=>[47+Math.max(-40,Math.min(40,z*.6)),Math.min(119,50+Math.max(0,(y-157)*.45))]
+ loft('hair',auburn,[[157,171,8,20],[162,171,30,36],[170,171,44,50],[182,170.5,53,58],[196,170.5,63,63],[210,170.5,68,64],[232,170.5,72,52,-12],[262,172,73,44,-24],[288,172,66,38,-28],[300,172,52,30,-30]],capMap,.87,32)
  // Locks sample the portrait a little inside their path so the pale matte edge never lands on hair.
- const lock=p=>sweep('hair',auburn,p,(x,y)=>[172+(x-172)*.93,y],.8,10,4)
+ // Their outer edges face sideways, where the portrait has no strands, so those faces take the strand island.
+ const fringeFront=(x,y)=>[172+(x-172)*.93,y]
+ const fringeUV=Object.assign(fringeFront,{keepEdge:true,back:fringeFront,side:(x,y,z)=>[47+Math.max(-40,Math.min(40,z*.6)),Math.min(119,Math.max(0,(y-157)*.7))]})
+ const lock=p=>sweep('hair',auburn,p,fringeUV,.8,10,4)
  for(const i of [-1,1]){
   const mirror=p=>p.map(([x,...rest])=>[172+i*x,...rest])
   // Back curtain down to the shoulder blades.
   for(let j=0;j<6;j++){
    const u=4+j*13
-   wave(mirror([[u*.3,164,-50,8],[u*.85,200,-70,15],[u,250,-72,15],[u*1.03,310,-64,14],[u*1.06,380,-58,12],[u*1.08,425+j*3,-55,7],[u*1.1,442-j*2,-53,.3]]),j)
+   wave(mirror([[u*.3,164,-50,8],[u*.78,200,-70,15],[u*.93,250,-72,15],[u*1.03,310,-64,14],[u*1.06,380,-58,12],[u*1.08,425+j*3,-55,7],[u*1.1,442-j*2,-53,.3]]),j)
   }
-  // Side lengths that fall behind the arm and show beside the sleeve.
+  // Side lengths that fall behind the arm and show beside the sleeve; outer edge fitted row by row (edges.py).
   for(let j=0;j<4;j++){
    const z=-14-j*11
-   wave(mirror([[50,190,z+26,9],[60,240,z+10,13],[68,300,z,13],[82,360,z-6,11],[102,410,z-10,8],[106,440-j*4,z-12,.3]]),j)
-  }
-  // Locks that drape over the front of each shoulder.
-  for(let j=0;j<3;j++){
-   const u=58+j*9
-   wave(mirror([[u-6,214,26-j*5,6],[u,262,30-j*5,8],[u+6,300,40-j*4,7],[u+10,334,42-j*3,5],[u+12,356-j*6,40-j*3,.3]]),j+1)
-  }
-  // Outer locks that hang over the front of each upper sleeve, as in the portrait.
-  for(let j=0;j<4;j++){
-   const u=76+j*8
-   wave(mirror([[60+j*3,214,28,6],[66+j*3,262,33,8],[62+j*4,312,34-j,8],[68+j*5,360,33-j,7],[78+j*6,398+j*7,32-j,5],[80+j*6,420+j*7,31-j,.3]]),j+3)
+   wave(mirror([[50,190,z+26,9],[60,240,z+10,13],[66,300,z,13],[77,360,z-6,11],[97,410,z-10,8],[104,440-j*4,z-12,.3]]),j)
   }
   // Behind the ear: closes the gap between the crown layers and the back curtain.
   for(let j=0;j<3;j++){
    const z=-40-j*12
-   wave(mirror([[46,186,z+10,11],[60,232,z,13],[66,276,z-4,12],[72,320,z-8,10],[90,372,z-10,6],[96,410-j*5,z-12,.3]]),j+2)
+   wave(mirror([[46,186,z+10,11],[60,232,z,13],[66,276,z-4,12],[70,320,z-8,10],[84,372,z-10,6],[94,410-j*5,z-12,.3]]),j+2)
   }
   // Layered crown from the part, staggered in depth.
   for(let j=0;j<5;j++){
    const z=40-j*14
-   wave(mirror([[4,166,z+12,7],[34,176,z+14,11],[52,200,z,13],[60,236,z-20,12],[68,280,z-32,10],[76,330,z-20,8],[92,380,z-24,6],[98,420-j*6,z-26,.3]]),j)
+   wave(mirror([[4,166,z+12,7],[34,176,z+14,11],[52,200,z,13],[60,236,z-26-(j<2?6:0),12],[68,280,z-38-(j<2?6:0),10],[76,330,z-20,8],[92,380,z-24,6],[98,420-j*6,z-26,.3]]),j)
   }
  }
+ // Long locks over the shoulders sample the portrait's own hair (atlas rows 1030 to 1229 hold image rows 240 to 439).
+ // Each lock reads a narrow column around its own centreline, so neighbouring locks show separate strands.
+ const longHair=(x,y)=>[x<172?Math.min(94,Math.max(0,x-56)):Math.min(244,Math.max(150,x-45)),Math.min(1228,Math.max(1030,y+790))]
+ const hairLock=p=>{
+  const mid=y=>{const k=p.findIndex(q=>q[1]>=y);if(k<=0)return p[k<0?p.length-1:0][0];const [a,b]=[p[k-1],p[k]];return a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1])}
+  const f=(x,y)=>{const m=mid(y);return longHair(m+(m<172?4:-4)+(x-m)*.3,y)}
+  sweep('hair',auburn,p,Object.assign(f,{keepEdge:true,back:f,side:fringeUV.side}),.7,10,4)
+ }
+ // Centrelines measured from the portrait: x at rows 240, 280 and 320, then each lock's own fall.
+ for(const p of [
+  [[95,232,24,7],[95,270,27,8],[95,310,29,8],[94,340,31,7],[88,365,33,6],[80,390,34,4],[71,412,33,3],[64,436,32,.3]],
+  [[103,236,30,7],[104,280,32,8],[105,320,33,7],[101,345,34,6],[95,368,34,4],[89,394,34,.3]],
+  [[112,240,34,7],[113,280,35,8],[114,320,37,6],[107,350,37,.3]],
+  [[121,244,38,7],[123,280,39,7],[125,315,40,5],[121,332,41,.3]],
+  [[131,262,44,6],[134,285,44,6],[137,305,45,4],[133,318,45,.3]],
+  [[241,232,24,7],[246,270,27,8],[250,310,29,8],[251,340,31,7],[256,365,33,6],[264,390,34,4],[270,412,33,3],[274,438,32,.3]],
+  [[233,236,30,7],[237,280,32,8],[240,320,33,7],[242,345,34,6],[249,370,34,4],[255,396,34,.3]],
+  [[225,240,34,7],[228,280,35,8],[231,320,37,6],[236,350,37,.3]],
+  [[216,244,38,7],[219,280,39,7],[221,315,40,5],[224,332,41,.3]],
+  [[207,262,44,6],[210,285,44,6],[212,305,45,4],[214,318,45,.3]]
+ ])hairLock(p)
  // Fringe from a centre part, sweeping across the brow. One long lock falls between the eyes.
  // Broad interleaved locks cover the forehead down to the lids, leaving the small gap over the
  // character's left brow that the portrait shows.
@@ -111,9 +131,9 @@ function cloverStudy({loft,sweep,line,wave,surface,front,wrap,pose,out,setArm}){
  lock([[174,161,64,7],[180,186,71,11],[184,214,70,10],[183,236,67,7],[180,252,64,.25]])
  lock([[176,161,64,7],[190,184,70,11],[198,208,68,9],[201,222,65,6],[203,232,62,.25]])
  lock([[178,162,64,8],[206,183,67,13],[220,208,63,12],[230,236,56,9],[240,252,48,.3]])
- lock([[179,163,63,8],[214,186,64,13],[232,214,58,12],[241,242,50,9],[247,262,42,.3]])
- lock([[180,166,62,7],[222,191,60,12],[238,222,52,11],[245,252,43,7],[249,278,34,.3]])
- lock([[198,224,62,5],[218,238,59,6],[236,246,53,5],[254,250,42,.2]])
+ lock([[179,163,63,8],[210,186,64,13],[226,214,58,12],[238,242,50,9],[246,262,42,.3]])
+ lock([[180,166,62,7],[216,191,60,12],[232,222,52,11],[242,252,43,7],[248,278,34,.3]])
+ lock([[198,224,62,5],[216,238,59,6],[230,246,53,5],[243,252,44,.2]])
  // Two silver star clips over the character's left temple.
  const starRings=(cx,cy,R,z)=>{
   const ring=(r0,dz)=>Array.from({length:10},(_,k)=>{
