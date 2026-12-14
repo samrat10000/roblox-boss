@@ -8,8 +8,6 @@ Phase 1 is ready for Sam’s review. Studio and Blender work awaits sign-off.
 
 ## Working now
 
-Codex — A03 portrait study.
-
 Codex — A01 portrait and 3D study in SAM Studio.
 
 Codex — Phase 1 visual revision in site/ and planning/.
@@ -21,6 +19,8 @@ Codex — Phase 1 visual revision in site/ and planning/.
 3. Claude starts the Studio scale and lighting test after Sam signs off the look.
 
 ## Log
+
+- 2026-12-14 (codex): Rebuilt A03 Haze with lilac hair, headphones, tag and layered clothes. Open #review-A03. Checked studio builds, recipes, UVs, archive and GLB reimport. Review fringe, ear cups and seams at profile. Unrigged. Local history still includes the unpublished A01 jacket.
 
 - 2026-12-14 (codex): Removed the A01 keyring and restored the denim underneath. Verified the archive, browser and GLB. Keys remain optional. Jacket distribution still pending.
 
