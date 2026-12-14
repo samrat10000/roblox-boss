@@ -8,8 +8,6 @@ Phase 1 is ready for Sam’s review. Studio and Blender work awaits sign-off.
 
 ## Working now
 
-Codex — A01 black hooded jacket.
-
 Codex — A01 portrait and 3D study in SAM Studio.
 
 Codex — Phase 1 visual revision in site/ and planning/.
@@ -21,6 +19,8 @@ Codex — Phase 1 visual revision in site/ and planning/.
 3. Claude starts the Studio scale and lighting test after Sam signs off the look.
 
 ## Log
+
+- 2026-12-14 (codex): A01 uses outer.black_hooded_jacket with an inferred hood back and pocket pose. Original outer.burgundy_track still available. Verified both studio builds, switch and reset, updated cast ZIP and Blender GLB reimport. The new texture samples an owner-supplied jacket photo. Review distribution permission before public release.
 
 - 2026-12-14 (codex): Corrected the duplicate A01 face at oblique angles. Separate eyes, skin, frame, brows and mouth. Verified #face-A01 close-up, atlas bounds, browser downloads and Blender GLB reimport. Review fringe overlap and shading. Still unrigged.
 
