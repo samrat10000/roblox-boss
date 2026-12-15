@@ -95,7 +95,7 @@ for(let y=466;y<=545;y++)for(let x=88;x<=168;x++)pixel(x+8,y-466,sample(x,y))
 for(let y=0;y<120;y++)for(let x=0;x<96;x++){
  const u=(x-47)/43,t=y/119
  const glint=Math.exp(-(((t-.3-.08*u)/.13)**2))
- const v=.42+.36*glint-.3*u*u+.05*Math.cos(24*u+3*t)+.04*Math.cos(70*u-4*t)+.06*Math.cos(5*t)
+ const v=.42+.36*glint-.18*u*u+.05*Math.cos(24*u+3*t)+.04*Math.cos(70*u-4*t)+.06*Math.cos(5*t)
  pixel(x,y,[34+118*v,14+70*v,17+66*v])
 }
 // Clean knit for the sweater back (x 180 to 319, rows 0 to 119 hold the cuff rib).
@@ -122,16 +122,13 @@ for(let y=0;y<240;y++)for(let x=0;x<96;x++){
 }
 // Clean sweater body for the back (x 252 to 319, rows 790 to 989 map image rows 296 to 495).
 for(let y=296;y<496;y++)for(let x=252;x<320;x++)pixel(x,y+494,read(124+Math.round((x-252)*.55),y))
-// 9. Long hair over the shoulders, kept as the portrait drew it (rows 1030 to 1229 map image rows 240 to 439).
-// The character's right side (image x 56 to 150) lands at x 0 to 94, the left (195 to 289) at 150 to 244.
-// Strap, sweater and matte in a row take the nearest hair colour along that row, so locks never pick them up.
-const hairy=(x,y)=>{const c=sample(x,y);return !isBack(c)&&c[0]>=c[1]+7&&c[0]>=c[2]&&c[0]<140&&!strap(x,y)}
-for(let y=240;y<440;y++)for(const [x0,x1,dx] of [[56,150,-56],[195,289,-45]]){
- const xs=[];for(let x=x0;x<=x1;x++)if(hairy(x,y))xs.push(x)
- for(let x=x0;x<=x1;x++){
-  const near=xs.length?xs.reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a):null
-  pixel(x+dx,y+790,near===null?[60,28,30]:sample(near,y))
- }
+// 9. Strands for the long front locks (x 0 to 95, rows 1030 to 1149). The same strand pattern as the hidden
+// hair, in the darker auburn the portrait's front locks average (about 66, 39, 41), with the glint lower down.
+for(let y=0;y<120;y++)for(let x=0;x<96;x++){
+ const u=(x-47)/43,t=y/119
+ const glint=Math.exp(-(((t-.38-.08*u)/.15)**2))
+ const v=.42+.36*glint-.18*u*u+.05*Math.cos(24*u+3*t)+.04*Math.cos(70*u-4*t)+.06*Math.cos(5*t)
+ pixel(x,1030+y,[22+90*v,10+54*v,13+50*v])
 }
 for(let i=0;i<width*height;i++)tex.data.copy(rgb,i*3,i*4,i*4+3)
 fs.writeFileSync('dist/clover-map.js','// Generated from lineup.png by clover-atlas.cjs\nvar portraitAtlases=portraitAtlases||{}\nportraitAtlases.Clover={height:'+height+',rgb:atob("'+rgb.toString('base64')+'"),png:"'+PNG.sync.write(tex).toString('base64')+'"}\n')
