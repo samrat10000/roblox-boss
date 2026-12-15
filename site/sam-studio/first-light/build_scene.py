@@ -608,10 +608,10 @@ for f, h in [(0, True), (59, False), (90, True)]:
 
 # Shot 5: a white feather wipes the lens to hide the cut to the front.
 SAND = (0.80, 0.66, 0.45, 1)
-f_wipe = make_feather('Feather.Ivory.Wipe', SAND, fx, 0.16)
+f_wipe = make_feather('Feather.Ivory.Wipe', SAND, fx, 0.085)   # small enough to read as a feather, not a blur
 f_fall = make_feather('Feather.Ivory.Fall', SAND, fx, 0.17)
 f_fall.visible_glossy = False
-for fe, glow in ((f_wipe, 0.8), (f_fall, 0.35)):
+for fe, glow in ((f_wipe, 0.25), (f_fall, 0.35)):
     fb = fe.data.materials[0].node_tree.nodes['Principled BSDF']
     fb.inputs['Emission Color'].default_value = (1.0, 0.82, 0.58, 1)
     fb.inputs['Emission Strength'].default_value = glow

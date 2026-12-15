@@ -2,7 +2,8 @@
 
     python render.py <blend> <out_dir> <preset> [frames]
 
-preset: animatic (270x480, fast), preview (540x960), master (1080x1920).
+preset: animatic (270x480, fast), preview (540x960), master (1080x1920),
+        master720 (720x1280, about a third of the master's render time).
 frames: "all" (default), "0-449", or "10,60,240". Existing frames are skipped,
 so an interrupted render can be resumed by running the same command again.
 """
@@ -17,6 +18,7 @@ P = {
     'animatic': dict(w=270, h=480, samples=6, blur=False),
     'preview': dict(w=540, h=960, samples=12, blur=True),
     'master': dict(w=1080, h=1920, samples=10, blur=False),
+    'master720': dict(w=720, h=1280, samples=10, blur=False),   # upscaled to 1080x1920 by finish.py
 }[preset]
 sc.render.resolution_x, sc.render.resolution_y = P['w'], P['h']
 sc.render.resolution_percentage = 100
