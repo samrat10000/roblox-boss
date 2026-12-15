@@ -46,11 +46,13 @@ function cloverStudy({loft,sweep,line,wave,surface,front,wrap,pose,out,setArm}){
  }
  // Cherry satchel on the character's right hip, with buckle and flap.
  const satchel=back((x,y)=>[x+8,y-466],(x,y)=>[100+(x-92)*.6,40+(y-470)*.4])
- satchel.side=(x,y)=>[98,Math.max(4,Math.min(76,y-466))]
+ // The satchel's narrow sides take a plain leather column of its island, not the matte beside it.
+ satchel.side=(x,y)=>[150,Math.max(20,Math.min(64,20+(y-471)*.68))]
  loft('bag',leather,[[471,127,30,6,53],[476,127,33,8,55],[515,127,34,9,55],[530,127,33,9,55],[537,127,30,7,54]],satchel,.22,32)
  loft('bag',leather,[[472,127,32,2,63],[478,127,34,3,64],[512,127,34,3,64],[516,127,32,2,63]],satchel,.25,24)
  // Strap from the satchel across the chest, over the character's left shoulder and down the back.
- sweep('bag',leather,[[156,478,60,3.6],[168,448,54,3.8],[188,394,51,3.8],[208,346,48,3.8],[219,318,34,3.8],[222,309,4,3.6],[214,322,-40,3.6],[188,372,-50,3.8],[146,440,-52,3.8],[106,476,-40,3.6],[96,486,6,3.4],[101,478,52,3.4]],null,.45,8,4)
+ // It lies on the sweater (front and back surface about z 45), so no gap shows from the side.
+ sweep('bag',leather,[[156,478,58,3.6],[168,448,48.5,3.8],[188,394,47.8,3.8],[208,346,47.2,3.8],[219,318,34,3.8],[222,309,4,3.6],[214,322,-40,3.6],[188,372,-47.2,3.8],[146,440,-47.6,3.8],[106,476,-40,3.6],[96,486,6,3.4],[101,478,52,3.4]],null,.45,8,4)
  // Clean face: head loft holds the eye plane at z = 60 and turns the jaw in towards the chin.
  loft('head',skin,[
   [186,172,42,45],[206,172,55,55],[230,172,57,60],
@@ -86,7 +88,7 @@ function cloverStudy({loft,sweep,line,wave,surface,front,wrap,pose,out,setArm}){
   // Side lengths that fall behind the arm and show beside the sleeve; outer edge fitted row by row (edges.py).
   for(let j=0;j<4;j++){
    const z=-14-j*11
-   wave(mirror([[50,190,z+26,9],[60,240,z+10,13],[66,300,z,13],[77,360,z-6,11],[97,410,z-10,8],[104,440-j*4,z-12,.3]]),j)
+   wave(mirror([[50,190,z+26,9],[60,240,z+10,13],[66,300,z,13],[77,360,z-6,13],[97,410,z-10,11],[104,440-j*4,z-12,.3]]),j)
   }
   // Behind the ear: closes the gap between the crown layers and the back curtain.
   for(let j=0;j<3;j++){
@@ -108,6 +110,7 @@ function cloverStudy({loft,sweep,line,wave,surface,front,wrap,pose,out,setArm}){
   sweep('hair',auburn,p,Object.assign(f,{keepEdge:true,back:f,side:fringeUV.side}),.7,10,4)
  }
  // Centrelines measured from the portrait: x at rows 240, 280 and 320, then each lock's own fall.
+ // Each lock starts as a thin root tucked under the cap, so no flat cut end shows at the temple.
  for(const p of [
   [[95,232,24,7],[95,270,27,8],[95,310,29,8],[94,340,31,7],[88,365,33,6],[80,390,34,4],[71,412,33,3],[64,436,32,.3]],
   [[103,236,30,7],[104,280,32,8],[105,320,33,7],[101,345,34,6],[95,368,34,4],[89,394,34,.3]],
@@ -119,7 +122,7 @@ function cloverStudy({loft,sweep,line,wave,surface,front,wrap,pose,out,setArm}){
   [[225,240,34,7],[228,280,35,8],[231,320,37,6],[236,350,37,.3]],
   [[216,244,38,7],[219,280,39,7],[221,315,40,5],[224,332,41,.3]],
   [[207,262,44,6],[210,285,44,6],[212,305,45,4],[214,318,45,.3]]
- ])hairLock(p)
+ ])hairLock([[p[0][0]+(p[0][0]<172?7:-7),p[0][1]-28,p[0][2]-8,.4],...p])
  // Fringe from a centre part, sweeping across the brow. One long lock falls between the eyes.
  // Broad interleaved locks cover the forehead down to the lids, leaving the small gap over the
  // character's left brow that the portrait shows.
