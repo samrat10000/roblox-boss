@@ -2,7 +2,8 @@
 
     python finish.py <frames_dir> <score.wav> <out.mp4> [crf]
 
-Needs NumPy, Pillow and ffmpeg on PATH. Frames are NNNN.png, 0 to 449.
+Needs NumPy, Pillow and ffmpeg on PATH. Frames are NNNN.png from 0, with no gaps
+(450 for the 15 s cut, 900 for the 30 s cut).
 """
 import os, sys, subprocess, tempfile
 import numpy as np
@@ -11,7 +12,8 @@ from PIL import Image, ImageFilter
 src, wav, out = sys.argv[1:4]
 crf = sys.argv[4] if len(sys.argv) > 4 else '17'
 frames = sorted(f for f in os.listdir(src) if f.endswith('.png') and f[:4].isdigit() and len(f) == 8)
-assert len(frames) == 450, 'expected 450 frames, found %d' % len(frames)
+assert frames and frames == ['%04d.png' % i for i in range(len(frames))], 'frames must run 0000.png to NNNN.png with no gaps'
+seconds = '%.3f' % (len(frames) / 30.0)
 tmp = tempfile.mkdtemp(prefix='fl-grade-')
 vig = None
 for i, name in enumerate(frames):
@@ -36,7 +38,7 @@ for i, name in enumerate(frames):
         print('graded', i, flush=True)
 cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '30', '-start_number', '0', '-i', os.path.join(tmp, '%04d.png'),
        '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', crf,
-       '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '256k', '-t', '15',
+       '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '256k', '-t', seconds,
        '-movflags', '+faststart', out]
 subprocess.run(cmd, check=True)
 print('wrote', out)
