@@ -8,8 +8,6 @@ Phase 1 is ready for Sam’s review. Studio and Blender work awaits sign-off.
 
 ## Working now
 
-Codex - Sanctum props and First Light handoff for Lord.
-
 Codex — A01 portrait and 3D study in SAM Studio.
 
 Codex — Phase 1 visual revision in site/ and planning/.
@@ -21,6 +19,8 @@ Codex — Phase 1 visual revision in site/ and planning/.
 3. Claude starts the Studio scale and lighting test after Sam signs off the look.
 
 ## Log
+
+2026-12-15 (Codex) Added [First Light handoff for Lord](site/sam-studio/sanctum/README.md), modular GLBs, viewer and 450-frame plan. Sam can review the four looks in the plan. Next up for Lord is the reflection, body performance and final reel.
 
 - 2026-12-14 (codex): Sam requested publishing the studio and Claude handoff. This supersedes the pending A01 jacket release note. Tapered Haze's jaw, adjusted neck and hair, reviewed both profiles and refreshed the archive. See [Claude handoff](site/sam-studio/CLAUDE-HANDOFF.md). Tested review.cjs and review_blender.py for both A01 outfits and A03. Claude should create and trial the skill. Sam should review A03-jaw.png and A03-profiles.png. No production rig approval.
 
