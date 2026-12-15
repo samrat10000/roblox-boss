@@ -548,8 +548,11 @@ def orbit(f):
     r = lerp(R_ORB, 0.6, pr)
     z = lerp(1.02, 0.95, pr) + 0.12 * math.sin(TAU * pr)
     c = V((r * math.cos(th), r * math.sin(th), z))
-    t = V((-math.sin(th), math.cos(th), 0))
-    q = Quaternion(t, pr * 1.5 * TAU) @ V((0, 0, 1)).rotation_difference(t)
+    # It flies upright, leaning into its path and turning on its own axis, so the
+    # cross head catches the light and it never goes edge-on to the camera.
+    rh = V((math.cos(th), math.sin(th), 0))
+    speed = max(0.0, min(1.0, 4 * pr * (1 - pr)))
+    q = Quaternion(rh, -rad(24) * speed) @ Quaternion((0, 0, 1), th + pr * 2 * TAU)
     return c, q
 
 
