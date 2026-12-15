@@ -191,27 +191,32 @@ def air_fall(sec=1.5):
 
 
 # --------------------------------------------------------------------- score
-WALK, V0, STEP = 3.2, 3.2 / 172.5, 0.30
+# The walk in cut30.py: 10.5 steps over 3.2 m, a brisk stop from frame 171 to 195.
+WALK, STEPS, DECEL0, STOP = 3.2, 10.5, 171, 195
+V0 = WALK / (DECEL0 + (STOP - DECEL0) / 2)
+STEP = WALK / STEPS
 
 
 def walked(f):
-    if f <= 150:
+    if f <= DECEL0:
         return V0 * f
-    if f <= 195:
-        t = f - 150
-        return V0 * 150 + V0 * (t - t * t / 90.0)
-    return walked(195)
+    if f <= STOP:
+        t = f - DECEL0
+        return V0 * DECEL0 + V0 * (t - t * t / (2 * (STOP - DECEL0)))
+    return WALK
 
 
+# a heel strike each time a foot lands (whole steps), and a soft tap as the
+# last foot comes in beside the other
 steps, k = [], 1
-for f10 in range(0, 1960):
+for f10 in range(0, 2000):
     f = f10 / 10
-    if walked(f) >= k * STEP:
-        steps.append(f / 30)
-        k += 1
+    if k <= STEPS and walked(f) >= k * STEP - 1e-9:
+        steps.append((f / 30, 1.0 if k == int(k) else 0.55))
+        k = k + 1 if k + 1 <= STEPS else (STEPS if k < STEPS else 99)
 place(low_pulse(), 0.0, 0.9, 0, 0.2)
-for j, ts in enumerate(steps):
-    fade = 1.0 if ts < 5 else 0.6
+for j, (ts, soft) in enumerate(steps):
+    fade = (1.0 if ts < 5 else 0.6) * soft
     place(knock() * 0.5, ts, 0.16 * fade, 0.12 if j % 2 else -0.12, 0.35)
     place(water_tap(), ts + 0.01, 0.05 * fade, 0.12 if j % 2 else -0.12, 0.4)
 place(flutter(0.45), 1.2, 0.08, -0.4, 0.4)
@@ -228,7 +233,20 @@ tn = int(2.4 * SR)
 tt_ = t_of(tn)
 hum = np.sin(2 * np.pi * 82.4 * tt_) + 0.4 * np.sin(2 * np.pi * 164.8 * tt_)
 hum *= (0.55 + 0.45 * np.sin(2 * np.pi * 14 * tt_)) * np.sin(np.pi * tt_ / 2.4) ** 2
-place(hum, 7.6, 0.10, 0.4, 0.3)
+place(hum, 7.6, 0.14, 0.4, 0.3)
+# the staff rattles: dry ticks, denser and louder up to the release at 9.5 s,
+# a thud on each pull of his arm (8.6 s and 9.23 s) and a crack as it snaps free
+rng = np.random.default_rng(7)
+tick_t = 7.47
+while tick_t < 9.5:
+    g = 0.03 + 0.05 * (tick_t - 7.47) / 2.0
+    place(bandpass(noise(0.025), 1800, 5200) * np.hanning(int(0.025 * SR)), tick_t, g, 0.45, 0.25)
+    tick_t += rng.uniform(0.028, 0.07)
+for ts in (8.6, 9.23):
+    place(knock() * 0.7, ts, 0.35, 0.3, 0.25)
+    place(low_pulse(55, 0.6), ts, 0.18, 0.3, 0.2)
+place(knock(), 9.5, 0.55, 0.4, 0.3)
+place(air_fall(0.6), 9.5, 0.12, 0.4, 0.4)
 place(shimmer(0.9), 9.0, 0.06, 0.4, 0.7)
 # 10-12.8 s: the orbit, an air pass each time it crosses in front
 for ts, pan in ((10.3, -0.6), (11.2, 0.6), (12.0, -0.5)):

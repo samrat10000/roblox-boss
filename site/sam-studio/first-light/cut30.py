@@ -206,39 +206,112 @@ for s in 'LR':
         bsdf.inputs['Subsurface Scale'].default_value = 0.02
 
 # ------------------------------------------------------------- 4. the walk
+# A planted-foot walk for a block-legged (Roblox) body: each foot stays put on
+# the floor while it carries his weight, the other leg swings through with a
+# small lift and toe tilt, the hips rise over the standing leg and drop when
+# both feet are down, and his weight shifts side to side. He takes 10.5 steps
+# so the last half step brings his feet together as he stops.
 WALK = 3.2                    # metres down the nave
-V0 = WALK / 172.5             # metres per frame, then a 45-frame stop
-STEP = 0.30                   # metres per step
+DECEL0, STOP = 171, 195       # brisk stop over the last 24 frames
+V0 = WALK / (DECEL0 + (STOP - DECEL0) / 2)
+STEPS = 10.5
+STEP = WALK / STEPS           # metres per step
+LEAN = rad(2.5)               # forward lean while walking
 
 
 def body_y(f):
-    if f <= 150:
+    if f <= DECEL0:
         return WALK - V0 * f
-    if f <= 195:
-        t = f - 150
-        return WALK - V0 * 150 - V0 * (t - t * t / 90.0)
+    if f <= STOP:
+        t = f - DECEL0
+        n = STOP - DECEL0
+        return WALK - V0 * DECEL0 - V0 * (t - t * t / (2 * n))
     return 0.0
 
 
 def speed_frac(f):
-    if f <= 150:
+    if f <= DECEL0:
         return 1.0
-    if f <= 195:
-        return 1 - (f - 150) / 45.0
+    if f <= STOP:
+        return 1 - (f - DECEL0) / (STOP - DECEL0)
     return 0.0
 
 
-def leg_angle(f):
-    phase = math.pi * (WALK - body_y(f)) / STEP
-    return rad(24) * speed_frac(f) ** 0.6 * math.sin(phase)
+def phase(f):
+    return min(STEPS, (WALK - body_y(f)) / STEP)
 
 
-HIP = 0.42
+LEG = 0.422                   # hip pivot to floor (set from the pivots below)
+ANK = 0.06                    # ankle pivot above the floor; the foot turns there to stay flat
+
+
+def reach():
+    return LEG - ANK          # hip to ankle: the radius the planted foot swings on
+
+
+def gait(f):
+    """Forward swing angle, lift and toe tilt of each leg, and the standing leg's angle."""
+    p = phase(f)
+    if p >= STEPS - 1e-6:
+        return {'L': (0.0, 0.0, 0.0), 'R': (0.0, 0.0, 0.0)}, 0.0, p
+    k = int(math.floor(p))
+    u = p - k
+    thm = math.asin(STEP / 2 / reach())
+    stance = math.asin((STEP / 2 - u * STEP) / reach())
+    swing = -thm + 2 * thm * (0.5 - 0.5 * math.cos(math.pi * u))
+    lift = 0.02 * math.sin(math.pi * u)
+    toe = rad(16) * math.sin(math.pi * u) * (1 - u) * 1.5
+    if k == int(STEPS):       # last half step: the swinging foot comes down beside the other
+        fade = 1 - smooth((u - 0.15) / 0.35)
+        lift *= fade
+        toe *= fade
+    st, sw = ('L', 'R') if k % 2 == 0 else ('R', 'L')
+    return {st: (stance, 0.0, 0.0), sw: (swing, lift, toe)}, stance, p
+
+
+def sway(f):
+    """Weight shift over the standing leg (metres, +x is his left)."""
+    p = phase(f)
+    a = 0.014 * math.sin(math.pi * p)
+    if p > STEPS - 1:
+        a *= 1 - smooth((p - (STEPS - 1)) / 0.5)
+    return a
+
+
+def lean(f):
+    if f <= STOP:
+        return LEAN * (0.4 + 0.6 * speed_frac(f) ** 0.5)
+    t = (f - STOP) / 16.0       # settle: a little rock back, then upright
+    return LEAN * 0.4 * math.exp(-3 * t) * math.cos(math.pi * 1.4 * min(t, 1.2)) if t < 1.5 else 0.0
+
+
+# His upper body takes part in the lift: a small wind-up, the chest rising and
+# turning toward the staff as the arm reaches, a lean back on each pull.
+REACT = [(0, 0, 0), (204, 0, 0), (215, 1.6, -2.5), (230, -2.2, 5.0), (240, -1.6, 4.5),
+         (252, -1.2, 4.0), (258, -2.6, 4.0), (266, -1.4, 4.2), (272, -1.4, 4.2), (278, -3.0, 4.6),
+         (290, -2.0, 4.0), (300, -1.8, 3.5), (316, -3.6, 2.0), (330, -3.0, 0.5), (385, -3.0, 0.0),
+         (410, -2.6, 1.0), (418, -4.0, 1.5), (440, -3.0, 1.0), (468, -2.5, 0.5), (500, 0, 0), (899, 0, 0)]
+
+
+def body_react(f):
+    """Extra (pitch, yaw) of the body in radians. Pitch + leans forward."""
+    for (f0, p0, y0), (f1, p1, y1) in zip(REACT, REACT[1:]):
+        if f0 <= f <= f1:
+            t = smooth((f - f0) / (f1 - f0))
+            return rad(lerp(p0, p1, t)), rad(lerp(y0, y1, t))
+    return 0.0, 0.0
+
+
+def body_rot(f):
+    pr, yr = body_react(f)
+    return Euler((lean(f) + pr, 0, rad(1.8) * speed_frac(f) * math.sin(math.pi * phase(f)) + yr))
 
 
 def body_loc(f):
-    a = leg_angle(f)
-    return V((0.0, body_y(f), -HIP * (1 - math.cos(a))))   # feet stay on the floor
+    legs, stance, p = gait(f)
+    # hips ride over the standing leg; the body turns about the hips, not the floor
+    hip = V((0, 0, LEG))
+    return V((sway(f), body_y(f), -reach() * (1 - math.cos(stance)))) + hip - body_rot(f).to_matrix() @ hip
 
 
 drop(body, 'location')
@@ -283,11 +356,64 @@ def top_centre(objs):
 
 
 pv_leg = {'L': pivot('Pivot.Leg.L', legL, top_centre(legL)), 'R': pivot('Pivot.Leg.R', legR, top_centre(legR))}
-for s, sgn in (('L', 1), ('R', -1)):
-    pv_leg[s].rotation_mode = 'XYZ'
-    bake(pv_leg[s], 'rotation_euler', lambda f, sgn=sgn: Euler((sgn * leg_angle(f), 0, 0)))
+LEG = pv_leg['L'].matrix_world.translation.z
+# Ankles: the shoes turn on their own so the standing foot stays flat on the floor.
+pv_foot = {}
+for s_, legs_ in (('L', legL), ('R', legR)):
+    shoes = [o for o in legs_ if o.name.startswith('shoes.')]
+    mn, mx = bbox(shoes)
+    pv = pivot('Pivot.Foot.' + s_, shoes, V(((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, ANK)))
+    pv.parent = pv_leg[s_]
+    pv.matrix_parent_inverse = pv_leg[s_].matrix_world.inverted()
+    pv.rotation_mode = 'XYZ'
+    pv_foot[s_] = pv
+bpy.context.view_layer.update()
+
+
+def leg_rot(f, s_):
+    legs, stance, p = gait(f)
+    fwd, lift, toe = legs[s_]
+    roll = math.asin(max(-0.5, min(0.5, sway(f) / reach())))   # keep the feet under the floor marks
+    return Euler((-fwd - body_rot(f).x, roll, 0))
+
+
+def leg_scale(f, s_):
+    legs, stance, p = gait(f)
+    return V((1, 1, 1 - legs[s_][1] / LEG))
+
+
+def foot_rot(f, s_):
+    legs, stance, p = gait(f)
+    fwd, lift, toe = legs[s_]
+    return Euler((fwd + toe, 0, 0))     # flat on the floor, toe tipping down as the foot leaves
+
+
+for s_ in ('L', 'R'):
+    pv_leg[s_].rotation_mode = 'XYZ'
+    bake(pv_leg[s_], 'rotation_euler', lambda f, s_=s_: leg_rot(f, s_))
+    bake(pv_leg[s_], 'scale', lambda f, s_=s_: leg_scale(f, s_))
+    bake(pv_foot[s_], 'rotation_euler', lambda f, s_=s_: foot_rot(f, s_))
 bake(body, 'location', body_loc)
-bake(body, 'rotation_euler', lambda f: Euler((0, 0, rad(1.6) * speed_frac(f) * math.sin(math.pi * (WALK - body_y(f)) / STEP))))
+# Lean forward while walking, a slight turn of the hips with each step.
+bake(body, 'rotation_euler', body_rot)
+
+# Keep the candles out of his path (and the floating staff's): any candle he
+# would walk through moves sideways, keeping its group's spacing.
+for i in range(100):
+    lamp = O.get('Candle %02d.001' % i)
+    if lamp is None:
+        break
+    cx, cy = lamp.location.x, lamp.location.y
+    if -0.3 < cx < 0.6 and 0.3 < cy < 3.7:
+        sh = bpy.data.objects.new('Candle shift %02d' % i, None)
+        lamp.users_collection[0].objects.link(sh)
+        sh.location = (-0.45 if cx < 0.15 else 0.35, 0, 0)
+        for nm in ('Candle %02d', 'Candle %02d.001', 'Wick %02d', 'Flame %02d'):
+            o_ = O.get(nm % i)
+            if o_ is not None and o_.parent is None:
+                o_.parent = sh
+                o_.matrix_parent_inverse = Matrix.Identity(4)
+        print('moved candle', i, 'from x', round(cx, 2))
 
 # ------------------------------------------------------------- 5. the left arm
 # Roblox-style: the whole arm (sleeve, pink band, forearm, hand) turns at the
@@ -300,31 +426,66 @@ hand = O[roblox_arm.HAND]
 HAND_TIP = roblox_arm.CUFF_END + V((0, 0, -roblox_arm.HAND_OUT - 0.03))
 SHOULDER = roblox_arm.SHOULDER
 
-QA = V((0, 0, -1)).rotation_difference(V((0.8, -0.5, 0.25)).normalized())    # reach toward the staff
-QB = V((0, 0, -1)).rotation_difference(V((0.55, -0.35, 0.75)).normalized())   # hand raised, staff above it
+def aim(x, y, z):
+    return V((0, 0, -1)).rotation_difference(V((x, y, z)).normalized())
+
+
 QI = Quaternion()
+QW = aim(0.32, 0.30, -0.9)      # wind-up: arm drawn back a little, fist clenched
+QA = aim(0.8, -0.5, 0.25)       # reach toward the staff
+QB = aim(0.55, -0.35, 0.75)     # hand raised, staff above it
+QP = aim(0.72, -0.30, 0.10)     # a pull: arm drawn in toward him
+
+
+def toward(qa, qb, t):
+    """Slerp that may run past the end (t > 1) for overshoot."""
+    d = qb @ qa.inverted()
+    ax, an = d.to_axis_angle()
+    if an > math.pi:
+        an -= TAU
+    return Quaternion(ax, an * t) @ qa
+
+
+def back(t, k=1.5):
+    """Ease out with a small overshoot past 1, then settle."""
+    t = max(0.0, min(1.0, t)) - 1
+    return 1 + (k + 1) * t ** 3 + k * t ** 2
+
+
+def bump(f, f0, rise, fall):
+    if f < f0 - rise or f > f0 + fall:
+        return 0.0
+    if f < f0:
+        return smooth((f - (f0 - rise)) / rise)
+    return 1 - smooth((f - f0) / fall)
 
 
 def arm_q(f):
-    if f < 214:
+    if f < 205:
         q = QI
-    elif f < 240:
-        q = QI.slerp(QA, smooth((f - 214) / 26))
-    elif f < 300:
-        q = QA
-    elif f < 318:
-        q = QA.slerp(QB, smooth((f - 300) / 18))
+    elif f < 216:
+        q = QI.slerp(QW, smooth((f - 205) / 11))
+    elif f < 238:
+        q = toward(QW, QA, back((f - 216) / 22))
+    elif f < 302:
+        q = QA.slerp(QP, 0.6 * bump(f, 258, 4, 12) + 0.75 * bump(f, 277, 4, 14))
+    elif f < 322:
+        q = toward(QA, QB, back((f - 302) / 20, 1.2))
     elif f < 468:
-        q = QB
-    elif f < 498:
-        q = QB.slerp(QI, smooth((f - 468) / 30))
+        # a small conducting circle while the staff orbits, a push up at the gem pulse
+        pr = smooth((f - 300) / 85) * (1 - smooth((f - 385) / 20))
+        circ = eul(5 * pr * math.sin(TAU * smooth((f - 300) / 85)), 0, 6 * pr * math.cos(TAU * smooth((f - 300) / 85)))
+        push = eul(-6 * bump(f, 416, 6, 22), 0, 0)
+        q = push @ circ @ QB
+    elif f < 500:
+        q = QB.slerp(QI, smooth((f - 468) / 32))
     else:
         q = QI
-    tr = 0.0
-    if 228 <= f < 300:
-        tr = 0.9 * smooth((f - 228) / 8)
+    tr = 0.0                       # the hand stays almost still; the staff does the shaking
+    if 230 <= f < 300:
+        tr = 0.3 * smooth((f - 230) / 10)
     elif 300 <= f < 470:
-        tr = 0.35
+        tr = 0.12
     if tr:
         q = q @ eul(tr * math.sin(f * 1.9), tr * math.sin(f * 2.7 + 1), 0)
     return q
@@ -332,8 +493,8 @@ def arm_q(f):
 
 def straight(f):
     if f < 468:
-        return smooth((f - 214) / 26)
-    return 1 - smooth((f - 468) / 30)
+        return 0.35 * smooth((f - 205) / 11) + 0.65 * smooth((f - 214) / 18)
+    return 1 - smooth((f - 468) / 32)
 
 
 def bake_arm():
@@ -356,7 +517,7 @@ bake_arm()
 
 def fist(f):
     """Tip of the raised fist in world space (body is still from frame 195)."""
-    return body_loc(f) + SHOULDER + arm_q(f) @ (HAND_TIP - SHOULDER)
+    return body_loc(f) + body_rot(f).to_matrix() @ (SHOULDER + arm_q(f) @ (HAND_TIP - SHOULDER))
 
 
 # ------------------------------------------------------------- 6. the staff
@@ -398,15 +559,26 @@ def hover(f):
 
 
 def vib_amp(f):
-    if f < 225:
+    """Shake of the staff in metres: builds while he pulls, snaps loose at 285."""
+    if f < 224:
         return 0.0
+    if f < 285:
+        return lerp(0.010, 0.026, smooth((f - 224) / 55)) * smooth((f - 224) / 4) \
+            * (1 + 0.35 * bump(f, 258, 3, 8) + 0.45 * bump(f, 277, 3, 8))
     if f < 300:
-        return 0.009 * smooth((f - 225) / 7)
-    if f < 315:
-        return lerp(0.009, 0.0, (f - 300) / 15)
-    if 400 <= f < 470:
-        return 0.0025
+        return 0.026 * (1 - smooth((f - 285) / 15)) + 0.004
+    if f < 312:
+        return 0.004 * (1 - (f - 300) / 12)
+    if 404 <= f < 470:
+        return 0.003 * bump(f, 420, 16, 50)
     return 0.0
+
+
+def rattle(f, seed):
+    """Fast, uneven shake: hashed noise every frame plus a wobble."""
+    h = math.sin(f * 12.9898 + seed * 78.233) * 43758.5453
+    n = (h - math.floor(h)) * 2 - 1
+    return 0.65 * n + 0.35 * math.sin(f * (1.3 + 0.37 * seed) + seed)
 
 
 def staff(f):
@@ -438,9 +610,9 @@ def staff(f):
         c, q = side(f)
     a = vib_amp(f)
     if a:
-        c = c + V((math.sin(f * 2.31 + 0.3), math.sin(f * 2.97 + 1.1), math.sin(f * 3.53 + 2.0))) * a
-        j = a * 260
-        q = q @ eul(j * math.sin(f * 2.53), j * math.sin(f * 3.11 + 0.7), j * 0.5 * math.sin(f * 1.7))
+        c = c + V((rattle(f, 1), rattle(f, 2), 0.6 * rattle(f, 3))) * a
+        j = a * 240                   # degrees: about 6 at the peak
+        q = q @ eul(j * rattle(f, 4), j * rattle(f, 5), j * 0.4 * rattle(f, 6))
     return c, q
 
 
@@ -453,7 +625,16 @@ bake(ves, 'scale', lambda f: (1.22,) * 3)
 opal = bpy.data.materials['Opal']
 spike(opal.node_tree, 'nodes["Principled BSDF"].inputs["Emission Strength"].default_value', 417, 30.0)
 if 'Gem glow' in O:
-    spike(O['Gem glow'].data, 'energy', 417, 7.0)
+    # In the eclipse the gem is the light on his face: it glows steadily while it
+    # hovers above his hand, flaring at 417.
+    gd = O['Gem glow'].data
+    fc_g = fcurve(gd, 'energy')
+    e390, e462 = fc_g.evaluate(390), fc_g.evaluate(462)
+    for kp in [k for k in fc_g.keyframe_points if 390 <= k.co.x <= 462][::-1]:
+        fc_g.keyframe_points.remove(kp)
+    for f_, v_ in ((390, e390), (402, 10.0), (450, 10.0), (462, e462)):
+        key(gd, 'energy', f_, v_)
+    spike(gd, 'energy', 417, 35.0)
 
 # ------------------------------------------------------------- 7. head
 drop(head, 'rotation')
@@ -463,6 +644,40 @@ for f, x, z in [(0, 6, 0), (150, 6, -1), (178, 8, -2), (200, -3, 0), (214, -2, 6
                 (416, -12, 9), (450, -3, 0), (510, -2, 0), (600, -2, 4), (690, -2, 0),
                 (790, 2, -6), (862, 5, -12), (899, 5, -12)]:
     key(head, 'rotation_euler', f, Euler((rad(x), 0, rad(z))))
+
+# His eyes follow the staff while he holds it: blend a tracked aim over the
+# keyed head turns, clamped to what a neck can do and limited in speed.
+sc.frame_set(220)
+eye_b = body.matrix_world.inverted() @ (head.matrix_world.translation + V((0, 0, 0.12)))
+base_x = fcurve(head, 'rotation_euler', 0)
+base_z = fcurve(head, 'rotation_euler', 2)
+BASE = {f: (base_x.evaluate(f), base_z.evaluate(f)) for f in FR}
+
+
+def track_w(f):
+    return 0.85 * smooth((f - 214) / 12) * (1 - smooth((f - 452) / 26))
+
+
+HEAD = {}
+prev = None
+for f in FR:
+    bx, bz = BASE[f]
+    w = track_w(f)
+    if w > 0:
+        d = body_rot(f).to_matrix().inverted() @ (STAFF[f][0] - body_loc(f)) - eye_b
+        yaw = max(-rad(50), min(rad(50), math.atan2(d.x, -d.y)))
+        pitch = max(-rad(35), min(rad(10), -math.atan2(d.z, math.hypot(d.x, d.y))))
+        tx, tz = lerp(bx, pitch, w), lerp(bz, yaw, w)
+    else:
+        tx, tz = bx, bz
+    if prev is not None:
+        lim = rad(6)
+        tx = prev[0] + max(-lim, min(lim, tx - prev[0]))
+        tz = prev[1] + max(-lim, min(lim, tz - prev[1]))
+    prev = (tx, tz)
+    HEAD[f] = Euler((tx, 0, tz))
+drop(head, 'rotation')
+bake(head, 'rotation_euler', lambda f: HEAD[f])
 
 # ------------------------------------------------------------- 8. floor ripples
 for mat in bpy.data.materials:
@@ -541,8 +756,8 @@ shot('S02 Steps', 90, 149,
      lambda f: (-0.95, body_y(f) - 0.85, 0.14),
      lambda f: (0, body_y(f) + 0.05, 0.22), 30, 3.2, sam_at(0.1))
 shot('S03 He stops', 150, 209,
-     lambda f: V((0.05, -2.0, 0.95)).lerp(V((0.03, -1.4, 0.88)), tt(f, 150, 209)),
-     lambda f: (0, body_y(f), lerp(0.7, 0.76, tt(f, 150, 209))), 35, 2.8, sam_at(0.78))
+     lambda f: V((0.1, -2.1, 0.95)).lerp(V((0.12, -1.75, 0.88)), tt(f, 150, 209)),
+     lambda f: (0.12, body_y(f), lerp(0.7, 0.76, tt(f, 150, 209))), 35, 2.8, sam_at(0.78))
 shot('S04 Hand up', 210, 299,
      lambda f: V((0.95, -1.55, 0.42)).lerp(V((0.8, -1.3, 0.5)), tt(f, 210, 299)),
      lambda f: V((0.32, -0.25, 0.85)).lerp(V((0.45, -0.35, 0.98)), tt(f, 210, 299)), 28, 3.5,
@@ -551,7 +766,7 @@ shot('S04 Hand up', 210, 299,
 
 def s5(f):
     a = rad(lerp(-90, -62, tt(f, 300, 389)))
-    return (2.2 * math.cos(a), 2.2 * math.sin(a), lerp(1.4, 1.25, tt(f, 300, 389)))
+    return (2.0 * math.cos(a), 2.0 * math.sin(a), lerp(1.35, 1.2, tt(f, 300, 389)))
 
 
 # Wide enough that the whole staff stays in frame as it circles him.
