@@ -108,5 +108,24 @@ for(let y=296;y<496;y++)for(let x=252;x<320;x++){
  const cx=172-(56+(sy-312)*.24)
  pixel(x,y+494,sample(cx+(x-285)*.22,sy))
 }
+// 11. Vest back (x 176 to 319, rows 0 to 139 map image rows 306 to 449). The front's big black diagonal is
+// a front-only design, so the back is plain mauve rib knit with black rib at the neck and armholes,
+// a few small worn holes, and the ragged dark band above the hem that wraps round from the front.
+const hash=(x,y)=>{const h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h)}
+const holes=[[214,32,7,5],[284,48,6,4],[238,86,8,5],[300,104,5,4],[198,112,6,4]]
+for(let y=0;y<140;y++)for(let x=176;x<320;x++){
+ const u=(x-247.5)/71,iy=306+y*144/139
+ const rib=.88+.12*Math.cos(x*2.1)+.05*(hash(x,y)-.5)
+ let c=[116*rib,84*rib,103*rib]
+ const edge=Math.abs(u)>.9||y<7
+ if(edge){const v=.85+.15*Math.cos((Math.abs(u)>.9?y:x)*1.6);c=[42*v,35*v,44*v]}
+ const band=iy>428+8*Math.sin(x*.37)+5*Math.sin(x*1.3+2)
+ if(band&&!edge){const v=.8+.2*hash(x,y);c=[34*v,27*v,33*v]}
+ for(const [hx,hy,rx,ry] of holes){
+  const d=((x-hx)/rx)**2+((y-hy)/ry)**2+.35*(hash(x,y)-.5)
+  if(d<1&&!edge)c=d<.45?[196,150,150]:[30,24,30]
+ }
+ pixel(x,y,c)
+}
 for(let i=0;i<width*height;i++)tex.data.copy(rgb,i*3,i*4,i*4+3)
 fs.writeFileSync('dist/echo-map.js','// Generated from lineup.png by echo-atlas.cjs\nvar portraitAtlases=portraitAtlases||{}\nportraitAtlases.Echo={height:'+height+',rgb:atob("'+rgb.toString('base64')+'"),png:"'+PNG.sync.write(tex).toString('base64')+'"}\n')
