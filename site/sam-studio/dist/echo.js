@@ -11,8 +11,9 @@ function echoStudy({loft,sweep,line,wave,surface,front,wrap,pose,out,setArm}){
  // Grey long-sleeve shirt: neck band and hem show around the vest. Back and sides use the plain jersey island.
  const shirt=back((x,y)=>[x,y],(x,y,z,t)=>[285+30*Math.cos(t*tau),jersey(y)])
  shirt.side=(x,y,z)=>[262+Math.min(50,Math.abs(z)*.8),jersey(y)]
- const neck=(x,y)=>[fx+(x-fx)*.6,600+286+(y-288)*.3]
- loft('torso',skin,[[280,174,19,21],[296,174,20,22],[318,173,24,26]],neck)
+ // The neck sits in the chin's shadow, as in the portrait, so it samples the shadowed rows of the skin island and stays narrow.
+ const neck=(x,y)=>[fx+(x-fx)*.6,892+(y-288)*.12]
+ loft('torso',skin,[[280,174,15,18],[296,174,16,19],[318,173,24,26]],neck)
  loft('top',grey,[[300,173,22,24],[306,173,27,28],[314,173,34,32],[330,173,52,40],[380,173,55,42],[440,173,57,43],[476,173,59,44],[492,173,60,44],[500,173,58,42],[503,173,54,39]],shirt,.5,40)
  // Distressed vest. The back is plain knit (the black diagonal is front-only), keeping the rib hem at its own rows.
  // Above the hem the back and sides take the plain knit island (atlas x 176 to 319, rows 0 to 139).
@@ -62,7 +63,8 @@ function echoStudy({loft,sweep,line,wave,surface,front,wrap,pose,out,setArm}){
   }
  }
  // Face: head loft holds the eye plane at z = 60 and turns the jaw in towards the chin.
- const face=(x,y)=>[x,y+600]
+ // Below the mouth the jaw turns under towards the neck. Those faces take the portrait's shadow under the chin (rows 293 to 300), not the lit chin, so no pale band shows under the chin in the studio.
+ const face=(x,y,z=60)=>[x,y+600+(y>283?Math.min(9,Math.max(0,58-z)*.7):0)]
  loft('head',skin,[
   [182,fx,42,45],[202,fx,54,55],[226,fx,56,60],
   [251,fx,50,60],[262,fx,47,59,1],[272,fx,43,56,4],
@@ -80,33 +82,37 @@ function echoStudy({loft,sweep,line,wave,surface,front,wrap,pose,out,setArm}){
  // Band centreline measured from the portrait's silver arc; it leans forward at the crown and drops into the cups.
  // It rides on top of the hair (cap front plus a layer), so it shows as a clear silver arc from the front; fringe and bob roots tuck under it.
  const arc=[[104,206],[105,197.5],[115,184.5],[125,172],[140,161.5],[160,155],[175,153.5],[190,156],[210,164.5],[225,179],[233,194],[237,206]]
-  .map(([x,y])=>[x+Math.sign(x-175)*(3*Math.min(1,Math.max(0,(Math.abs(x-175)-30)/30))-1),y+2.5,34-Math.max(0,Math.abs(x-175)-20)*.48,5.4])
- sweep('ears',silver,arc,null,.65,20,3)
+  .map(([x,y])=>[x+Math.sign(x-175)*(6*Math.min(1,Math.max(0,(Math.abs(x-175)-30)/30))-1),y+2.5-3.5*Math.max(0,1-Math.abs(x-175)/55),42-Math.max(0,Math.abs(x-175)-16)*.6,4.3])
+ sweep('ears','#aaaeb8',arc,null,.95,20,3)
  // Cups: plain silver shells with a raised outer plate, as in the portrait (x 86 to 122 and 222 to 258).
  // Torus lying in the y-z plane at lateral position x, for rims on the cups.
+ // x follows the cup's curved outer face (x(cy)), so the rim never squares off the cup's rounded top.
  const ring=(x,ry,rz,r,col,n=32,m=6)=>surface('ears',col,Array.from({length:n+1},(_,i)=>{
-  const a=tau*i/n,cy=240+ry*Math.cos(a),cz=-2+rz*Math.sin(a)
-  return Array.from({length:m},(_,j)=>{const b=tau*j/m,k=r*Math.cos(b);return [x+r*Math.sin(b),cy+k*Math.cos(a),cz+k*Math.sin(a)]})
+  const a=tau*i/n,cy=CY+ry*Math.cos(a),cz=-2+rz*Math.sin(a),X=x(cy)
+  return Array.from({length:m},(_,j)=>{const b=tau*j/m,k=r*Math.cos(b);return [X+r*Math.sin(b),cy+k*Math.cos(a),cz+k*Math.sin(a)]})
  }),null)
- const cupRows=(cx,hw,R,z=-2)=>Array.from({length:25},(_,k)=>205+k*70/24).map(y=>{const k=Math.sqrt(Math.max(.06,1-((y-240)/35)**2));return [y,cx,hw*Math.max(.5,k),R*k,z]})
+ // The portrait's cups sit a little below the band ends and taper at top and bottom (silver x 97 to 105 at row 215, widest at 245, still showing at 285).
+ const CY=247,CH=36,taper=y=>Math.max(.3,Math.sqrt(Math.max(.06,1-((y-CY)/CH)**2))**.85)
+ const cupRows=(cx,hw,R,z=-2)=>Array.from({length:25},(_,k)=>CY-CH+k*2*CH/24).map(y=>{const k=Math.sqrt(Math.max(.06,1-((y-CY)/CH)**2));return [y,cx,hw*taper(y),R*k,z]})
  for(const [cx,o,hw] of [[101,-1,12],[241,1,11]]){
-  loft('ears',silver,cupRows(cx,hw,31),null,.55,40)
-  loft('ears','#a4a8b2',cupRows(cx+o*(hw-3),4,25).filter((r,k)=>k>1&&k<23),null,.5,32)
+  loft('ears','#878b96',cupRows(cx,hw,31),null,.8,40)
+  loft('ears','#9296a1',cupRows(cx+o*(hw-3),4,25).filter((r,k)=>k>1&&k<23),null,.5,32)
   loft('ears',pad,cupRows(cx-o*(hw+2),4,27),null,.6,24)
   // A bright rim and a dark seam ring on the outer face give the cup the turned edge the portrait shows.
-  ring(cx+o*(hw+.6),32,28,2.2,'#dfe1e7')
-  ring(cx+o*(hw+1.4),22,19,1.2,'#6f727b')
+  const face=d=>y=>cx+o*(hw*taper(y)+d)
+  ring(face(-.8),32,27,2.2,'#dfe1e7')
+  ring(face(.6),23,19,1.2,'#6f727b')
  }
  // Hair cap behind the face and between the cups, then the bob.
  // The cap's front takes the cleaned portrait hair, its back and sides the strand island.
- const capMap=back((x,y)=>[fx+(x-fx)*.9,y],(x,y,z,t)=>[47+40*Math.cos(t*tau),Math.min(119,Math.max(0,(y-146)*.75))])
+ const capMap=back((x,y)=>[fx+(x-fx)*.9,Math.max(y,170)],(x,y,z,t)=>[47+40*Math.cos(t*tau),Math.min(119,Math.max(0,(y-146)*.75))])
  // The cap's sides show only between strands, so they take the darker lower rows of the strand island.
  capMap.side=(x,y,z)=>[47+Math.max(-40,Math.min(40,z*.6)),Math.min(119,50+Math.max(0,(y-146)*.45))]
  loft('hair',navy,cap,capMap,.6,32)
  // Crown volume behind the band, so hair rises above the strap as it does in the portrait.
  loft('hair',navy,cap.slice(0,7).map(([y,x,w,d,z=0])=>[y,x,w*.9,d*.6,z-20]),capMap,.6,32)
  // Locks root on the cap surface (z 44 at the crown) and lift forward over the brow.
- const lock=p=>sweep('hair',navy,[[p[0][0],p[0][1]+5,30,p[0][3]],...p.slice(1)],(x,y)=>[fx+(x-fx)*.93,y],.8,10,4)
+ const lock=p=>sweep('hair',navy,[[p[0][0],p[0][1]+5,30,p[0][3]],...p.slice(1)],(x,y)=>[fx+(x-fx)*.93,Math.max(y,172)],.8,10,4)
  for(const i of [-1,1]){
   const mirror=p=>p.map(([x,...rest])=>[174+i*x,...rest])
   // Bob layers falling from the crown to the jaw, flaring under the cups.
@@ -119,16 +125,16 @@ function echoStudy({loft,sweep,line,wave,surface,front,wrap,pose,out,setArm}){
    const u=4+j*12
    wave(mirror([[u*.3,170,-38,7],[u*.8,198,-58,12],[u,240,-62,13],[u*1.04,276,-56,12],[u*1.06,300,-50,8],[u*1.08,310-j,-46,.3]]),j)
   }
-  // Spiky tips that flick out below the cups.
-  for(const [u0,y0,u1,y1,z] of [[66,236,84,250,-40],[70,262,88,282,30],[62,276,70,296,22],[66,280,74,294,-20]])
-   wave(mirror([[u0-8,y0-22,z,6],[u0,y0,z,6],[u1,y1,z,.3]]),2)
+  // Spiky tips that flick out below the cups. They start inside the cup's depth, so the cups stay in front of the hair as in the portrait.
+  for(const [u0,y0,u1,y1,z] of [[66,236,84,250,-40],[70,262,88,282,2],[62,276,70,296,6],[66,280,74,294,-20]])
+   wave(mirror([[u0-8,y0-22,z,3.5],[u0,y0,z,3.5],[u1,y1,z,.3]]),2)
  }
  // Fringe from the crown. A long lock falls between the eyes; side locks frame the cheeks.
  lock([[174,158,62,7],[172,190,69,10],[170,225,70,10],[169,250,66,6],[171,268,62,.3]])
  lock([[171,160,62,8],[160,190,68,13],[152,222,68,13],[147,246,65,9],[145,258,62,.3]])
  lock([[169,163,61,8],[150,192,66,14],[140,224,65,13],[134,250,61,9],[132,266,57,.3]])
- lock([[166,168,59,8],[141,196,62,13],[129,230,59,12],[125,262,54,9],[124,300,47,.3]])
+ lock([[166,168,59,8],[141,196,62,13],[131,230,59,12],[131,262,55,10],[130,300,48,.3]])
  lock([[178,160,62,7],[187,190,68,12],[193,222,67,12],[197,246,63,8],[199,256,60,.3]])
  lock([[181,163,61,8],[199,192,66,13],[209,224,63,12],[213,250,58,8],[215,262,54,.3]])
- lock([[184,168,59,8],[209,196,61,13],[221,230,57,12],[225,262,51,9],[226,300,45,.3]])
+ lock([[184,168,59,8],[209,196,61,13],[219,230,57,12],[219,262,52,10],[220,300,46,.3]])
 }
