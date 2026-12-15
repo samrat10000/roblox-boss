@@ -4,6 +4,7 @@
   python3 fit.py miss    ORIGIN folder/views.png out.png    red = portrait only, blue = model only
   python3 fit.py edges   ORIGIN folder/views.png Y0 Y1 STEP  outer edge per image row, portrait vs model
   python3 fit.py compare ORIGIN folder/views.png out.png    portrait | model | 50% blend
+  python3 fit.py heads   ORIGIN folder/views.png out.png    portrait head | model head, same mapping, 2x
 
 ORIGIN is the character's sheet x in dist/lineup.png (A01 0, A03 575, A04 856, A06 1435).
 review.cjs draws image row iy at screen 1.05*iy - 103.9 and x at 168 + 1.05*(x - 172).
@@ -56,6 +57,12 @@ def main():
         c = Image.new('RGB', (336 * 3, 720))
         c.paste(art, (0, 0)); c.paste(view, (336, 0)); c.paste(Image.blend(art, view, .5), (672, 0))
         c.save(sys.argv[4])
+    elif cmd == 'heads':
+        box = (20, 40, 316, 330)
+        A, V = art.crop(box), view.crop(box)
+        c = Image.new('RGB', (A.width * 2 + 6, A.height), 'white')
+        c.paste(A, (0, 0)); c.paste(V, (A.width + 6, 0))
+        c.resize((c.width * 2, c.height * 2), Image.LANCZOS).save(sys.argv[4])
 
 
 main()
