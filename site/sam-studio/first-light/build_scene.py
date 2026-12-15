@@ -172,6 +172,17 @@ seraph_root = O('Seraph')
 vesper = O('Vesper')
 pendant = O('Pendant')
 
+# Ivory wings: same rig, transforms and Unfurl as Seraph, sand-coloured feathers.
+# Swap the mesh data so every rig, key and constraint below stays the same.
+iv_coll, ivory = import_glb(os.path.join(DIST, 'Ivory.glb'), 'Ivory (swap)')
+for s_ in 'LR':
+    wing_mesh[s_].data = find(ivory, 'Wing.%s.mesh' % s_).data
+for o in ivory:
+    if o.animation_data:
+        o.animation_data_clear()
+    bpy.data.objects.remove(o)
+bpy.data.collections.remove(iv_coll)
+
 # Unfurl: importer made 0..60 at 30 fps; slide it to 180..240.
 unfurl = wing_root['L'].animation_data.action
 unfurl.name = 'Seraph Unfurl (180-240)'
@@ -259,7 +270,8 @@ tw_head.rotation_mode = 'XYZ'
 for f, x, z in [(0, -6, -3), (40, -6, -3), (56, -8, -4), (100, 0, 0), (LAND, 0, 0), (449, -6, -3)]:
     key(tw_head, 'rotation_euler', f, Euler((rad(x), 0, rad(z))))
 
-# ------------------------------------------------------ eclipse wings (reflection)
+# ------------------------------------------------------ shadow wings (reflection)
+frames_all = list(range(0, F_END + 1))
 def eclipse_yaw(s, f):
     sign = 1 if s == 'L' else -1
     base = -34.0      # partly folded behind him
@@ -282,9 +294,85 @@ def eclipse_scale(f):
     return max(s, 0.001)
 
 
+# The reflection's wings are the Ivory wings themselves, in black, held half
+# open behind him, so the dark omen has exactly the shape that unfolds later.
+# (The Eclipse wing meshes are hidden.)
 for s in 'LR':
-    bake(tw_wing[s], 'rotation_euler', lambda f, s=s: Euler((0, 0, eclipse_yaw(s, f))))
-    bake(tw_wing[s], 'scale', lambda f: (eclipse_scale(f),) * 3)
+    for o in [tw_wing[s], T('Wing.%s.mesh' % s)] + list(tw_wing[s].children_recursive):
+        o.hide_render = True
+        o.hide_viewport = True
+
+dark_mats = {}
+
+
+def dark_copy(m):
+    if m.name not in dark_mats:
+        d = m.copy()
+        d.name = 'Shadow ' + m.name
+        b = d.node_tree.nodes.get('Principled BSDF')
+        if b:
+            for l in list(b.inputs['Base Color'].links):
+                d.node_tree.links.remove(l)
+            b.inputs['Base Color'].default_value = (0.022, 0.014, 0.04, 1)
+            b.inputs['Roughness'].default_value = 0.38
+            b.inputs['Sheen Weight'].default_value = 1.0
+            b.inputs['Sheen Tint'].default_value = (0.55, 0.35, 0.95, 1)
+            b.inputs['Coat Weight'].default_value = 0.4
+            b.inputs['Emission Strength'].default_value = 0.0
+            b.inputs['Subsurface Weight'].default_value = 0.0
+        dark_mats[m.name] = d
+    return dark_mats[m.name]
+
+
+def twin_frac(s, f):
+    """How far open the shadow wings are (0 folded, 1 open), with the twitch."""
+    base = 0.42
+    tw = 0.0
+    if s == 'R':
+        tw = 0.22 * math.exp(-((f - 18) / 4.0) ** 2) - 0.06 * math.exp(-((f - 26) / 4.0) ** 2)
+        tw += 0.1 * math.exp(-((f - 72) / 5.0) ** 2)
+    return base + tw
+
+
+shadow_wing = {}
+for s in 'LR':
+    root = bpy.data.objects.new('Twin.Wing.' + s, None)
+    twin_coll.objects.link(root)
+    root.parent = tw_body
+    root.rotation_mode = 'QUATERNION'
+    m = wing_mesh[s].copy()
+    m.data = wing_mesh[s].data.copy()
+    m.name = 'Twin.Wing.%s.mesh' % s
+    for c_ in list(m.users_collection):
+        c_.objects.unlink(m)
+    twin_coll.objects.link(m)
+    if m.animation_data:
+        m.animation_data_clear()
+    m.parent = root
+    m.matrix_parent_inverse = Matrix.Identity(4)
+    m.matrix_basis = Matrix.Identity(4)
+    for i_, slot in enumerate(m.material_slots):
+        m.data.materials[i_] = dark_copy(slot.material)
+    for attr in ('visible_camera', 'visible_diffuse', 'visible_shadow', 'visible_transmission', 'visible_volume_scatter'):
+        setattr(m, attr, False)
+    m.visible_glossy = True
+    shadow_wing[s] = (root, m)
+
+for f in frames_all:
+    for s in 'LR':
+        fr = OPEN0 + 60 * twin_frac(s, f)
+        sc.frame_set(int(fr), subframe=fr - int(fr))
+        rel = seraph_root.matrix_local @ wing_root[s].matrix_local
+        loc, rot, _ = rel.decompose()
+        root = shadow_wing[s][0]
+        root.location, root.rotation_quaternion = loc, rot
+        root.scale = (eclipse_scale(f),) * 3
+        for path in ('location', 'rotation_quaternion', 'scale'):
+            root.keyframe_insert(path, frame=f)
+for s in 'LR':
+    set_interp(shadow_wing[s][0], 'LINEAR')
+eclipse_wings = [T('Wing.L.mesh'), T('Wing.R.mesh')]
+twin_visible = [o for o in twin_visible if o not in eclipse_wings] + [shadow_wing[s][1] for s in 'LR']
 
 # Who the floor reflects: the dark twin before SWAP_IN and after LAND, Sam between.
 for o in twin_visible + [tw_redline]:
@@ -296,7 +384,10 @@ for o in real_glossy:
         key(o, 'visible_glossy', f, vis)
 
 # ------------------------------------------------------------- Seraph wings
-for o in (wing_mesh['L'], wing_mesh['R'], crown_mesh['L'], crown_mesh['R']):
+# Ivory has no crown feathers, so the Seraph crowns stay hidden throughout.
+for o in (crown_mesh['L'], crown_mesh['R']):
+    o.hide_render = True
+for o in (wing_mesh['L'], wing_mesh['R']):
     key(o, 'hide_render', 0, True)
     key(o, 'hide_render', OPEN0, False)
     # Hidden again once the camera has dropped below them in shot 8 (loop).
@@ -394,6 +485,9 @@ v_loc = vesper.location.copy()
 v_rot = vesper.rotation_euler.copy()
 
 
+VESPER_SIZE = 1.22   # the cross staff stands a head taller than Sam
+
+
 def vesper_loc(f):
     t = (f - 90) / FPS
     rise = 0.07 + 0.012 * math.sin(2 * math.pi * (f - 90) / 75)
@@ -406,7 +500,7 @@ def vesper_loc(f):
 def vesper_scale(f):
     if f < 90:
         return 0.001
-    s = smooth((f - 90) / 12.0)
+    s = VESPER_SIZE * smooth((f - 90) / 12.0)
     if f > 412:
         s *= 1 - smooth((f - 412) / 14.0)
     return max(s, 0.001)
@@ -440,7 +534,7 @@ set_interp(pendant, 'LINEAR')
 opal = bpy.data.materials['Opal']
 bsdf = opal.node_tree.nodes['Principled BSDF']
 for f, e in [(0, 0.0), (90, 0.0), (100, 1.5), (PULSE - 2, 1.5), (PULSE + 1, 40.0), (PULSE + 14, 3.0),
-             (OPEN1 - 1, 2.0), (OPEN1, 12.0), (OPEN1 + 10, 2.5), (449, 2.5)]:
+             (OPEN1 - 1, 2.0), (OPEN1, 36.0), (OPEN1 + 12, 3.0), (449, 2.5)]:
     key(opal.node_tree, 'nodes["Principled BSDF"].inputs["Emission Strength"].default_value', f, e)
 
 # -------------------------------------------------------------- glasses rims
@@ -513,12 +607,13 @@ for f, h in [(0, True), (59, False), (90, True)]:
     key(f_dark, 'hide_render', f, h)
 
 # Shot 5: a white feather wipes the lens to hide the cut to the front.
-f_wipe = make_feather('Feather.White.Wipe', (0.93, 0.93, 0.95, 1), fx, 0.16)
-f_fall = make_feather('Feather.White.Fall', (0.93, 0.93, 0.95, 1), fx, 0.17)
+SAND = (0.80, 0.66, 0.45, 1)
+f_wipe = make_feather('Feather.Ivory.Wipe', SAND, fx, 0.16)
+f_fall = make_feather('Feather.Ivory.Fall', SAND, fx, 0.17)
 f_fall.visible_glossy = False
 for fe, glow in ((f_wipe, 0.8), (f_fall, 0.35)):
     fb = fe.data.materials[0].node_tree.nodes['Principled BSDF']
-    fb.inputs['Emission Color'].default_value = (0.9, 0.92, 1.0, 1)
+    fb.inputs['Emission Color'].default_value = (1.0, 0.82, 0.58, 1)
     fb.inputs['Emission Strength'].default_value = glow
 f_twin = make_feather('Feather.Black.Reflection', (0.01, 0.008, 0.014, 1), fx, 0.17)
 for attr in ('visible_camera', 'visible_diffuse', 'visible_shadow', 'visible_transmission'):
@@ -738,7 +833,7 @@ light('Wing wash', 'AREA', (0, -2.6, 2.6), (0, 0.3, 0.8), (0.9, 0.92, 1.0),
       [(0, 0), (OPEN1 - 1, 0), (OPEN1, 160), (OPEN1 + 14, 55), (404, 55), (425, 0), (449, 0)], 3.0)
 gem = light('Gem glow', 'POINT', (0, 0, 0), None, (1.0, 0.05, 0.12),
             [(0, 0), (90, 0), (100, 0.4), (PULSE - 2, 0.4), (PULSE + 1, 9.0), (PULSE + 14, 0.6),
-             (OPEN1 - 1, 0.5), (OPEN1, 3.0), (OPEN1 + 10, 0.6), (412, 0.6), (426, 0.0), (449, 0.0)], 0.02)
+             (OPEN1 - 1, 0.5), (OPEN1, 9.0), (OPEN1 + 12, 0.6), (412, 0.6), (426, 0.0), (449, 0.0)], 0.02)
 sc.frame_set(OPEN1)
 gem.parent = vesper
 gem.matrix_parent_inverse = vesper.matrix_world.inverted()
@@ -859,7 +954,7 @@ for cam, keys in [(c5, [(227, (0.16, -0.05, -0.13), (0, 0, 40)), (233, (0.03, 0.
     w = f_wipe if cam is c5 else f_wipe.copy()
     if w is not f_wipe:
         w.animation_data_clear()
-        w.name = 'Feather.White.Wipe.S6'
+        w.name = 'Feather.Ivory.Wipe.S6'
         fx.objects.link(w)
     w.parent = cam
     w.matrix_parent_inverse = Matrix.Identity(4)
@@ -870,5 +965,8 @@ for cam, keys in [(c5, [(227, (0.16, -0.05, -0.13), (0, 0, 40)), (233, (0.03, 0.
         key(w, 'hide_render', f, h)
 
 sc.frame_set(0)
+# Chapel, fog, candles, drips, dust and stray feathers.
+exec(compile(open(os.path.join(HERE, 'chapel.py')).read(), 'chapel.py', 'exec'))
+
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 print('SAVED', OUT)
