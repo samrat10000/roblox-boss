@@ -21,7 +21,7 @@ python audio.py first-light.wav
 python finish.py frames first-light.wav First-Light-A01.mp4
 ```
 
-Renders and MP4s stay out of git. Sam's copies are in the project folder `roblox-boss/first-light/`.
+Renders and MP4s stay out of git, except the finished reel at `final/First-Light-A01-final.mp4` (1080 x 1920, 30 s, a 25 MB copy for download). Sam's copies are in the project folder `roblox-boss/first-light/`.
 
 ## How the scene works
 
