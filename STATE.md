@@ -22,6 +22,8 @@ Codex — Phase 1 visual revision in site/ and planning/.
 
 ## Log
 
+2026-12-16 (claude) First Light final rendered: 30-second cut at 720p, scaled to 1080 x 1920 with the score. Editable scene is `site/sam-studio/first-light/first-light-30.blend`. Sam has both MP4s in the project folder `roblox-boss/first-light/`.
+
 2026-12-15 (Codex) Added [First Light handoff for Lord](site/sam-studio/sanctum/README.md), modular GLBs, viewer and 450-frame plan. Sam can review the four looks in the plan. Next up for Lord is the reflection, body performance and final reel.
 
 - 2026-12-14 (codex): Sam requested publishing the studio and Claude handoff. This supersedes the pending A01 jacket release note. Tapered Haze's jaw, adjusted neck and hair, reviewed both profiles and refreshed the archive. See [Claude handoff](site/sam-studio/CLAUDE-HANDOFF.md). Tested review.cjs and review_blender.py for both A01 outfits and A03. Claude should create and trial the skill. Sam should review A03-jaw.png and A03-profiles.png. No production rig approval.

@@ -43,3 +43,12 @@ Renders and MP4s stay out of git. Sam's copies are in the project folder `roblox
 | 8 | Main 808 hit, with a feather rush 3 frames later |
 | 8 to 13.5 | Sparse 120 BPM half-time phonk, chain ticks on the offbeat |
 | 14.53 | Water tap prelaps the loop |
+
+## 30-second cut
+
+The final reel is the 30-second cut, frames 0 to 899, ten shots listed in `plan/SHOTS.md`.
+
+1. `first-light-30.blend` is the editable final scene.
+2. `chapel.py`, `arm.py` and `cut30.py` build it on top of `first-light.blend`. `cut30.py` adds the walk with planted feet, the arm raise, the staff that shakes, orbits him upright and hovers over his hand, the head that follows the staff, and the ten cameras.
+3. `audio30.py` writes the 30-second score, with footsteps and staff rattle on the motion.
+4. The final was rendered with `render.py first-light-30.blend frames master720 all`, finished with `finish.py`, then scaled to 1080 x 1920 with a lanczos filter.
